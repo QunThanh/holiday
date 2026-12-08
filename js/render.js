@@ -2,7 +2,7 @@
 import { escapeHtml as esc, highlightHtml, cardMatches } from './search.js';
 import { parseDate, weekdayIndex, dayColor, WEEKDAY_SHORT, WEEKDAY_LONG } from './dates.js';
 import { computeStatuses } from './status.js';
-import { amapUrl } from './amap.js';
+import { amapUrl, isAppLink } from './amap.js';
 import { authorSlot } from './authors.js';
 
 const ICONS = {
@@ -72,6 +72,12 @@ function warningsHtml(card, tokens) {
   return `<ul class="warns" aria-label="Cảnh báo">${list.map((w) => `<li><b class="warn-mark" aria-hidden="true">!</b><span>${highlightHtml(w, tokens)}</span></li>`).join('')}</ul>`;
 }
 
+function amapLink(card, p) {
+  const url = amapUrl(p, { date: card?.date });
+  const target = isAppLink(url) ? '' : ' target="_blank" rel="noopener"';
+  return `<a class="amap" href="${esc(url)}"${target}>${PIN}Amap</a>`;
+}
+
 function renderPlace(card, p, pi, tokens) {
   return `<li class="place">
     <div class="place-info">
@@ -82,7 +88,7 @@ function renderPlace(card, p, pi, tokens) {
       ${p?.addressZh ? `<div class="place-addr zh" lang="zh">${highlightHtml(p.addressZh, tokens)}</div>` : ''}
     </div>
     <div class="place-actions">
-      <a class="amap" href="${esc(amapUrl(p))}" target="_blank" rel="noopener">${PIN}Amap</a>
+      ${amapLink(card, p)}
       ${copyButton(card.id, pi)}
     </div>
   </li>`;
