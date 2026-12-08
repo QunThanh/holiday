@@ -15,7 +15,24 @@ Làm một lần, mất khoảng 10 phút. Dùng gói miễn phí **Spark**, kh�
 
 ## 3. Bật đăng nhập Email/Password
 
-**Build → Authentication → Get started → Sign-in method → Email/Password → Enable → Save.**
+**Cách nhanh nhất:** mở thẳng link sau, thay `<PROJECT_ID>` bằng ID project của bạn (xem trên thanh địa chỉ khi đang ở trang project, phần sau `/project/`):
+
+```
+https://console.firebase.google.com/project/<PROJECT_ID>/authentication/providers
+```
+
+**Hoặc tìm trong menu:**
+
+1. Mở project trên <https://console.firebase.google.com>.
+2. Ở cột menu bên trái, tìm mục **Authentication** (icon hình người). Nếu không thấy:
+   - Bấm vào nhóm **Build** (hoặc **Security**, tuỳ phiên bản giao diện) để mở rộng danh sách, **hoặc**
+   - Gõ `Authentication` vào ô tìm kiếm trên cùng của console.
+3. Lần đầu vào sẽ thấy nút **Get started** (Bắt đầu): bấm vào.
+4. Chọn tab **Sign-in method** (Phương thức đăng nhập).
+5. Trong danh sách **Native providers**, bấm **Email/Password**.
+6. Bật công tắc đầu tiên **Enable** (để nguyên "Email link (passwordless sign-in)" ở trạng thái tắt), rồi bấm **Save**.
+
+Xong bước này, dòng Email/Password trong danh sách sẽ hiện trạng thái **Enabled**.
 
 ## 4. Tạo tài khoản editor
 
