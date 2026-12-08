@@ -6,7 +6,28 @@ test('normalizeCard fills defaults for an empty document', () => {
   assert.deepEqual(normalizeCard({}, 'x'), {
     id: 'x', date: '', order: 0, timeStart: null, timeEnd: null, category: 'other',
     title: { vi: '', en: '', zh: '' }, places: [], note: '', links: [],
+    addedBy: 'Nhi-Thúy', importKey: '', warnings: [],
   });
+});
+
+test('normalizeCard keeps the author and import key', () => {
+  const card = normalizeCard({ addedBy: ' Thanh ', importKey: 'k1' }, 'x');
+  assert.equal(card.addedBy, 'Thanh');
+  assert.equal(card.importKey, 'k1');
+  assert.equal(normalizeCard({ addedBy: '   ' }, 'y').addedBy, 'Nhi-Thúy');
+});
+
+test('normalizePlace reads the distance to the hotel', () => {
+  const places = normalizeCard({ places: [
+    { name: { vi: 'A' }, distanceKm: 1.26, distanceFrom: 'KS Thượng Hải' },
+    { name: { vi: 'B' }, distanceKm: '2,5' },
+    { name: { vi: 'C' }, distanceKm: -1 },
+    { name: { vi: 'D' }, distanceKm: 'xa' },
+    { name: { vi: 'E' } },
+  ] }, 'x').places;
+  assert.deepEqual(places.map((p) => p.distanceKm), [1.3, 2.5, null, null, null]);
+  assert.equal(places[0].distanceFrom, 'KS Thượng Hải');
+  assert.equal(places[4].distanceFrom, '');
 });
 
 test('normalizeCard coerces wrong types and drops unsafe links', () => {
@@ -38,6 +59,22 @@ test('mergeDays adds days that only appear on cards, sorted by date', () => {
   assert.equal(days[1].label, '');
 });
 
+test('buildCardData keeps the author and place distances', () => {
+  const res = buildCardData({
+    title: { vi: 'Ăn' }, addedBy: 'Thanh',
+    places: [{ name: { vi: 'Quán' }, distanceKm: ' 0.8 ', distanceFrom: ' KS Hàng Châu ' }],
+  });
+  assert.equal(res.data.addedBy, 'Thanh');
+  assert.equal(res.data.places[0].distanceKm, 0.8);
+  assert.equal(res.data.places[0].distanceFrom, 'KS Hàng Châu');
+});
+
+test('warnings come from an array or one line each, without blanks or duplicates', () => {
+  assert.deepEqual(normalizeCard({ warnings: [' a ', '', 'a', 5, 'b'] }, 'x').warnings, ['a', 'b']);
+  assert.deepEqual(buildCardData({ title: { vi: 'A' }, warnings: 'x\n\n y \n' }).data.warnings, ['x', 'y']);
+  assert.deepEqual(normalizeCard({ warnings: null }, 'x').warnings, []);
+});
+
 test('buildCardData requires a Vietnamese title', () => {
   assert.deepEqual(buildCardData({ title: { vi: '  ' } }), { ok: false, error: 'Cần nhập tên tiếng Việt.' });
 });
@@ -58,6 +95,7 @@ test('buildCardData trims and drops empty places, links and times', () => {
   assert.equal(res.data.timeEnd, '08:00');
   assert.equal(res.data.title.vi, 'Ăn sáng');
   assert.equal(res.data.places.length, 1);
+  assert.equal(res.data.addedBy, 'Nhi-Thúy');
   assert.equal(res.data.places[0].name.vi, 'Quán');
   assert.deepEqual(res.data.links, [{ label: 'b', url: 'https://x.y' }]);
   assert.equal(res.data.note, 'n');

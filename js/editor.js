@@ -4,8 +4,32 @@ import { buildCardData, saveMode, CATEGORIES } from './model.js';
 import { orderAfterLast } from './order.js';
 import { nextDate } from './dates.js';
 import { shortDay } from './render.js';
+import { AUTHORS, DEFAULT_AUTHOR } from './authors.js';
 
 const $ = (sel) => document.querySelector(sel);
+const AUTHOR_STORAGE_KEY = 'trip.lastAuthor';
+
+// The person who adds a new card is usually the one who added the previous one
+function lastAuthor() {
+  try {
+    return localStorage.getItem(AUTHOR_STORAGE_KEY) || DEFAULT_AUTHOR;
+  } catch {
+    return DEFAULT_AUTHOR;
+  }
+}
+
+function rememberAuthor(name) {
+  try {
+    if (name) localStorage.setItem(AUTHOR_STORAGE_KEY, name);
+  } catch {
+    // Private mode: nothing to remember
+  }
+}
+
+function authorOptions(selected) {
+  const names = AUTHORS.includes(selected) ? AUTHORS : [...AUTHORS, selected].filter(Boolean);
+  return names.map((n) => `<option value="${esc(n)}"${n === selected ? ' selected' : ''}>${esc(n)}</option>`).join('');
+}
 
 function placeFieldset(p, index) {
   return `<fieldset class="group place-fs">
@@ -16,6 +40,10 @@ function placeFieldset(p, index) {
     <label class="field"><span>Địa chỉ</span><input data-f="address" value="${esc(p?.address)}"></label>
     <label class="field"><span>Địa chỉ tiếng Trung</span><input data-f="addressZh" lang="zh" value="${esc(p?.addressZh)}"></label>
     <label class="field"><span>Từ khoá tìm trên Amap (nên dùng tiếng Trung)</span><input data-f="amapQuery" lang="zh" value="${esc(p?.amapQuery)}"></label>
+    <div class="row2">
+      <label class="field"><span>Cách KS (km)</span><input data-f="distanceKm" inputmode="decimal" value="${esc(p?.distanceKm ?? '')}"></label>
+      <label class="field"><span>Tính từ</span><input data-f="distanceFrom" placeholder="KS Thượng Hải" value="${esc(p?.distanceFrom)}"></label>
+    </div>
     <button class="link-btn danger" type="button" data-act="remove-fs">Bỏ địa điểm này</button>
   </fieldset>`;
 }
@@ -43,8 +71,12 @@ function readCardForm() {
       address: readField(fs, 'address'),
       addressZh: readField(fs, 'addressZh'),
       amapQuery: readField(fs, 'amapQuery'),
+      distanceKm: readField(fs, 'distanceKm'),
+      distanceFrom: readField(fs, 'distanceFrom'),
     })),
     note: $('#fNote')?.value ?? '',
+    addedBy: $('#fBy')?.value ?? '',
+    warnings: $('#fWarn')?.value ?? '',
     links: Array.from(document.querySelectorAll('#fLinks .link-fs')).map((fs) => ({
       label: readField(fs, 'label'),
       url: readField(fs, 'url'),
@@ -112,13 +144,17 @@ export function initEditor({ store, getState, toast, onOpenDay }) {
         <label class="field"><span>Bắt đầu</span><input id="fStart" type="time" value="${esc(card?.timeStart ?? '')}"></label>
         <label class="field"><span>Kết thúc</span><input id="fEnd" type="time" value="${esc(card?.timeEnd ?? '')}"></label>
       </div>
-      <label class="field"><span>Loại</span><select id="fCat">${catOptions}</select></label>
+      <div class="row2">
+        <label class="field"><span>Loại</span><select id="fCat">${catOptions}</select></label>
+        <label class="field"><span>Người thêm</span><select id="fBy">${authorOptions(card?.addedBy ?? lastAuthor())}</select></label>
+      </div>
       <label class="field"><span>Tên tiếng Việt (bắt buộc)</span><input id="fVi" value="${esc(card?.title?.vi)}"></label>
       <label class="field"><span>Tên tiếng Anh</span><input id="fEn" value="${esc(card?.title?.en)}"></label>
       <label class="field"><span>Tên tiếng Trung</span><input id="fZh" lang="zh" value="${esc(card?.title?.zh)}"></label>
       <div id="fPlaces">${(card?.places ?? []).map(placeFieldset).join('')}</div>
       <button class="link-btn" type="button" data-act="add-place">+ Thêm địa điểm</button>
       <label class="field" style="margin-top:8px"><span>Ghi chú</span><textarea id="fNote">${esc(card?.note)}</textarea></label>
+      <label class="field"><span>Cảnh báo ! (mỗi dòng một ý, xoá dòng khi đã kiểm tra xong)</span><textarea id="fWarn">${esc((card?.warnings ?? []).join('\n'))}</textarea></label>
       <div id="fLinks">${(card?.links ?? []).map(linkFieldset).join('')}</div>
       <button class="link-btn" type="button" data-act="add-link">+ Thêm link</button>
       <p class="error" id="cardError" aria-live="polite"></p>`;
@@ -153,6 +189,7 @@ export function initEditor({ store, getState, toast, onOpenDay }) {
     }
 
     const data = result.data;
+    rememberAuthor(data.addedBy);
     const existing = getState()?.cards?.find((c) => c?.id === editingCardId);
     if (saveMode(editingCardId, existing) === 'gone') {
       if (err) err.textContent = 'Hoạt động này vừa bị người khác xoá. Đóng form để xem lịch mới.';

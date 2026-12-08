@@ -33,11 +33,18 @@ test('every card is valid and ordered uniquely within its day', () => {
   });
 });
 
+// Every field written in seed.json comes out of normalizeCard unchanged (normalizing may only add defaults)
+const pick = (obj, like) => Object.fromEntries(Object.keys(like).map((k) => [k, obj?.[k]]));
+
 test('seed survives normalizeCard unchanged', () => {
   cards.forEach((c) => {
     const { id, ...rest } = normalizeCard(c, 'x');
-    assert.deepEqual(rest, c);
+    assert.deepEqual(pick({ ...rest, places: rest.places.map((p, i) => pick(p, c.places[i])) }, c), c);
   });
+});
+
+test('every card of the first list is tagged Nhi-Thúy', () => {
+  cards.forEach((c) => assert.equal(c.addedBy, 'Nhi-Thúy'));
 });
 
 test('no November dates remain', () => {

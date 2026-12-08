@@ -3,6 +3,7 @@ import { escapeHtml as esc, highlightHtml, cardMatches } from './search.js';
 import { parseDate, weekdayIndex, dayColor, WEEKDAY_SHORT, WEEKDAY_LONG } from './dates.js';
 import { computeStatuses } from './status.js';
 import { amapUrl } from './amap.js';
+import { authorSlot } from './authors.js';
 
 const ICONS = {
   transport: '<path d="M6 16V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v9M6 12h12M8 20l1-3M16 20l-1-3M6 16h12"/>',
@@ -47,10 +48,35 @@ export function renderTabs(days, activeDate, today, editing) {
   return tabs + add;
 }
 
+/** "~1,2 km từ KS Thượng Hải", or the free text alone (e.g. "Trong Ô Trấn"); '' when unknown. */
+export function distanceLabel(p) {
+  const from = p?.distanceFrom ?? '';
+  if (typeof p?.distanceKm === 'number') return `~${String(p.distanceKm).replace('.', ',')} km từ ${from || 'khách sạn'}`;
+  return from;
+}
+
+function distanceChip(p) {
+  const label = distanceLabel(p);
+  if (!label) return '';
+  return `<span class="chip dist" title="Khoảng cách đường chim bay">${esc(label)}</span>`;
+}
+
+function authorChip(card, tokens) {
+  if (!card?.addedBy) return '';
+  return `<span class="chip who" data-slot="${authorSlot(card.addedBy)}" title="Người thêm">${highlightHtml(card.addedBy, tokens)}</span>`;
+}
+
+function warningsHtml(card, tokens) {
+  const list = (card?.warnings ?? []).filter(Boolean);
+  if (!list.length) return '';
+  return `<ul class="warns" aria-label="Cảnh báo">${list.map((w) => `<li><b class="warn-mark" aria-hidden="true">!</b><span>${highlightHtml(w, tokens)}</span></li>`).join('')}</ul>`;
+}
+
 function renderPlace(card, p, pi, tokens) {
   return `<li class="place">
     <div class="place-info">
       <div class="place-name">${highlightHtml(p?.name?.vi || p?.name?.en || p?.name?.zh, tokens)}</div>
+      ${distanceChip(p)}
       ${p?.name?.zh ? `<div class="place-alt zh" lang="zh">${highlightHtml(p.name.zh, tokens)}</div>` : ''}
       ${p?.address ? `<div class="place-addr">${highlightHtml(p.address, tokens)}</div>` : ''}
       ${p?.addressZh ? `<div class="place-addr zh" lang="zh">${highlightHtml(p.addressZh, tokens)}</div>` : ''}
@@ -89,8 +115,9 @@ export function renderStop(card, status, opts) {
     <div class="stop-rail"><span class="dot"></span></div>
     <div class="stop-body">
       ${status === 'now' ? '<div class="now-tag">Đang diễn ra</div>' : ''}
-      <h3 class="stop-title">${icon(card?.category)}<span>${highlightHtml(card?.title?.vi || card?.title?.en, tokens)}</span>${places.length ? '' : copyButton(card.id, -1)}</h3>
+      <h3 class="stop-title">${icon(card?.category)}<span>${highlightHtml(card?.title?.vi || card?.title?.en, tokens)}${authorChip(card, tokens)}</span>${places.length ? '' : copyButton(card.id, -1)}</h3>
       ${card?.title?.zh ? `<p class="stop-sub zh" lang="zh">${highlightHtml(card.title.zh, tokens)}</p>` : ''}
+      ${warningsHtml(card, tokens)}
       ${card?.orphan ? '<p class="note">Hoạt động này chưa có ngày hợp lệ, bấm Sửa để chọn ngày.</p>' : ''}
       ${placesHtml}
       ${card?.note ? `<p class="note">${highlightHtml(card.note, tokens)}</p>` : ''}

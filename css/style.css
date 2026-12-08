@@ -147,6 +147,26 @@ body.editing .rename-day { display: inline-flex; }
 .stop-title svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; color: var(--muted); }
 .stop-sub { margin: 1px 0 0 24px; font-size: 14px; color: var(--muted); }
 
+/* Chips: who added the card, and how far a place is from the hotel */
+.chip {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+}
+.chip.who { margin-left: 8px; vertical-align: 2px; background: #EEF0F3; color: #47525E; }
+.chip.who[data-slot="0"] { background: #FCE8EF; color: #9C2453; }
+.chip.who[data-slot="1"] { background: #E3F1EA; color: #1E6B45; }
+/* "!" warnings: unverified facts or problems spotted in a card */
+.warns { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.warns li {
+  display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 10px;
+  background: #FFF4E0; border: 1px solid #F2C27B; color: #6B3D00; font-size: 13px; line-height: 1.4;
+}
+.warn-mark {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%; background: #C76B00; color: #fff; font-size: 12px; font-weight: 800;
+}
+.chip.dist { margin: 3px 0 2px; background: #EAF2FB; color: #1F5A8F; white-space: normal; }
+
 .places { margin: 10px 0 0; padding: 0; list-style: none; background: var(--surface); border-radius: 14px; border: 1px solid var(--rule); }
 .place { display: flex; gap: 10px; align-items: center; padding: 10px 10px 10px 12px; }
 .place + .place { border-top: 1px solid var(--rule); }
@@ -244,6 +264,8 @@ body.editing .add-stop { display: block; }
 .banner[hidden] { display: none; }
 .seed-box { margin-top: 12px; text-align: center; }
 .seed-box .tool { min-height: 48px; padding: 0 18px; }
+.import-box { margin: 0 0 16px; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px dashed var(--line); }
+.import-box p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
 
 /* ---------- Sheets (dialogs) ---------- */
 dialog.sheet {

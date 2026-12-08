@@ -1,6 +1,7 @@
 // Normalize data coming from Firestore / seed.json and build card data from form values. Pure.
 import { CATEGORIES } from './categories.js';
 import { TZ_OFFSET_HOURS } from './dates.js';
+import { DEFAULT_AUTHOR } from './authors.js';
 
 export { CATEGORIES };
 
@@ -11,6 +12,21 @@ const str = (v) => (typeof v === 'string' ? v : '');
 const trimmed = (v) => str(v).trim();
 const timeOrNull = (v) => (TIME_RE.test(trimmed(v)) ? trimmed(v) : null);
 const safeUrl = (v) => (/^https?:\/\//i.test(trimmed(v)) ? trimmed(v) : '');
+const authorOrDefault = (v) => trimmed(v) || DEFAULT_AUTHOR;
+
+/** Warning lines ("!" notes): an array or newline-separated text, blanks and duplicates dropped. */
+export function normalizeWarnings(raw) {
+  const lines = Array.isArray(raw) ? raw : String(raw ?? '').split('\n');
+  return [...new Set(lines.map((l) => trimmed(typeof l === 'string' ? l : '')).filter(Boolean))];
+}
+
+/** Kilometres to the hotel, one decimal; anything that is not a non-negative number means unknown. */
+function distanceOrNull(v) {
+  if (v === null || v === undefined || trimmed(String(v)) === '') return null;
+  const n = Number(String(v).replace(',', '.'));
+  if (!Number.isFinite(n) || n < 0) return null;
+  return Math.round(n * 10) / 10;
+}
 
 function names(raw) {
   return { vi: str(raw?.vi), en: str(raw?.en), zh: str(raw?.zh) };
@@ -22,6 +38,8 @@ export function normalizePlace(raw) {
     address: str(raw?.address),
     addressZh: str(raw?.addressZh),
     amapQuery: str(raw?.amapQuery),
+    distanceKm: distanceOrNull(raw?.distanceKm),
+    distanceFrom: str(raw?.distanceFrom),
   };
 }
 
@@ -45,6 +63,9 @@ export function normalizeCard(raw, id) {
     places: Array.isArray(raw?.places) ? raw.places.map(normalizePlace) : [],
     note: str(raw?.note),
     links: normalizeLinks(raw?.links),
+    addedBy: authorOrDefault(raw?.addedBy),
+    importKey: str(raw?.importKey),
+    warnings: normalizeWarnings(raw?.warnings),
   };
 }
 
@@ -88,6 +109,8 @@ export function buildCardData(values) {
       address: trimmed(p?.address),
       addressZh: trimmed(p?.addressZh),
       amapQuery: trimmed(p?.amapQuery),
+      distanceKm: distanceOrNull(p?.distanceKm),
+      distanceFrom: trimmed(p?.distanceFrom),
     }))
     .filter((p) => p.name.vi || p.name.en || p.name.zh || p.address || p.addressZh);
 
@@ -106,6 +129,8 @@ export function buildCardData(values) {
       places,
       note: trimmed(values?.note),
       links,
+      addedBy: authorOrDefault(values?.addedBy),
+      warnings: normalizeWarnings(values?.warnings),
     },
   };
 }

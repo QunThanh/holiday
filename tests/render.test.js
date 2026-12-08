@@ -68,3 +68,39 @@ test('renderStop tells the editor when a card has no valid date', () => {
   const html = renderStop({ ...normalizeCard({ title: { vi: 'Lạc' } }, 'o'), orphan: true }, 'upcoming', opts);
   assert.ok(html.includes('chưa có ngày hợp lệ'));
 });
+
+test('renderStop shows who added the card and how far each place is', () => {
+  const card = normalizeCard({
+    title: { vi: 'Ăn' }, addedBy: 'Thanh',
+    places: [
+      { name: { vi: 'A' }, distanceKm: 1.2, distanceFrom: 'KS Thượng Hải' },
+      { name: { vi: 'B' }, distanceFrom: 'Trong Ô Trấn' },
+      { name: { vi: 'C' } },
+    ],
+  }, 'a');
+  const html = renderStop(card, 'upcoming', { tokens: [], expanded: true });
+  assert.match(html, /class="chip who" data-slot="1"[^>]*>Thanh</);
+  assert.ok(html.includes('~1,2 km từ KS Thượng Hải'));
+  assert.ok(html.includes('>Trong Ô Trấn<'));
+  assert.equal(html.match(/class="chip dist"/g).length, 2);
+});
+
+test('cards without an author show the first list’s author', () => {
+  const html = renderStop(normalizeCard({ title: { vi: 'A' } }, 'a'), 'upcoming', opts);
+  assert.match(html, /data-slot="0"[^>]*>Nhi-Thúy</);
+});
+
+test('search finds cards by author without diacritics', () => {
+  const thanh = normalizeCard({ title: { vi: 'A' }, date: days[1].date, addedBy: 'Thanh' }, 't');
+  const res = renderResults({ days, cards: [...cards, thanh], nowMs: 0, tokens: queryTokens('thanh'), query: 'thanh' });
+  // "Thành Đô" in a hotpot name also matches "thanh"
+  assert.ok(res.html.includes('data-id="t"'));
+  assert.ok(renderResults({ days, cards, nowMs: 0, tokens: queryTokens('nhi thuy'), query: 'nhi thuy' }).total === cards.length);
+});
+
+test('renderStop shows each warning with a "!" mark, escaped', () => {
+  const html = renderStop(normalizeCard({ title: { vi: 'A' }, warnings: ['Chưa xác minh <b>', 'Hai'] }, 'a'), 'upcoming', opts);
+  assert.equal(html.match(/class="warn-mark"[^>]*>!</g).length, 2);
+  assert.ok(html.includes('Chưa xác minh &lt;b&gt;'));
+  assert.ok(!renderStop(normalizeCard({ title: { vi: 'B' } }, 'b'), 'upcoming', opts).includes('class="warns"'));
+});

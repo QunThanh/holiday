@@ -43,10 +43,11 @@ Làm theo [docs/firebase-setup.md](docs/firebase-setup.md) (khoảng 10 phút, g
 | `index.html`, `css/style.css` | Khung trang và giao diện |
 | `js/app.js` | Điểm vào: trạng thái, chọn store, render, vuốt đổi ngày |
 | `js/render.js` | Dựng HTML cho tab, ngày, kết quả tìm kiếm |
-| `js/search.js`, `js/status.js`, `js/dates.js`, `js/model.js`, `js/order.js`, `js/amap.js`, `js/copy-items.js` | Logic thuần, có test |
+| `js/search.js`, `js/status.js`, `js/dates.js`, `js/model.js`, `js/order.js`, `js/amap.js`, `js/copy-items.js`, `js/imports.js`, `js/authors.js` | Logic thuần, có test |
 | `js/editor.js`, `js/drag.js`, `js/copy-menu.js` | Mode Sửa, kéo thả, menu Copy |
 | `js/store-local.js`, `js/store-firestore.js` | Dữ liệu mẫu trong bộ nhớ / Firestore + Auth |
 | `js/config.js` | Cấu hình Firebase (công khai được) |
 | `sw.js` | Service worker cho chế độ offline |
 | `firestore.rules` | Quy tắc bảo mật Firestore |
-| `data/seed.json` | Lịch trình ban đầu |
+| `data/seed.json` | Lịch trình ban đầu (người thêm: Nhi-Thúy) |
+| `data/additions.json` | Địa điểm thêm sau (người thêm: Thanh) và cảnh báo **!** cho card cũ. Chỉ thêm, không bao giờ sửa nội dung card của người khác. Vào mode **Sửa**, bấm **Nạp N mục** để đưa lên Firebase; nạp lại không bị trùng |

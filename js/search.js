@@ -24,10 +24,11 @@ export function queryTokens(query) {
 
 export function cardHaystack(card, day) {
   const parts = [
-    card?.title?.vi, card?.title?.en, card?.title?.zh, card?.note, CATEGORIES[card?.category],
+    card?.title?.vi, card?.title?.en, card?.title?.zh, card?.note, CATEGORIES[card?.category], card?.addedBy,
     day?.label, day?.alt,
     ...(card?.places ?? []).flatMap((p) => [p?.name?.vi, p?.name?.en, p?.name?.zh, p?.address, p?.addressZh]),
     ...(card?.links ?? []).map((l) => l?.label),
+    ...(card?.warnings ?? []),
   ];
   return normalize(parts.filter(Boolean).join(' '));
 }

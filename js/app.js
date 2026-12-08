@@ -6,11 +6,12 @@ import { createLocalStore } from './store-local.js';
 import { renderTabs, renderDay, renderResults, sortByOrder, shortDay } from './render.js';
 import { todayDate, dayColor } from './dates.js';
 import { computeStatuses } from './status.js';
-import { queryTokens } from './search.js';
+import { queryTokens, escapeHtml as esc } from './search.js';
 import { copyItems } from './copy-items.js';
 import { initCopyMenu } from './copy-menu.js';
 import { initEditor } from './editor.js';
 import { initDrag } from './drag.js';
+import { pendingImports, applyImports } from './imports.js';
 
 const TICK_MS = 60000;
 const SEARCH_DEBOUNCE_MS = 150;
@@ -37,6 +38,7 @@ const state = {
   pendingRender: false,
   showingSample: false,
   serverConfirmed: false,
+  additions: null,
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -118,7 +120,7 @@ function render(direction) {
     tokens: [],
     expandedIds: state.expandedIds,
   });
-  main.innerHTML = `<div class="view${direction ? ' enter-' + direction : ''}" style="--line:${dayColor(dayIndex(day.date))}">${html}${seedBox()}</div>`;
+  main.innerHTML = `<div class="view${direction ? ' enter-' + direction : ''}" style="--line:${dayColor(dayIndex(day.date))}">${importBox()}${html}${seedBox()}</div>`;
 }
 
 // Feature hooks, filled in by later features (copy menu, editor)
@@ -130,6 +132,21 @@ function seedBox() {
   // Only offer seeding when the server confirmed the trip is empty, never on a cache-only result
   if (!state.editing || !state.serverConfirmed || state.showingSample || (state.cards?.length ?? 0) > 0) return '';
   return '<div class="seed-box"><button class="tool" type="button" data-act="seed">Nạp lịch trình ban đầu</button></div>';
+}
+
+function pendingAdditions() {
+  return pendingImports(state.additions, state.cards);
+}
+
+function importBox() {
+  // Same guard as seeding: a cache-only snapshot may be missing cards that the server has
+  if (!canEdit(state) || !state.additions) return '';
+  if (state.storeKind === 'firestore' && !state.serverConfirmed) return '';
+  if ((state.cards?.length ?? 0) === 0) return '';
+  const { adds, patches, total } = pendingAdditions();
+  if (!total) return '';
+  const parts = [adds.length ? `${adds.length} địa điểm mới` : '', patches.length ? `cảnh báo ! cho ${patches.length} hoạt động` : ''].filter(Boolean);
+  return `<div class="seed-box import-box"><p>Có ${esc(parts.join(', '))} chưa nạp lên lịch.</p><button class="tool" type="button" data-act="import">Nạp ${total} mục</button></div>`;
 }
 
 function setActiveDate(date, direction) {
@@ -206,15 +223,28 @@ function flushPendingRender() {
   render();
 }
 
-async function loadSeed() {
+async function fetchJson(url, fallback) {
   try {
-    const res = await fetch('data/seed.json');
+    const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    return await res.json();
+    return (await res.json()) ?? fallback;
   } catch (err) {
-    console.warn('seed.json not available', err);
-    return { days: [], cards: [] };
+    console.warn(url + ' not available', err);
+    return fallback;
   }
+}
+
+async function loadAdditions() {
+  if (state.additions) return state.additions;
+  const additions = await fetchJson('data/additions.json', null);
+  state.additions = additions;
+  return additions;
+}
+
+// The initial list (seed.json) with later additions already applied
+async function loadSeed() {
+  const [seed, additions] = await Promise.all([fetchJson('data/seed.json', { days: [], cards: [] }), loadAdditions()]);
+  return applyImports(seed, additions);
 }
 
 // Show the bundled itinerary instead of an endless loading state; real data replaces it when it arrives
@@ -254,6 +284,19 @@ const seedInitialData = singleFlight(async () => {
   try {
     await store?.seed(seed);
     toast('Đã nạp lịch trình ban đầu');
+  } catch (err) {
+    toast('Không nạp được: ' + (err?.message ?? 'lỗi không rõ'));
+  }
+});
+
+// Guarded so a double tap cannot add the same cards twice
+const importAdditions = singleFlight(async () => {
+  const { adds, patches, total } = pendingAdditions();
+  if (!total) return;
+  try {
+    for (const card of adds) await store?.addCard(card);
+    for (const { id, patch } of patches) await store?.updateCard(id, patch);
+    toast(`Đã nạp ${total} mục`);
   } catch (err) {
     toast('Không nạp được: ' + (err?.message ?? 'lỗi không rõ'));
   }
@@ -324,6 +367,10 @@ function bindViewEvents() {
     }
     if (act === 'rename-day' && date) {
       editor?.openDayForm(date);
+      return;
+    }
+    if (act === 'import') {
+      importAdditions();
       return;
     }
     if (act === 'seed') seedInitialData();
@@ -426,6 +473,8 @@ async function boot() {
     toast,
   });
   bindViewEvents();
+  // Needed for the "import new items" box in edit mode; harmless if it is missing
+  loadAdditions().then(() => renderUnlessBusy());
   setTimeout(() => {
     if (state.loaded) return;
     showSampleData(BANNER_NO_FIREBASE);
