@@ -1,0 +1,7 @@
+# Superpowers planning docs and execution workspace (not published)
+.superpowers/
+docs/superpowers/
+
+# Private files (hotel bookings, source CSV) and the throwaway mockup
+assets/
+mockup/

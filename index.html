@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Lịch trình Thượng Hải · Ô Trấn · Hàng Châu</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <h1>Thượng Hải, Ô Trấn, Hàng Châu <small>10 – 15/12/2026</small></h1>
+      <span class="edit-flag">Đang chỉnh sửa</span>
+      <button class="btn-edit" id="btnEdit" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
+        <span id="btnEditText">Sửa</span>
+      </button>
+    </div>
+    <div class="search" id="searchBox">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <label for="q" class="sr-only">Tìm kiếm</label>
+      <input id="q" type="search" placeholder="Tìm nơi, món ăn: Việt, English, 中文" autocomplete="off" enterkeyhint="search">
+      <button class="clear" id="clearQ" type="button" aria-label="Xoá tìm kiếm">✕</button>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Chọn ngày"></nav>
+    <p class="results-bar" id="resultsBar" aria-live="polite"></p>
+  </div>
+</header>
+
+<div class="banner" id="banner" role="status" hidden></div>
+
+<main id="main"></main>
+
+
+<!-- Login sheet -->
+<dialog class="sheet" id="dlgLogin">
+  <form method="dialog" id="formLogin">
+    <div class="sheet-head"><h2>Vào chế độ chỉnh sửa</h2><button class="sheet-x" type="button" data-close aria-label="Đóng">✕</button></div>
+    <div class="sheet-body">
+      <label class="field"><span>Mật khẩu</span>
+        <input type="password" id="pw" autocomplete="current-password" required>
+      </label>
+      <p class="error" id="pwError" aria-live="polite"></p>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" data-close>Huỷ</button>
+      <button class="primary" id="pwSubmit" value="ok">Vào chỉnh sửa</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Card form sheet -->
+<dialog class="sheet" id="dlgCard">
+  <form method="dialog" id="formCard">
+    <div class="sheet-head"><h2 id="cardFormTitle">Sửa hoạt động</h2><button class="sheet-x" type="button" data-close aria-label="Đóng">✕</button></div>
+    <div class="sheet-body" id="cardFormBody"></div>
+    <div class="sheet-foot">
+      <button type="button" data-close>Huỷ</button>
+      <button class="primary" id="cardSubmit" value="ok">Lưu thay đổi</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Confirm sheet -->
+<dialog class="sheet" id="dlgConfirm">
+  <form method="dialog">
+    <div class="sheet-head"><h2 id="confirmTitle">Xoá hoạt động?</h2></div>
+    <div class="sheet-body"><p class="hint" id="confirmText" style="margin:0"></p></div>
+    <div class="sheet-foot">
+      <button type="button" data-close>Giữ lại</button>
+      <button class="danger" value="ok">Xoá</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Day sheet -->
+<dialog class="sheet" id="dlgDay">
+  <form method="dialog" id="formDay">
+    <div class="sheet-head"><h2 id="dayFormTitle">Thêm ngày</h2><button class="sheet-x" type="button" data-close aria-label="Đóng">✕</button></div>
+    <div class="sheet-body">
+      <label class="field"><span>Ngày</span><input type="date" id="dDate" required></label>
+      <label class="field"><span>Tên ngày (ví dụ: Thượng Hải → Ô Trấn)</span><input id="dLabel"></label>
+      <label class="field"><span>Múi giờ</span>
+        <select id="dTz">
+          <option value="Asia/Shanghai">Giờ Trung Quốc (GMT+8)</option>
+          <option value="Asia/Ho_Chi_Minh">Giờ Việt Nam (GMT+7)</option>
+        </select>
+      </label>
+      <p class="error" id="dayError" aria-live="polite"></p>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" data-close>Huỷ</button>
+      <button class="primary" id="daySubmit" value="ok">Lưu ngày</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="copy-menu" id="copyMenu" role="menu" aria-label="Chọn nội dung để copy" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

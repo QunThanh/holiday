@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everyone with the link can read; only the single editor account can write.
+    // Replace <EDITOR_UID> with the UID of editor@shanghai-trip.local (Authentication → Users).
+    match /{coll}/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == "<EDITOR_UID>";
+    }
+  }
+}

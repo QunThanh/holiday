@@ -1,0 +1,781 @@
+{
+  "days": [
+    {
+      "date": "2026-12-10",
+      "label": "Việt Nam → Thượng Hải",
+      "alt": "Vietnam Shanghai 越南 上海",
+      "tz": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "date": "2026-12-11",
+      "label": "Thượng Hải",
+      "alt": "Shanghai 上海",
+      "tz": "Asia/Shanghai"
+    },
+    {
+      "date": "2026-12-12",
+      "label": "Thượng Hải",
+      "alt": "Shanghai 上海",
+      "tz": "Asia/Shanghai"
+    },
+    {
+      "date": "2026-12-13",
+      "label": "Thượng Hải → Ô Trấn",
+      "alt": "Shanghai Wuzhen 上海 乌镇",
+      "tz": "Asia/Shanghai"
+    },
+    {
+      "date": "2026-12-14",
+      "label": "Ô Trấn → Hàng Châu",
+      "alt": "Wuzhen Hangzhou 乌镇 杭州",
+      "tz": "Asia/Shanghai"
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Hàng Châu → Thượng Hải",
+      "alt": "Hangzhou Shanghai 杭州 上海",
+      "tz": "Asia/Shanghai"
+    }
+  ],
+  "cards": [
+    {
+      "date": "2026-12-10",
+      "order": 1000,
+      "timeStart": "16:05",
+      "timeEnd": null,
+      "category": "transport",
+      "title": {
+        "vi": "Ra sân bay",
+        "en": "Head to the airport",
+        "zh": "前往机场"
+      },
+      "places": [],
+      "note": "Giờ có mặt tại sân bay.",
+      "links": []
+    },
+    {
+      "date": "2026-12-10",
+      "order": 2000,
+      "timeStart": "20:05",
+      "timeEnd": null,
+      "category": "transport",
+      "title": {
+        "vi": "Khởi hành bay",
+        "en": "Flight departs",
+        "zh": "航班起飞"
+      },
+      "places": [],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 3000,
+      "timeStart": "01:00",
+      "timeEnd": null,
+      "category": "transport",
+      "title": {
+        "vi": "Tới sân bay Thượng Hải",
+        "en": "Arrive in Shanghai",
+        "zh": "抵达上海"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Sân bay Phố Đông",
+            "en": "Pudong International Airport",
+            "zh": "上海浦东国际机场"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "上海浦东国际机场"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 4000,
+      "timeStart": "06:00",
+      "timeEnd": "07:00",
+      "category": "transport",
+      "title": {
+        "vi": "Sân bay về trung tâm",
+        "en": "Airport to city centre",
+        "zh": "机场到市区"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Ga Long Dương (Maglev)",
+            "en": "Longyang Road Station",
+            "zh": "龙阳路站"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "龙阳路站"
+        }
+      ],
+      "note": "Metro line 2: khoảng 1 tiếng, chạy từ 6h.\nMaglev tới ga Longyang Road: 8 phút, chạy từ 7h, rồi nối Metro line 2.\nCần tìm hiểu cách mua vé và di chuyển.",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 5000,
+      "timeStart": "07:30",
+      "timeEnd": "08:00",
+      "category": "hotel",
+      "title": {
+        "vi": "Tới khách sạn gửi đồ",
+        "en": "Drop bags at the hotel",
+        "zh": "到酒店寄存行李"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Home Inn The Bund Waibaidu",
+            "en": "Home Inn Shanghai The Bund Waibaidu Bridge",
+            "zh": "如家上海外滩外白渡桥四川北路店"
+          },
+          "address": "No.818 Sichuan North Road",
+          "addressZh": "四川北路818号",
+          "amapQuery": "如家上海外滩外白渡桥四川北路店"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 6000,
+      "timeStart": null,
+      "timeEnd": null,
+      "category": "food",
+      "title": {
+        "vi": "Ăn sáng: bánh trứng",
+        "en": "Breakfast: egg pancake stall",
+        "zh": "早餐：蛋饼摊"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Dingxing Road Danbingtan",
+            "en": "Dingxing Road egg pancake stall",
+            "zh": "定兴路蛋饼摊"
+          },
+          "address": "No. 6 Dingxing Road, Huangpu",
+          "addressZh": "上海市黄浦区定兴路6号",
+          "amapQuery": "上海市黄浦区定兴路6号"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 7000,
+      "timeStart": null,
+      "timeEnd": null,
+      "category": "sight",
+      "title": {
+        "vi": "Dạo Wukang Road và Anfu Road",
+        "en": "Walk Wukang Road to Anfu Road",
+        "zh": "武康路、安福路散步"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Đường Wukang",
+            "en": "Wukang Road",
+            "zh": "武康路"
+          },
+          "address": "Xuhui",
+          "addressZh": "",
+          "amapQuery": "武康路"
+        },
+        {
+          "name": {
+            "vi": "Đường Anfu",
+            "en": "Anfu Road",
+            "zh": "安福路"
+          },
+          "address": "Xuhui",
+          "addressZh": "",
+          "amapQuery": "安福路"
+        }
+      ],
+      "note": "Hai đường cách nhau 15 phút đi bộ.",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 8000,
+      "timeStart": null,
+      "timeEnd": null,
+      "category": "food",
+      "title": {
+        "vi": "Ăn trưa: mì cua lông",
+        "en": "Lunch: hairy crab noodles",
+        "zh": "午餐：蟹粉面"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Yunhe Noodle Restaurant",
+            "en": "Yunhe Noodle Restaurant",
+            "zh": "云和面馆"
+          },
+          "address": "803 Huashan Road, Changning",
+          "addressZh": "长宁区华山路803号",
+          "amapQuery": "长宁区华山路803号"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 9000,
+      "timeStart": "14:00",
+      "timeEnd": null,
+      "category": "hotel",
+      "title": {
+        "vi": "Check in khách sạn",
+        "en": "Hotel check-in",
+        "zh": "酒店入住"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Home Inn The Bund Waibaidu",
+            "en": "Home Inn Shanghai The Bund Waibaidu Bridge",
+            "zh": "如家上海外滩外白渡桥四川北路店"
+          },
+          "address": "No.818 Sichuan North Road",
+          "addressZh": "四川北路818号",
+          "amapQuery": "如家上海外滩外白渡桥四川北路店"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 10000,
+      "timeStart": "16:30",
+      "timeEnd": null,
+      "category": "sight",
+      "title": {
+        "vi": "Đi The Bund (Bến Thượng Hải)",
+        "en": "The Bund",
+        "zh": "外滩"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Bến Thượng Hải",
+            "en": "The Bund",
+            "zh": "外滩"
+          },
+          "address": "Zhongshan Rd (E-1), Huangpu",
+          "addressZh": "中山东一路",
+          "amapQuery": "外滩"
+        }
+      ],
+      "note": "17:30 lên đèn.",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 11000,
+      "timeStart": "19:00",
+      "timeEnd": "19:30",
+      "category": "food",
+      "title": {
+        "vi": "Ăn tối: lẩu",
+        "en": "Dinner: hotpot",
+        "zh": "晚餐：火锅"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "YuNanNan",
+            "en": "YuNanNan",
+            "zh": ""
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "YuNanNan"
+        },
+        {
+          "name": {
+            "vi": "Zuo Ting You Yuan Beef Hotpot",
+            "en": "Zuo Ting You Yuan Fresh Beef Hotpot",
+            "zh": "左庭右院鲜牛肉火锅"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "左庭右院鲜牛肉火锅"
+        },
+        {
+          "name": {
+            "vi": "Zhu Guang Yu Hotpot (gần trung tâm)",
+            "en": "Zhu Guang Yu Hotpot",
+            "zh": "朱光玉火锅馆"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "朱光玉火锅馆"
+        },
+        {
+          "name": {
+            "vi": "Qing Ting lẩu Thành Đô",
+            "en": "Qing Ting Chengdu Hotpot",
+            "zh": "卿庭·成都鲜货火锅"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "卿庭成都鲜货火锅"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-11",
+      "order": 12000,
+      "timeStart": "20:30",
+      "timeEnd": "21:00",
+      "category": "sight",
+      "title": {
+        "vi": "Đại lộ Nam Kinh",
+        "en": "Nanjing Road",
+        "zh": "南京路步行街"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Phố đi bộ Nam Kinh",
+            "en": "Nanjing Road Pedestrian Street",
+            "zh": "南京路步行街"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "南京路步行街"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 13000,
+      "timeStart": "08:30",
+      "timeEnd": "09:00",
+      "category": "food",
+      "title": {
+        "vi": "Ăn sáng: Fengyu",
+        "en": "Breakfast: Fengyu",
+        "zh": "早餐：丰裕"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Fengyu",
+            "en": "Fengyu Shengjian",
+            "zh": "丰裕生煎"
+          },
+          "address": "136 Sichuan Road Middle",
+          "addressZh": "四川中路136号",
+          "amapQuery": "丰裕 四川中路136号"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 14000,
+      "timeStart": "10:00",
+      "timeEnd": null,
+      "category": "sight",
+      "title": {
+        "vi": "Bến Thượng Hải, đường Tứ Xuyên",
+        "en": "The Bund, Sichuan Road",
+        "zh": "外滩、四川中路"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Khách sạn Hoà Bình",
+            "en": "Fairmont Peace Hotel",
+            "zh": "和平饭店"
+          },
+          "address": "20 Nanjing Road East",
+          "addressZh": "南京东路20号",
+          "amapQuery": "和平饭店"
+        }
+      ],
+      "note": "Đặt xe đến Peace Hotel.",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 15000,
+      "timeStart": "11:30",
+      "timeEnd": null,
+      "category": "food",
+      "title": {
+        "vi": "Brunch và cà phê",
+        "en": "Brunch and coffee",
+        "zh": "早午餐和咖啡"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Dogout Brunch & Bistro",
+            "en": "Dogout Brunch & Bistro",
+            "zh": ""
+          },
+          "address": "19-2 Fuzhou Lu",
+          "addressZh": "福州路19-2号",
+          "amapQuery": "福州路19-2号"
+        },
+        {
+          "name": {
+            "vi": "The Rei Coffee",
+            "en": "The Rei Coffee",
+            "zh": ""
+          },
+          "address": "19-2 Fuzhou Lu",
+          "addressZh": "福州路19-2号",
+          "amapQuery": "The Rei Coffee 福州路"
+        }
+      ],
+      "note": "Gần đường Sichuan Zhong Lu, quận Hoàng Phố.",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 16000,
+      "timeStart": "12:30",
+      "timeEnd": null,
+      "category": "food",
+      "title": {
+        "vi": "Ăn trưa: Long Time Ago",
+        "en": "Lunch: Long Time Ago",
+        "zh": "午餐：很久以前"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Long Time Ago",
+            "en": "Long Time Ago skewers",
+            "zh": "很久以前羊肉串"
+          },
+          "address": "Nhiều chi nhánh",
+          "addressZh": "",
+          "amapQuery": "很久以前羊肉串"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 17000,
+      "timeStart": "13:30",
+      "timeEnd": "15:30",
+      "category": "hotel",
+      "title": {
+        "vi": "Về khách sạn nghỉ trưa",
+        "en": "Rest at the hotel",
+        "zh": "回酒店午休"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Home Inn The Bund Waibaidu",
+            "en": "Home Inn Shanghai The Bund Waibaidu Bridge",
+            "zh": "如家上海外滩外白渡桥四川北路店"
+          },
+          "address": "No.818 Sichuan North Road",
+          "addressZh": "四川北路818号",
+          "amapQuery": "如家上海外滩外白渡桥四川北路店"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 18000,
+      "timeStart": "16:00",
+      "timeEnd": null,
+      "category": "sight",
+      "title": {
+        "vi": "Tân Thiên Địa",
+        "en": "Xintiandi",
+        "zh": "新天地"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Tân Thiên Địa",
+            "en": "Xintiandi",
+            "zh": "新天地"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "上海新天地"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 19000,
+      "timeStart": "17:30",
+      "timeEnd": null,
+      "category": "shopping",
+      "title": {
+        "vi": "Dự Viên mua quà",
+        "en": "Yuyuan souvenirs",
+        "zh": "豫园买礼物"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Dự Viên",
+            "en": "Yuyuan Garden",
+            "zh": "豫园"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "豫园"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 20000,
+      "timeStart": "18:30",
+      "timeEnd": null,
+      "category": "food",
+      "title": {
+        "vi": "Ăn tối: Banu Hotpot",
+        "en": "Dinner: Banu Hotpot",
+        "zh": "晚餐：巴奴毛肚火锅"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Banu Hotpot",
+            "en": "Banu Hotpot",
+            "zh": "巴奴毛肚火锅"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "巴奴毛肚火锅"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 21000,
+      "timeStart": "19:30",
+      "timeEnd": null,
+      "category": "sight",
+      "title": {
+        "vi": "Trà quán Dự Viên",
+        "en": "Yuyuan Teahouse",
+        "zh": "湖心亭茶楼"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Trà quán Hồ Tâm Đình",
+            "en": "Huxinting Teahouse",
+            "zh": "湖心亭茶楼"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "湖心亭茶楼"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 22000,
+      "timeStart": "21:00",
+      "timeEnd": null,
+      "category": "sight",
+      "title": {
+        "vi": "Lục Gia Chuỷ",
+        "en": "Lujiazui",
+        "zh": "陆家嘴"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Lục Gia Chuỷ",
+            "en": "Lujiazui",
+            "zh": "陆家嘴"
+          },
+          "address": "Pudong",
+          "addressZh": "",
+          "amapQuery": "陆家嘴"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-12",
+      "order": 23000,
+      "timeStart": null,
+      "timeEnd": null,
+      "category": "food",
+      "title": {
+        "vi": "Ăn khuya: tôm hùm đất",
+        "en": "Late snack: crayfish",
+        "zh": "夜宵：小龙虾"
+      },
+      "places": [],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-13",
+      "order": 24000,
+      "timeStart": "08:30",
+      "timeEnd": "09:00",
+      "category": "food",
+      "title": {
+        "vi": "Ăn sáng: Lai Lai xiao long bao",
+        "en": "Breakfast: Lai Lai soup dumplings",
+        "zh": "早餐：莱莱小笼"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Lai Lai Xiao Long",
+            "en": "Lai Lai Xiao Long",
+            "zh": "莱莱小笼"
+          },
+          "address": "504 Tianjin Rd, Huangpu",
+          "addressZh": "天津路504号",
+          "amapQuery": "莱莱小笼 天津路504号"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-13",
+      "order": 25000,
+      "timeStart": "12:00",
+      "timeEnd": "13:30",
+      "category": "transport",
+      "title": {
+        "vi": "Xe buýt Thượng Hải → Ô Trấn",
+        "en": "Bus Shanghai to Wuzhen",
+        "zh": "大巴 上海→乌镇"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Bến xe đường dài phía Nam",
+            "en": "Shanghai South Long-Distance Bus Station",
+            "zh": "上海长途客运南站"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "上海长途客运南站"
+        }
+      ],
+      "note": "Cần ra bến trước 2 tiếng.\n10:00 bắt đầu di chuyển.",
+      "links": []
+    },
+    {
+      "date": "2026-12-13",
+      "order": 26000,
+      "timeStart": "15:00",
+      "timeEnd": null,
+      "category": "hotel",
+      "title": {
+        "vi": "Check in Ô Trấn",
+        "en": "Check in at Wuzhen",
+        "zh": "乌镇入住"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Ô Trấn",
+            "en": "Wuzhen",
+            "zh": "乌镇"
+          },
+          "address": "Tongxiang, Jiaxing",
+          "addressZh": "",
+          "amapQuery": "乌镇"
+        }
+      ],
+      "note": "",
+      "links": []
+    },
+    {
+      "date": "2026-12-14",
+      "order": 27000,
+      "timeStart": null,
+      "timeEnd": null,
+      "category": "food",
+      "title": {
+        "vi": "Tiệm bánh Butterful & Creamorous",
+        "en": "Butterful & Creamorous bakery",
+        "zh": "Butterful & Creamorous 面包店"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Butterful & Creamorous",
+            "en": "Butterful & Creamorous, Kerry Centre",
+            "zh": "杭州嘉里中心"
+          },
+          "address": "Yan'an Road No.385, Hangzhou Kerry Centre L127a",
+          "addressZh": "延安路385号",
+          "amapQuery": "Butterful & Creamorous 杭州嘉里中心"
+        }
+      ],
+      "note": "Bánh và nước đều ngon.",
+      "links": []
+    },
+    {
+      "date": "2026-12-15",
+      "order": 28000,
+      "timeStart": "18:00",
+      "timeEnd": "19:00",
+      "category": "transport",
+      "title": {
+        "vi": "Tàu cao tốc về Thượng Hải",
+        "en": "High-speed train to Shanghai",
+        "zh": "高铁 杭州→上海"
+      },
+      "places": [],
+      "note": "Cần ra ga sớm 2 tiếng.",
+      "links": [
+        {
+          "label": "Xem vé trên Trip.com",
+          "url": "https://vn.trip.com/trains/china/list?locale=vi-vn&departureStationName=Hangzhou&arrivalStationName=Shanghai&departureCityId=17&arrivalCityId=2&departureCountryCode=CN&arrivalCountryCode=CN&departDate=2026-12-15&highSpeedOnly=1"
+        }
+      ]
+    }
+  ]
+}
