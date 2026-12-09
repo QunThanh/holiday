@@ -1211,6 +1211,51 @@
       ]
     },
     {
+      "importKey": "th-hz-train-checkin",
+      "addedBy": "Thanh",
+      "date": "2026-12-15",
+      "order": 27800,
+      "timeStart": "15:37",
+      "timeEnd": null,
+      "category": "transport",
+      "title": {
+        "vi": "Check-in Trạm Cao tốc",
+        "en": "Train station check-in",
+        "zh": "高铁站进站"
+      },
+      "places": [
+        {
+          "name": {
+            "vi": "Ga Hàng Châu Đông",
+            "en": "Hangzhou East Railway Station",
+            "zh": "杭州东站"
+          },
+          "address": "",
+          "addressZh": "",
+          "amapQuery": "杭州东站",
+          "distanceKm": null,
+          "distanceFrom": ""
+        }
+      ],
+      "note": "Có mặt ở ga Hàng Châu Đông trước giờ tàu 2 tiếng: tàu G238 chạy 17:37, cửa soát vé 16B.\nVé của Thanh: hạng 2 (二等座), toa 04, ghế 01F.\nNhớ lấy vali đã gửi ở lễ tân KS trước khi ra ga.\nMang hộ chiếu gốc đã dùng để mua vé để qua cổng soát vé.",
+      "links": [],
+      "codes": [
+        {
+          "label": "Tàu",
+          "value": "G238"
+        },
+        {
+          "label": "Cửa soát vé",
+          "value": "16B"
+        },
+        {
+          "label": "Toa, ghế",
+          "value": "04车01F号"
+        }
+      ],
+      "warnings": []
+    },
+    {
       "importKey": "th-sh-airport-checkin-return",
       "addedBy": "Thanh",
       "date": "2026-12-15",
