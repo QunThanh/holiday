@@ -27,9 +27,13 @@
             "zh": "机场值机"
           }
         },
+        "timeStart": {
+          "from": "16:05",
+          "to": "16:30"
+        },
         "note": {
           "from": "Giờ có mặt tại sân bay.",
-          "to": "Có mặt ở sân bay Tân Sơn Nhất, nhà ga 2 trước giờ bay 4 tiếng: chuyến VJ5010 cất cánh 20:05."
+          "to": "Có mặt ở sân bay Tân Sơn Nhất, nhà ga 2 trước giờ bay 4 tiếng: chuyến VJ5010 cất cánh 20:30."
         },
         "codes": {
           "from": [],
@@ -61,9 +65,13 @@
             "zh": "VJ5010 航班 胡志明市→上海"
           }
         },
+        "timeStart": {
+          "from": "20:05",
+          "to": "20:30"
+        },
         "note": {
           "from": "",
-          "to": "VietJet Air VJ5010, Airbus A321, hạng Eco, bay thẳng 3 tiếng 55 phút.\nĐi: Tân Sơn Nhất (SGN), nhà ga 2.\nĐến: Phố Đông (PVG), nhà ga 2, lúc 01:00 ngày 11/12 giờ Trung Quốc.\nMã đặt chỗ này cho 2 khách."
+          "to": "VietJet Air VJ5010, Airbus A321, hạng Eco, bay thẳng 3 tiếng 55 phút.\nĐi: Tân Sơn Nhất (SGN), nhà ga 2.\nĐến: Phố Đông (PVG), nhà ga 2, lúc 01:25 ngày 11/12 giờ Trung Quốc.\nMã đặt chỗ này cho 2 khách."
         },
         "codes": {
           "from": [],
@@ -82,11 +90,49 @@
     },
     {
       "match": {
+        "titleVi": "Check-in sân bay",
+        "date": "2026-12-10",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "timeStart": {
+          "from": "16:05",
+          "to": "16:30"
+        },
+        "note": {
+          "from": "Có mặt ở sân bay Tân Sơn Nhất, nhà ga 2 trước giờ bay 4 tiếng: chuyến VJ5010 cất cánh 20:05.",
+          "to": "Có mặt ở sân bay Tân Sơn Nhất, nhà ga 2 trước giờ bay 4 tiếng: chuyến VJ5010 cất cánh 20:30."
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Bay VJ5010 đi Thượng Hải",
+        "date": "2026-12-10",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "timeStart": {
+          "from": "20:05",
+          "to": "20:30"
+        },
+        "note": {
+          "from": "VietJet Air VJ5010, Airbus A321, hạng Eco, bay thẳng 3 tiếng 55 phút.\nĐi: Tân Sơn Nhất (SGN), nhà ga 2.\nĐến: Phố Đông (PVG), nhà ga 2, lúc 01:00 ngày 11/12 giờ Trung Quốc.\nMã đặt chỗ này cho 2 khách.",
+          "to": "VietJet Air VJ5010, Airbus A321, hạng Eco, bay thẳng 3 tiếng 55 phút.\nĐi: Tân Sơn Nhất (SGN), nhà ga 2.\nĐến: Phố Đông (PVG), nhà ga 2, lúc 01:25 ngày 11/12 giờ Trung Quốc.\nMã đặt chỗ này cho 2 khách."
+        }
+      }
+    },
+    {
+      "match": {
         "titleVi": "Tới sân bay Thượng Hải",
         "date": "2026-12-11",
         "addedBy": "Nhi-Thúy"
       },
       "set": {
+        "timeStart": {
+          "from": "01:00",
+          "to": "01:25"
+        },
         "note": {
           "from": "",
           "to": "Chuyến VJ5010 hạ cánh nhà ga 2 (T2) sân bay Phố Đông."
