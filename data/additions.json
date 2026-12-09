@@ -1664,15 +1664,39 @@
           "to": [
             {
               "name": {
-                "vi": "Ficco & Figo",
-                "en": "Ficco & Figo",
-                "zh": "Ficco&Figo"
+                "vi": "Commune (quán Tây, in77)",
+                "en": "Commune (Hubin Intime in77)",
+                "zh": "COMMUNE幻师(银泰IN77店)"
               },
-              "address": "28 Zhonghe South Road, Hangzhou",
-              "addressZh": "中河南路28号",
-              "amapQuery": "Ficco&Figo 中河南路",
-              "distanceKm": null,
-              "distanceFrom": ""
+              "address": "Room 101, 258 Jiefang Road, Hubin Intime in77 zone E, Shangcheng",
+              "addressZh": "上城区解放路258号101室 湖滨银泰in77 E区",
+              "amapQuery": "COMMUNE幻师 银泰IN77店",
+              "distanceKm": 0.4,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Jiang Xiao Zao (món Giang Chiết)",
+                "en": "Jiangxiaozao Jiangzhe Cuisine (Ding'an Road)",
+                "zh": "匠小灶·江浙菜(西湖·定安路店)"
+              },
+              "address": "126-4 Ding'an Road, Shangcheng",
+              "addressZh": "上城区定安路126-4号",
+              "amapQuery": "匠小灶 定安路店",
+              "distanceKm": 0.2,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Hang Bai Wei (món Hàng Châu, nhìn ra hồ)",
+                "en": "Hangbaiwei Lakeview Hangzhou Cuisine (Xihu Tiandi)",
+                "zh": "杭百味·湖景杭帮菜(西湖店)"
+              },
+              "address": "3A, 147 Nanshan Road, Xihu Tiandi, Shangcheng",
+              "addressZh": "上城区南山路147号西湖天地3A",
+              "amapQuery": "杭百味 湖景杭帮菜 西湖店",
+              "distanceKm": 0.5,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
             }
           ]
         },
@@ -1681,7 +1705,7 @@
             "Vị trí số 28 Zhonghe South Road là ước lượng, số km có thể lệch."
           ],
           "to": [
-            "Không tìm thấy trên Amap (đã thử \"Ficco\", \"Ficco&Figo\", \"中河南路28号\"): quán có thể đã đóng, đổi tên, hoặc Amap ghi bằng tên tiếng Trung khác. Xem lại trên Dianping trước khi đi. Số km cũ (2 km) là ước lượng nên đã bỏ."
+            "Ficco & Figo không có trên Amap (đã thử \"Ficco\", \"Ficco&Figo\", \"中河南路28号\") nên đã thay bằng 3 quán gần KS."
           ]
         }
       }
@@ -2896,6 +2920,92 @@
           ]
         }
       }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-lunch",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "title": {
+          "from": {
+            "vi": "Ăn trưa: Ficco & Figo",
+            "en": "Lunch: Ficco & Figo",
+            "zh": "午餐：Ficco&Figo"
+          },
+          "to": {
+            "vi": "Ăn trưa gần KS (thay Ficco & Figo)",
+            "en": "Lunch near the hotel",
+            "zh": "午餐：酒店附近"
+          }
+        },
+        "note": {
+          "from": "",
+          "to": "Chọn một trong 3 quán, theo Amap (09/12/2026):\nCommune: quán Tây kiểu Mỹ, có brunch, khoảng 93 tệ/người, mở 11:00–03:00. Review khen khoai tây chiên sốt thịt phô mai.\nJiang Xiao Zao (匠小灶): món Giang Chiết, khoảng 83 tệ/người, mở 10:30–21:30, gần KS nhất.\nHang Bai Wei (杭百味): món Hàng Châu, cửa kính nhìn ra Tây Hồ, khoảng 97 tệ/người, mở 09:00–21:30. Có vịt kho tương."
+        },
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Ficco & Figo",
+                "en": "Ficco & Figo",
+                "zh": "Ficco&Figo"
+              },
+              "address": "28 Zhonghe South Road, Hangzhou",
+              "addressZh": "中河南路28号",
+              "amapQuery": "Ficco&Figo 中河南路",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Commune (quán Tây, in77)",
+                "en": "Commune (Hubin Intime in77)",
+                "zh": "COMMUNE幻师(银泰IN77店)"
+              },
+              "address": "Room 101, 258 Jiefang Road, Hubin Intime in77 zone E, Shangcheng",
+              "addressZh": "上城区解放路258号101室 湖滨银泰in77 E区",
+              "amapQuery": "COMMUNE幻师 银泰IN77店",
+              "distanceKm": 0.4,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Jiang Xiao Zao (món Giang Chiết)",
+                "en": "Jiangxiaozao Jiangzhe Cuisine (Ding'an Road)",
+                "zh": "匠小灶·江浙菜(西湖·定安路店)"
+              },
+              "address": "126-4 Ding'an Road, Shangcheng",
+              "addressZh": "上城区定安路126-4号",
+              "amapQuery": "匠小灶 定安路店",
+              "distanceKm": 0.2,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Hang Bai Wei (món Hàng Châu, nhìn ra hồ)",
+                "en": "Hangbaiwei Lakeview Hangzhou Cuisine (Xihu Tiandi)",
+                "zh": "杭百味·湖景杭帮菜(西湖店)"
+              },
+              "address": "3A, 147 Nanshan Road, Xihu Tiandi, Shangcheng",
+              "addressZh": "上城区南山路147号西湖天地3A",
+              "amapQuery": "杭百味 湖景杭帮菜 西湖店",
+              "distanceKm": 0.5,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Không tìm thấy trên Amap (đã thử \"Ficco\", \"Ficco&Figo\", \"中河南路28号\"): quán có thể đã đóng, đổi tên, hoặc Amap ghi bằng tên tiếng Trung khác. Xem lại trên Dianping trước khi đi. Số km cũ (2 km) là ước lượng nên đã bỏ."
+          ],
+          "to": [
+            "Ficco & Figo không có trên Amap (đã thử \"Ficco\", \"Ficco&Figo\", \"中河南路28号\") nên đã thay bằng 3 quán gần KS."
+          ]
+        }
+      }
     }
   ],
   "cards": [
@@ -3856,28 +3966,52 @@
       "timeEnd": null,
       "category": "food",
       "title": {
-        "vi": "Ăn trưa: Ficco & Figo",
-        "en": "Lunch: Ficco & Figo",
-        "zh": "午餐：Ficco&Figo"
+        "vi": "Ăn trưa gần KS (thay Ficco & Figo)",
+        "en": "Lunch near the hotel",
+        "zh": "午餐：酒店附近"
       },
       "places": [
         {
           "name": {
-            "vi": "Ficco & Figo",
-            "en": "Ficco & Figo",
-            "zh": "Ficco&Figo"
+            "vi": "Commune (quán Tây, in77)",
+            "en": "Commune (Hubin Intime in77)",
+            "zh": "COMMUNE幻师(银泰IN77店)"
           },
-          "address": "28 Zhonghe South Road, Hangzhou",
-          "addressZh": "中河南路28号",
-          "amapQuery": "Ficco&Figo 中河南路",
-          "distanceKm": null,
-          "distanceFrom": ""
+          "address": "Room 101, 258 Jiefang Road, Hubin Intime in77 zone E, Shangcheng",
+          "addressZh": "上城区解放路258号101室 湖滨银泰in77 E区",
+          "amapQuery": "COMMUNE幻师 银泰IN77店",
+          "distanceKm": 0.4,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+        },
+        {
+          "name": {
+            "vi": "Jiang Xiao Zao (món Giang Chiết)",
+            "en": "Jiangxiaozao Jiangzhe Cuisine (Ding'an Road)",
+            "zh": "匠小灶·江浙菜(西湖·定安路店)"
+          },
+          "address": "126-4 Ding'an Road, Shangcheng",
+          "addressZh": "上城区定安路126-4号",
+          "amapQuery": "匠小灶 定安路店",
+          "distanceKm": 0.2,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+        },
+        {
+          "name": {
+            "vi": "Hang Bai Wei (món Hàng Châu, nhìn ra hồ)",
+            "en": "Hangbaiwei Lakeview Hangzhou Cuisine (Xihu Tiandi)",
+            "zh": "杭百味·湖景杭帮菜(西湖店)"
+          },
+          "address": "3A, 147 Nanshan Road, Xihu Tiandi, Shangcheng",
+          "addressZh": "上城区南山路147号西湖天地3A",
+          "amapQuery": "杭百味 湖景杭帮菜 西湖店",
+          "distanceKm": 0.5,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         }
       ],
-      "note": "",
+      "note": "Chọn một trong 3 quán, theo Amap (09/12/2026):\nCommune: quán Tây kiểu Mỹ, có brunch, khoảng 93 tệ/người, mở 11:00–03:00. Review khen khoai tây chiên sốt thịt phô mai.\nJiang Xiao Zao (匠小灶): món Giang Chiết, khoảng 83 tệ/người, mở 10:30–21:30, gần KS nhất.\nHang Bai Wei (杭百味): món Hàng Châu, cửa kính nhìn ra Tây Hồ, khoảng 97 tệ/người, mở 09:00–21:30. Có vịt kho tương.",
       "links": [],
       "warnings": [
-        "Không tìm thấy trên Amap (đã thử \"Ficco\", \"Ficco&Figo\", \"中河南路28号\"): quán có thể đã đóng, đổi tên, hoặc Amap ghi bằng tên tiếng Trung khác. Xem lại trên Dianping trước khi đi. Số km cũ (2 km) là ước lượng nên đã bỏ."
+        "Ficco & Figo không có trên Amap (đã thử \"Ficco\", \"Ficco&Figo\", \"中河南路28号\") nên đã thay bằng 3 quán gần KS."
       ]
     },
     {

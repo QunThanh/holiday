@@ -1,7 +1,7 @@
 // Service worker: keeps the app shell available offline.
 // The shell is cache-first and replaced as a whole set: bump CACHE on every deploy
 // (including config changes) so phones switch to the new files atomically.
-const CACHE = 'trip-v7';
+const CACHE = 'trip-v8';
 const SDK = 'https://www.gstatic.com/firebasejs/13.2.0/';
 
 const APP_SHELL = [
