@@ -109,9 +109,16 @@ test('a card that already took the old places or warnings gets the Amap version 
   const { patches } = pendingImports(additions, cards, applied.days);
   const after = cards.map((c) => ({ ...c, ...(patches.find((p) => p.id === c.id)?.patch ?? {}) }));
   const fresh = applyImports(seed, additions).cards.map((c, i) => normalizeCard(c, 'o' + i));
+  // Seed cards keep their position; added cards are compared by import key (new ones may sit in between)
+  const keyOf = (c, i) => c.importKey || 'seed' + i;
+  const freshByKey = new Map(fresh.map((c, i) => [keyOf(c, i), c]));
   after.forEach((c, i) => {
-    assert.deepEqual(c.places, fresh[i].places, c.title.vi);
-    assert.deepEqual(c.warnings, fresh[i].warnings, c.title.vi);
+    const want = freshByKey.get(keyOf(c, i));
+    assert.ok(want, c.title.vi);
+    assert.deepEqual(c.title, want.title, c.title.vi);
+    assert.deepEqual(c.note, want.note, c.title.vi);
+    assert.deepEqual(c.places, want.places, c.title.vi);
+    assert.deepEqual(c.warnings, want.warnings, c.title.vi);
   });
 });
 
