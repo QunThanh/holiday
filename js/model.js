@@ -43,6 +43,26 @@ export function normalizePlace(raw) {
   };
 }
 
+/**
+ * Codes to copy in one tap (booking code, flight number...): an array of {label, value}
+ * or text lines "label: value". Blank values and duplicate values are dropped.
+ */
+export function normalizeCodes(raw) {
+  const entries = Array.isArray(raw)
+    ? raw.map((c) => ({ label: trimmed(c?.label), value: trimmed(c?.value) }))
+    : String(raw ?? '').split('\n').map((line) => {
+      const at = line.indexOf(':');
+      if (at < 0) return { label: '', value: trimmed(line) };
+      return { label: trimmed(line.slice(0, at)), value: trimmed(line.slice(at + 1)) };
+    });
+  const seen = new Set();
+  return entries.filter((c) => {
+    if (!c.value || seen.has(c.value)) return false;
+    seen.add(c.value);
+    return true;
+  });
+}
+
 function normalizeLinks(raw) {
   if (!Array.isArray(raw)) return [];
   return raw
@@ -63,6 +83,7 @@ export function normalizeCard(raw, id) {
     places: Array.isArray(raw?.places) ? raw.places.map(normalizePlace) : [],
     note: str(raw?.note),
     links: normalizeLinks(raw?.links),
+    codes: normalizeCodes(raw?.codes),
     addedBy: authorOrDefault(raw?.addedBy),
     importKey: str(raw?.importKey),
     warnings: normalizeWarnings(raw?.warnings),
@@ -129,6 +150,7 @@ export function buildCardData(values) {
       places,
       note: trimmed(values?.note),
       links,
+      codes: normalizeCodes(values?.codes),
       addedBy: authorOrDefault(values?.addedBy),
       warnings: normalizeWarnings(values?.warnings),
     },

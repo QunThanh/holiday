@@ -155,6 +155,16 @@ body.editing .rename-day { display: inline-flex; }
 .chip.who { margin-left: 8px; vertical-align: 2px; background: #EEF0F3; color: #47525E; }
 .chip.who[data-slot="0"] { background: #FCE8EF; color: #9C2453; }
 .chip.who[data-slot="1"] { background: #E3F1EA; color: #1E6B45; }
+/* Codes copied in one tap: booking code, flight number, seat */
+.codes { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.code {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid #B9CFE8; background: #F2F7FD; color: #1F3F63; font-size: 13px;
+}
+.code:active { background: #DCEAF8; }
+.code-label { color: #4F6782; }
+.code-val { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.code svg { width: 15px; height: 15px; flex: 0 0 auto; color: #4F6782; }
 /* "!" warnings: unverified facts or problems spotted in a card */
 .warns { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .warns li {

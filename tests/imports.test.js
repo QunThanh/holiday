@@ -12,7 +12,7 @@ const seedCards = () => seed.cards.map((c, i) => normalizeCard(c, 'c' + i));
 const HOTEL_SH = '如家上海外滩外白渡桥四川北路店';
 
 test('additions.json: every card is Thanh’s, on a trip day, with a unique import key', () => {
-  const dates = new Set(seed.days.map((d) => d.date));
+  const dates = new Set([...seed.days, ...additions.days].map((d) => d.date));
   const keys = new Set();
   additions.cards.forEach((c) => {
     assert.equal(c.addedBy, 'Thanh');
@@ -37,28 +37,44 @@ test('additions.json: no order collides with the first list on the same day', ()
   additions.cards.forEach((c) => assert.ok(!taken.has(`${c.date}:${c.order}`), `${c.date}:${c.order}`));
 });
 
-test('pendingImports adds every new card and only warns on the first list', () => {
+const EDITED = ['Ra sân bay', 'Khởi hành bay', 'Tới sân bay Thượng Hải', 'Tàu cao tốc về Thượng Hải'];
+
+test('pendingImports adds every new card and day, warns on the first list and applies the ticket edits', () => {
   const before = seedCards();
-  const { adds, patches, total } = pendingImports(additions, before);
+  const { adds, patches, days, total } = pendingImports(additions, before, seed.days);
   assert.equal(adds.length, additions.cards.length);
-  // Problems spotted (hotel address, Wuzhen, Fengyu) plus addresses for places that had none
-  assert.equal(patches.length, 14);
-  assert.equal(total, adds.length + 14);
+  assert.deepEqual(days.map((d) => d.date), ['2026-12-16']);
+  // Problems spotted (hotel address, Wuzhen, Fengyu), addresses for places that had none, ticket edits
+  assert.equal(patches.length, 18);
+  assert.equal(total, adds.length + 18 + 1);
   patches.forEach(({ id, patch }) => {
-    // A patch may only add warnings, never touch the content
+    const card = before.find((c) => c.id === id);
+    assert.equal(card.addedBy, 'Nhi-Thúy');
+    // Only the cards corrected from the tickets change content; the rest only get warnings
+    if (EDITED.includes(card.title.vi)) return;
     assert.deepEqual(Object.keys(patch), ['warnings']);
-    assert.equal(before.find((c) => c.id === id).addedBy, 'Nhi-Thúy');
   });
+  const train = patches.find((p) => before.find((c) => c.id === p.id).title.vi === 'Tàu cao tốc về Thượng Hải').patch;
+  assert.equal(train.timeStart, '17:37');
+  assert.equal(train.timeEnd, null);
+  assert.equal(train.title.vi, 'Tàu cao tốc G238 về Thượng Hải');
+  assert.equal(train.warnings.length, 1);
+  const checkin = patches.find((p) => before.find((c) => c.id === p.id).title.vi === 'Ra sân bay').patch;
+  assert.equal(checkin.title.vi, 'Check-in sân bay');
+  assert.deepEqual(checkin.codes, [{ label: 'Mã đặt chỗ', value: '3NZTN3' }]);
   const sh = patches.filter((p) => before.find((c) => c.id === p.id).places[0]?.amapQuery === HOTEL_SH);
   assert.equal(sh.length, 3);
   assert.match(sh[0].patch.warnings[0], /Hongkou/);
 });
 
 test('pendingImports finds nothing left once everything is applied, and seed content is untouched', () => {
-  const merged = applyImports(seed, additions).cards.map((c, i) => normalizeCard(c, 'm' + i));
+  const applied = applyImports(seed, additions);
+  const merged = applied.cards.map((c, i) => normalizeCard(c, 'm' + i));
   assert.equal(merged.length, seed.cards.length + additions.cards.length);
-  assert.equal(pendingImports(additions, merged).total, 0);
+  assert.equal(pendingImports(additions, merged, applied.days).total, 0);
+  assert.equal(applied.days.at(-1).label, 'Thượng Hải → Việt Nam');
   seedCards().forEach((c, i) => {
+    if (EDITED.includes(c.title.vi)) return;
     const { id: a, warnings: wa, ...before } = c;
     const { id: b, warnings: wb, ...after } = merged[i];
     assert.deepEqual(after, before);
@@ -92,6 +108,32 @@ test('pendingImports respects category and author filters and tolerates missing 
   assert.equal(pendingImports({ patches: additions.patches }, [sight]).patches.length, 0);
   const thanhHotel = normalizeCard({ addedBy: 'Thanh', places: [{ name: { vi: 'KS' }, amapQuery: HOTEL_SH }] }, 't');
   assert.equal(pendingImports({ patches: additions.patches }, [thanhHotel]).patches.length, 0);
-  assert.deepEqual(pendingImports(null, null), { adds: [], patches: [], total: 0 });
+  assert.deepEqual(pendingImports(null, null), { adds: [], patches: [], days: [], total: 0 });
   assert.equal(applyImports(null, null).cards.length, 0);
+});
+
+test('an edit applies only while the field still holds the old value', () => {
+  const edits = [{ match: { titleVi: 'Tàu', date: '2026-12-15' }, set: {
+    timeStart: { from: '18:00', to: '17:37' },
+    note: { from: 'cũ', to: 'mới' },
+    order: { from: 0, to: 5 },
+    places: { from: [], to: [{ name: { vi: 'Ga' }, amapQuery: '杭州东站' }] },
+  } }];
+  const card = normalizeCard({ date: '2026-12-15', title: { vi: 'Tàu' }, timeStart: '18:00', note: 'sửa tay' }, 'a');
+  const { patches } = pendingImports({ edits }, [card]);
+  // note was changed by hand and order is not editable: both stay
+  assert.deepEqual(Object.keys(patches[0].patch).sort(), ['places', 'timeStart']);
+  assert.equal(patches[0].patch.places[0].distanceKm, null);
+
+  const done = normalizeCard({ ...card, ...patches[0].patch }, 'a');
+  assert.equal(pendingImports({ edits }, [done]).total, 0);
+  const otherDay = normalizeCard({ ...card, date: '2026-12-14' }, 'b');
+  assert.equal(pendingImports({ edits }, [otherDay]).total, 0);
+});
+
+test('a day from additions counts as missing only when the trip has no named day on that date', () => {
+  const additionsDays = { days: [{ date: '2026-12-16', label: 'Về', tz: 'Asia/Shanghai' }] };
+  assert.equal(pendingImports(additionsDays, [], [{ date: '2026-12-16', label: '' }]).days.length, 1);
+  assert.equal(pendingImports(additionsDays, [], [{ date: '2026-12-16', label: 'Đã có' }]).days.length, 0);
+  assert.equal(pendingImports({ days: [{ date: 'x' }] }, [], []).days.length, 0);
 });

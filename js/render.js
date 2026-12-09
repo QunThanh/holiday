@@ -15,6 +15,7 @@ const ICONS = {
 };
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>';
 const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 const GRIP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
 
 const icon = (cat) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[cat] ?? ICONS.other}</svg>`;
@@ -114,6 +115,10 @@ export function renderStop(card, status, opts) {
   const linksHtml = links.length
     ? `<div class="links">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${highlightHtml(l?.label || l.url, tokens)}</a>`).join('')}</div>`
     : '';
+  const codes = (card?.codes ?? []).filter((c) => c?.value);
+  const codesHtml = codes.length
+    ? `<div class="codes">${codes.map((c, ci) => `<button class="code" type="button" data-act="copy-code" data-id="${esc(card.id)}" data-ci="${ci}" aria-label="Copy ${esc(c?.label ? c.label + ' ' : '')}${esc(c.value)}">${c?.label ? `<span class="code-label">${highlightHtml(c.label, tokens)}</span>` : ''}<span class="code-val">${highlightHtml(c.value, tokens)}</span>${COPY_ICON}</button>`).join('')}</div>`
+    : '';
   const statusClass = status === 'past' ? ' is-past' : status === 'now' ? ' is-now' : '';
 
   return `<li class="stop${statusClass}" data-id="${esc(card.id)}">
@@ -123,6 +128,7 @@ export function renderStop(card, status, opts) {
       ${status === 'now' ? '<div class="now-tag">Đang diễn ra</div>' : ''}
       <h3 class="stop-title">${icon(card?.category)}<span>${highlightHtml(card?.title?.vi || card?.title?.en, tokens)}${authorChip(card, tokens)}</span>${places.length ? '' : copyButton(card.id, -1)}</h3>
       ${card?.title?.zh ? `<p class="stop-sub zh" lang="zh">${highlightHtml(card.title.zh, tokens)}</p>` : ''}
+      ${codesHtml}
       ${warningsHtml(card, tokens)}
       ${card?.orphan ? '<p class="note">Hoạt động này chưa có ngày hợp lệ, bấm Sửa để chọn ngày.</p>' : ''}
       ${placesHtml}

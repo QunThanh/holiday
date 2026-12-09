@@ -50,4 +50,4 @@ Làm theo [docs/firebase-setup.md](docs/firebase-setup.md) (khoảng 10 phút, g
 | `sw.js` | Service worker cho chế độ offline |
 | `firestore.rules` | Quy tắc bảo mật Firestore |
 | `data/seed.json` | Lịch trình ban đầu (người thêm: Nhi-Thúy) |
-| `data/additions.json` | Địa điểm thêm sau (người thêm: Thanh) và cảnh báo **!** cho card cũ. Chỉ thêm, không bao giờ sửa nội dung card của người khác. Vào mode **Sửa**, bấm **Nạp N mục** để đưa lên Firebase; nạp lại không bị trùng |
+| `data/additions.json` | Địa điểm và ngày thêm sau (người thêm: Thanh), cảnh báo **!** cho card cũ, và `edits` sửa card cũ theo vé thật (giờ tàu, chuyến bay, mã đặt chỗ). Mỗi edit chỉ ghi đè khi trường đó còn đúng giá trị cũ, nên không đè lên chỗ ai đó đã sửa tay. Vào mode **Sửa**, bấm **Nạp N mục** để đưa lên Firebase; nạp lại không bị trùng |

@@ -5,7 +5,7 @@ const SCROLL_CLOSE_PX = 40;
 const PREVIEW_CHARS = 28;
 const CJK_RE = /[一-鿿]/;
 
-async function copyText(text) {
+export async function copyText(text) {
   try {
     if (!navigator.clipboard?.writeText) throw new Error('no clipboard api');
     await navigator.clipboard.writeText(text);

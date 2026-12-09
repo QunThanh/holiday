@@ -8,7 +8,7 @@ import { todayDate, dayColor } from './dates.js';
 import { computeStatuses } from './status.js';
 import { queryTokens, escapeHtml as esc } from './search.js';
 import { copyItems } from './copy-items.js';
-import { initCopyMenu } from './copy-menu.js';
+import { initCopyMenu, copyText } from './copy-menu.js';
 import { initEditor } from './editor.js';
 import { initDrag } from './drag.js';
 import { pendingImports, applyImports } from './imports.js';
@@ -135,7 +135,7 @@ function seedBox() {
 }
 
 function pendingAdditions() {
-  return pendingImports(state.additions, state.cards);
+  return pendingImports(state.additions, state.cards, state.days);
 }
 
 function importBox() {
@@ -143,9 +143,13 @@ function importBox() {
   if (!canEdit(state) || !state.additions) return '';
   if (state.storeKind === 'firestore' && !state.serverConfirmed) return '';
   if ((state.cards?.length ?? 0) === 0) return '';
-  const { adds, patches, total } = pendingAdditions();
+  const { adds, patches, days, total } = pendingAdditions();
   if (!total) return '';
-  const parts = [adds.length ? `${adds.length} địa điểm mới` : '', patches.length ? `cảnh báo ! cho ${patches.length} hoạt động` : ''].filter(Boolean);
+  const parts = [
+    days.length ? `${days.length} ngày mới` : '',
+    adds.length ? `${adds.length} hoạt động mới` : '',
+    patches.length ? `cập nhật cho ${patches.length} hoạt động` : '',
+  ].filter(Boolean);
   return `<div class="seed-box import-box"><p>Có ${esc(parts.join(', '))} chưa nạp lên lịch.</p><button class="tool" type="button" data-act="import">Nạp ${total} mục</button></div>`;
 }
 
@@ -291,9 +295,10 @@ const seedInitialData = singleFlight(async () => {
 
 // Guarded so a double tap cannot add the same cards twice
 const importAdditions = singleFlight(async () => {
-  const { adds, patches, total } = pendingAdditions();
+  const { adds, patches, days, total } = pendingAdditions();
   if (!total) return;
   try {
+    for (const day of days) await store?.saveDay(day);
     for (const card of adds) await store?.addCard(card);
     for (const { id, patch } of patches) await store?.updateCard(id, patch);
     toast(`Đã nạp ${total} mục`);
@@ -316,6 +321,18 @@ async function moveCard(id, patch) {
 function openDayAndCard(date, cardId) {
   if (date) setActiveDate(date);
   if (cardId) scrollToCard(cardId, true);
+}
+
+async function copyCode(cardId, codeIndex) {
+  const card = state.cards?.find((c) => c?.id === cardId);
+  const value = card?.codes?.[codeIndex]?.value ?? '';
+  if (!value) return;
+  const ok = await copyText(value);
+  if (!ok) {
+    toast('Không copy được. Hãy giữ tay lên chữ để copy thủ công.');
+    return;
+  }
+  toast('Đã copy: ' + value);
 }
 
 function clearSearch() {
@@ -344,6 +361,10 @@ function bindViewEvents() {
     }
     if (act === 'copy') {
       copyMenu?.open(btn, e.detail === 0);
+      return;
+    }
+    if (act === 'copy-code') {
+      copyCode(id, Number(btn.dataset?.ci ?? -1));
       return;
     }
     if (act === 'goto-day' && date) {

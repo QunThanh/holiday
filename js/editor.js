@@ -77,6 +77,7 @@ function readCardForm() {
     note: $('#fNote')?.value ?? '',
     addedBy: $('#fBy')?.value ?? '',
     warnings: $('#fWarn')?.value ?? '',
+    codes: $('#fCodes')?.value ?? '',
     links: Array.from(document.querySelectorAll('#fLinks .link-fs')).map((fs) => ({
       label: readField(fs, 'label'),
       url: readField(fs, 'url'),
@@ -154,6 +155,7 @@ export function initEditor({ store, getState, toast, onOpenDay }) {
       <div id="fPlaces">${(card?.places ?? []).map(placeFieldset).join('')}</div>
       <button class="link-btn" type="button" data-act="add-place">+ Thêm địa điểm</button>
       <label class="field" style="margin-top:8px"><span>Ghi chú</span><textarea id="fNote">${esc(card?.note)}</textarea></label>
+      <label class="field"><span>Mã để copy (mỗi dòng "tên: mã", ví dụ "Mã đặt chỗ: ABC123")</span><textarea id="fCodes">${esc((card?.codes ?? []).map((c) => (c?.label ? c.label + ': ' : '') + (c?.value ?? '')).join('\n'))}</textarea></label>
       <label class="field"><span>Cảnh báo ! (mỗi dòng một ý, xoá dòng khi đã kiểm tra xong)</span><textarea id="fWarn">${esc((card?.warnings ?? []).join('\n'))}</textarea></label>
       <div id="fLinks">${(card?.links ?? []).map(linkFieldset).join('')}</div>
       <button class="link-btn" type="button" data-act="add-link">+ Thêm link</button>

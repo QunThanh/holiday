@@ -28,6 +28,7 @@ export function cardHaystack(card, day) {
     day?.label, day?.alt,
     ...(card?.places ?? []).flatMap((p) => [p?.name?.vi, p?.name?.en, p?.name?.zh, p?.address, p?.addressZh]),
     ...(card?.links ?? []).map((l) => l?.label),
+    ...(card?.codes ?? []).flatMap((c) => [c?.label, c?.value]),
     ...(card?.warnings ?? []),
   ];
   return normalize(parts.filter(Boolean).join(' '));

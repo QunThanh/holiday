@@ -5,9 +5,22 @@ import { normalizeCard, normalizeDay, mergeDays, buildCardData, isFirebaseConfig
 test('normalizeCard fills defaults for an empty document', () => {
   assert.deepEqual(normalizeCard({}, 'x'), {
     id: 'x', date: '', order: 0, timeStart: null, timeEnd: null, category: 'other',
-    title: { vi: '', en: '', zh: '' }, places: [], note: '', links: [],
+    title: { vi: '', en: '', zh: '' }, places: [], note: '', links: [], codes: [],
     addedBy: 'Nhi-Thúy', importKey: '', warnings: [],
   });
+});
+
+test('codes to copy come from an array or "label: value" lines, blanks and duplicates dropped', () => {
+  const fromArray = normalizeCard({ codes: [{ label: ' Mã đặt chỗ ', value: ' ABC123 ' }, { value: '' }, { label: 'x', value: 'ABC123' }, null] }, 'x').codes;
+  assert.deepEqual(fromArray, [{ label: 'Mã đặt chỗ', value: 'ABC123' }]);
+  const fromText = buildCardData({ title: { vi: 'A' }, codes: 'Mã đặt chỗ: ABC123\n\nG238\nGhế:  04车01F号 \nTrống:' }).data.codes;
+  assert.deepEqual(fromText, [
+    { label: 'Mã đặt chỗ', value: 'ABC123' },
+    { label: '', value: 'G238' },
+    { label: 'Ghế', value: '04车01F号' },
+  ]);
+  assert.deepEqual(normalizeCard({ codes: 'oops' }, 'y').codes, [{ label: '', value: 'oops' }]);
+  assert.deepEqual(normalizeCard({ codes: 42 }, 'z').codes, [{ label: '', value: '42' }]);
 });
 
 test('normalizeCard keeps the author and import key', () => {
