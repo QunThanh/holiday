@@ -111,11 +111,11 @@
                 "en": "Pudong International Airport T2",
                 "zh": "上海浦东国际机场T2航站楼"
               },
-              "address": "",
+              "address": "No.100 Weiyi Road, Pudong (Amap)",
               "addressZh": "",
               "amapQuery": "浦东国际机场T2航站楼",
-              "distanceKm": null,
-              "distanceFrom": ""
+              "distanceKm": 32.7,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
             }
           ]
         }
@@ -157,11 +157,11 @@
                 "en": "Hangzhou East Railway Station",
                 "zh": "杭州东站"
               },
-              "address": "",
-              "addressZh": "",
+              "address": "1 Tiancheng Road, Shangcheng, Hangzhou",
+              "addressZh": "上城区天城路1号",
               "amapQuery": "杭州东站",
-              "distanceKm": null,
-              "distanceFrom": ""
+              "distanceKm": 6.8,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
             },
             {
               "name": {
@@ -199,6 +199,2703 @@
           ]
         }
       }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-north-bund-photo",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Bảo tàng Bưu chính (toà Bưu điện)",
+                "en": "Shanghai Post Museum",
+                "zh": "上海邮政博物馆"
+              },
+              "address": "250 North Suzhou Road, Hongkou",
+              "addressZh": "虹口区北苏州路250号",
+              "amapQuery": "上海邮政博物馆",
+              "distanceKm": 0.3,
+              "distanceFrom": "KS Thượng Hải"
+            },
+            {
+              "name": {
+                "vi": "Cầu Ngoại Bạch Độ + Shanghai Mansion",
+                "en": "Waibaidu Bridge",
+                "zh": "外白渡桥"
+              },
+              "address": "Zhongshan East 1st Rd x Suzhou Creek",
+              "addressZh": "",
+              "amapQuery": "外白渡桥",
+              "distanceKm": 0.8,
+              "distanceFrom": "KS Thượng Hải"
+            },
+            {
+              "name": {
+                "vi": "The Rockbund",
+                "en": "Rockbund",
+                "zh": "洛克·外滩源"
+              },
+              "address": "Yuanmingyuan Road, Huangpu",
+              "addressZh": "黄浦区圆明园路",
+              "amapQuery": "洛克外滩源",
+              "distanceKm": 0.7,
+              "distanceFrom": "KS Thượng Hải"
+            },
+            {
+              "name": {
+                "vi": "North Bund Greenland (bờ sông Bắc Bến)",
+                "en": "North Bund Riverside Greenland",
+                "zh": "北外滩滨江绿地"
+              },
+              "address": "Changzhi Road, Hongkou",
+              "addressZh": "虹口区长治路",
+              "amapQuery": "北外滩滨江绿地",
+              "distanceKm": 1.6,
+              "distanceFrom": "KS Thượng Hải"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Bảo tàng Bưu chính (toà Bưu điện)",
+                "en": "Shanghai Post Museum",
+                "zh": "上海邮政博物馆"
+              },
+              "address": "395 Tiantong Road, Hongkou (Amap)",
+              "addressZh": "虹口区天潼路395号",
+              "amapQuery": "上海邮政博物馆",
+              "distanceKm": 0.4,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "Cầu Ngoại Bạch Độ + Shanghai Mansion",
+                "en": "Waibaidu Bridge",
+                "zh": "外白渡桥"
+              },
+              "address": "Zhongshan East 1st Rd x Suzhou Creek",
+              "addressZh": "",
+              "amapQuery": "外白渡桥",
+              "distanceKm": 0.7,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "The Rockbund",
+                "en": "Rockbund",
+                "zh": "洛克·外滩源"
+              },
+              "address": "146 Huqiu Road, Huangpu (Guanglu Building, Rockbund)",
+              "addressZh": "黄浦区虎丘路146号",
+              "amapQuery": "洛克外滩源",
+              "distanceKm": 0.7,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "North Bund Greenland (bờ sông Bắc Bến)",
+                "en": "North Bund Riverside Greenland",
+                "zh": "北外滩滨江绿地"
+              },
+              "address": "558-678 Dongdaming Road, Hongkou",
+              "addressZh": "虹口区东大名路558-678号",
+              "amapQuery": "北外滩滨江绿地",
+              "distanceKm": 1.3,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Chưa xác minh giờ mở cửa Bảo tàng Bưu chính; có bài review nói bảo tàng đã đóng cửa. Kiểm tra trên Dianping/Amap trước khi đi.",
+            "Vị trí KS Thượng Hải (số 818) là ước lượng, số km ở các card Thượng Hải có thể lệch khoảng 0,3 km."
+          ],
+          "to": [
+            "Amap: Bảo tàng Bưu chính chỉ mở thứ Tư, thứ Năm, thứ Bảy, Chủ nhật 09:00–17:00 (vào trước 16:00), đóng thứ Hai, thứ Ba, thứ Sáu. Ngày 11/12 là thứ Sáu nên bảo tàng đóng: chỉ chụp bên ngoài, muốn vào thì đi thứ Bảy 12/12."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-chenglonghang",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Cheng Long Hang",
+                "en": "Cheng Long Hang Crab Palace",
+                "zh": "成隆行蟹王府"
+              },
+              "address": "216 Jiujiang Road, Huangpu",
+              "addressZh": "黄浦区九江路216号",
+              "amapQuery": "成隆行蟹王府",
+              "distanceKm": 1.2,
+              "distanceFrom": "KS Thượng Hải"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Cheng Long Hang",
+                "en": "Cheng Long Hang Crab Palace",
+                "zh": "成隆行蟹王府"
+              },
+              "address": "216 Jiujiang Road, Huangpu",
+              "addressZh": "黄浦区九江路216号",
+              "amapQuery": "成隆行蟹王府",
+              "distanceKm": 1.2,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-people-square",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Quảng trường Nhân Dân",
+                "en": "People's Square",
+                "zh": "人民广场"
+              },
+              "address": "Huangpu",
+              "addressZh": "黄浦区",
+              "amapQuery": "人民广场",
+              "distanceKm": 1.8,
+              "distanceFrom": "KS Thượng Hải"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Quảng trường Nhân Dân",
+                "en": "People's Square",
+                "zh": "人民广场"
+              },
+              "address": "185 Renmin Avenue, Huangpu",
+              "addressZh": "黄浦区人民大道185号",
+              "amapQuery": "人民广场",
+              "distanceKm": 2.4,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-lanzhou",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Mì bò Lan Châu (quán gần nhất)",
+                "en": "Lanzhou Beef Noodles",
+                "zh": "兰州牛肉面"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "兰州牛肉面",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Mì bò Lan Châu Mumaiyuan (sát KS)",
+                "en": "Mumaiyuan Lanzhou Beef Noodles (Home Inn shop)",
+                "zh": "穆麦源兰州牛肉面(如家酒店店)"
+              },
+              "address": "Sichuan North Rd x Tanggu Rd, 40 m southeast of the corner, Hongkou",
+              "addressZh": "虹口区四川北路与塘沽路交叉口东南40米",
+              "amapQuery": "穆麦源兰州牛肉面 如家酒店店",
+              "distanceKm": 0.1,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-breakfast-alt",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Yong Feng Mian Guan",
+                "en": "Yong Feng Noodle House",
+                "zh": "永丰面馆"
+              },
+              "address": "320 Hankou Road, Huangpu",
+              "addressZh": "黄浦区汉口路320号",
+              "amapQuery": "永丰面馆 汉口路",
+              "distanceKm": 1.4,
+              "distanceFrom": "KS Thượng Hải"
+            },
+            {
+              "name": {
+                "vi": "Jia Jia Tang Bao",
+                "en": "Jia Jia Soup Dumplings",
+                "zh": "佳家汤包"
+              },
+              "address": "90 Huanghe Road, Huangpu",
+              "addressZh": "黄浦区黄河路90号",
+              "amapQuery": "佳家汤包",
+              "distanceKm": 1.8,
+              "distanceFrom": "KS Thượng Hải"
+            },
+            {
+              "name": {
+                "vi": "Xiao Yang Sheng Jian",
+                "en": "Yang’s Fried Dumplings",
+                "zh": "小杨生煎"
+              },
+              "address": "97 Huanghe Road, Huangpu",
+              "addressZh": "黄浦区黄河路97号",
+              "amapQuery": "小杨生煎 黄河路",
+              "distanceKm": 1.8,
+              "distanceFrom": "KS Thượng Hải"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Yong Feng Mian Guan",
+                "en": "Yong Feng Noodle House",
+                "zh": "永丰面馆"
+              },
+              "address": "320 Hankou Road, Huangpu",
+              "addressZh": "黄浦区汉口路320号",
+              "amapQuery": "永丰面馆 汉口路",
+              "distanceKm": 1.4,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "Jia Jia Tang Bao",
+                "en": "Jia Jia Soup Dumplings",
+                "zh": "佳家汤包"
+              },
+              "address": "90 Huanghe Road, Huangpu",
+              "addressZh": "黄浦区黄河路90号",
+              "amapQuery": "佳家汤包",
+              "distanceKm": 2.0,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "Xiao Yang Sheng Jian",
+                "en": "Yang’s Fried Dumplings",
+                "zh": "小杨生煎"
+              },
+              "address": "97 Huanghe Road, Huangpu",
+              "addressZh": "黄浦区黄河路97号",
+              "amapQuery": "小杨生煎 黄河路",
+              "distanceKm": 2.1,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Tên tiếng Trung \"永丰面馆\" của Yong Feng Mian Guan là mình đoán từ phiên âm, chưa xác minh."
+          ],
+          "to": [
+            "Amap có chi nhánh Jia Jia gần KS hơn: 佳家汤包(四川北路店), 虹口区虬江支路180弄1-4号 (Rose Plaza), ~0,6 km. Quán ở 黄河路 cách ~2 km."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-brunch-alt",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Luneur (Rockbund)",
+                "en": "Luneur Café",
+                "zh": "Luneur"
+              },
+              "address": "133 Yuanmingyuan Road, Huangpu",
+              "addressZh": "黄浦区圆明园路133号",
+              "amapQuery": "Luneur 圆明园路",
+              "distanceKm": 0.9,
+              "distanceFrom": "KS Thượng Hải"
+            },
+            {
+              "name": {
+                "vi": "The Living Room / Hoxa Bistro (toà Shama)",
+                "en": "The Living Room, Shama Mansion",
+                "zh": "沙美大楼"
+              },
+              "address": "2F, 194 East Beijing Road, Huangpu",
+              "addressZh": "黄浦区北京东路194号沙美大楼2楼",
+              "amapQuery": "沙美大楼",
+              "distanceKm": 0.8,
+              "distanceFrom": "KS Thượng Hải"
+            },
+            {
+              "name": {
+                "vi": "The Captain",
+                "en": "The Captain",
+                "zh": "船长餐厅酒吧"
+              },
+              "address": "6F, 37 Fuzhou Road, Huangpu",
+              "addressZh": "黄浦区福州路37号船长酒店6楼",
+              "amapQuery": "船长餐厅酒吧",
+              "distanceKm": 1.3,
+              "distanceFrom": "KS Thượng Hải"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Luneur (Rockbund)",
+                "en": "Luneur Café",
+                "zh": "Luneur"
+              },
+              "address": "133 Yuanmingyuan Road, Huangpu",
+              "addressZh": "黄浦区圆明园路133号",
+              "amapQuery": "Luneur 圆明园路",
+              "distanceKm": 0.7,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "The Living Room / Hoxa Bistro (toà Shama)",
+                "en": "The Living Room, Shama Mansion",
+                "zh": "沙美大楼"
+              },
+              "address": "2F, 194 East Beijing Road, Huangpu",
+              "addressZh": "黄浦区北京东路194号沙美大楼2楼",
+              "amapQuery": "沙美大楼",
+              "distanceKm": 0.8,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "The Captain",
+                "en": "The Captain",
+                "zh": "船长餐厅酒吧"
+              },
+              "address": "6F, 37 Fuzhou Road, Huangpu",
+              "addressZh": "黄浦区福州路37号船长酒店6楼",
+              "amapQuery": "船长餐厅酒吧",
+              "distanceKm": 1.5,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [],
+          "to": [
+            "Luneur: không có trên Amap ở 圆明园路133号 (Amap ghi địa chỉ này là toà 女青年会大楼). Chi nhánh Luneur duy nhất Amap tìm thấy ở 蟠龙新天地 (Thanh Phố), cách KS ~21 km, nên quán ở Rockbund có thể đã đóng. Ngay cạnh có HORIGUCHI COFFEE (洛克·外滩源店), ~0,7 km."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-dexingguan",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "De Xing Guan",
+                "en": "De Xing Guan",
+                "zh": "德兴馆"
+              },
+              "address": "471 Guangdong Road, Huangpu",
+              "addressZh": "黄浦区广东路471号",
+              "amapQuery": "德兴馆 广东路",
+              "distanceKm": 1.7,
+              "distanceFrom": "KS Thượng Hải"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "De Xing Guan",
+                "en": "De Xing Guan",
+                "zh": "德兴馆"
+              },
+              "address": "471 Guangdong Road, Huangpu",
+              "addressZh": "黄浦区广东路471号",
+              "amapQuery": "德兴馆 广东路",
+              "distanceKm": 1.8,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-souvenir",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Tiệm lưu niệm đối diện Hushang Ayi (phố Fumin)",
+                "en": "Souvenir shop opposite Hushang Ayi Yuyuan",
+                "zh": "沪上阿姨 豫园店"
+              },
+              "address": "Fumin Street, near Yuyuan",
+              "addressZh": "黄浦区福民街",
+              "amapQuery": "沪上阿姨 豫园店",
+              "distanceKm": 2.1,
+              "distanceFrom": "KS Thượng Hải"
+            },
+            {
+              "name": {
+                "vi": "Miếu Thành Hoàng",
+                "en": "City God Temple",
+                "zh": "上海城隍庙"
+              },
+              "address": "249 Fangbang Middle Road",
+              "addressZh": "黄浦区方浜中路249号",
+              "amapQuery": "上海城隍庙",
+              "distanceKm": 2.5,
+              "distanceFrom": "KS Thượng Hải"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Tiệm lưu niệm đối diện Hushang Ayi (phố Fumin)",
+                "en": "Souvenir shop opposite Hushang Ayi Yuyuan",
+                "zh": "沪上阿姨 豫园店"
+              },
+              "address": "225 Fuyou Road, Huangpu (Yuyuan)",
+              "addressZh": "黄浦区福佑路225号",
+              "amapQuery": "沪上阿姨 豫园店",
+              "distanceKm": 2.3,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "Miếu Thành Hoàng",
+                "en": "City God Temple",
+                "zh": "上海城隍庙"
+              },
+              "address": "249 Fangbang Middle Road",
+              "addressZh": "黄浦区方浜中路249号",
+              "amapQuery": "上海城隍庙",
+              "distanceKm": 2.6,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [],
+          "to": [
+            "Amap: Miếu Thành Hoàng mở 08:30–16:30 mỗi ngày."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-pearl-tower",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Tháp Đông Phương Minh Châu",
+                "en": "Oriental Pearl Tower",
+                "zh": "东方明珠电视塔"
+              },
+              "address": "1 Century Avenue, Pudong",
+              "addressZh": "浦东新区世纪大道1号",
+              "amapQuery": "东方明珠电视塔",
+              "distanceKm": 1.8,
+              "distanceFrom": "KS Thượng Hải"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Tháp Đông Phương Minh Châu",
+                "en": "Oriental Pearl Tower",
+                "zh": "东方明珠电视塔"
+              },
+              "address": "1 Century Avenue, Pudong",
+              "addressZh": "浦东新区世纪大道1号",
+              "amapQuery": "东方明珠电视塔",
+              "distanceKm": 1.6,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-wz-checkin",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Wuzhen Guest House (Tây Trấn)",
+                "en": "Wuzhen Guest House",
+                "zh": "乌镇民宿（西栅）"
+              },
+              "address": "Main Front Desk, Xizha Visitor Service Center, Tongxiang, Zhejiang 314501",
+              "addressZh": "浙江省桐乡市乌镇西栅游客服务中心",
+              "amapQuery": "乌镇西栅游客服务中心",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Wuzhen Guest House (Tây Trấn)",
+                "en": "Wuzhen Guest House",
+                "zh": "乌镇民宿总服务台"
+              },
+              "address": "Wuzhen Guest House main front desk, 18 Shifo South Road (southeast corner of Xizha), Tongxiang",
+              "addressZh": "浙江省桐乡市乌镇石佛南路18号西栅景区东南角 乌镇民宿总服务台",
+              "amapQuery": "乌镇民宿总服务台",
+              "distanceKm": 0.3,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Tên và địa chỉ tiếng Trung do mình dịch từ voucher tiếng Anh, chưa đối chiếu với tên trên Amap."
+          ],
+          "to": [
+            "Amap không có điểm nào tên 乌镇西栅游客服务中心. Lễ tân homestay trên Amap là 乌镇民宿总服务台, cạnh cổng Tây Trấn (石佛南路18号). Khoảng cách các chỗ ở Ô Trấn đo từ cổng Tây Trấn; phòng thật nằm trong Tây Trấn nên có thể lệch vài trăm mét."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-wz-checkout",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Wuzhen Guest House (Tây Trấn)",
+                "en": "Wuzhen Guest House",
+                "zh": "乌镇民宿（西栅）"
+              },
+              "address": "Main Front Desk, Xizha Visitor Service Center, Tongxiang, Zhejiang 314501",
+              "addressZh": "浙江省桐乡市乌镇西栅游客服务中心",
+              "amapQuery": "乌镇西栅游客服务中心",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Wuzhen Guest House (Tây Trấn)",
+                "en": "Wuzhen Guest House",
+                "zh": "乌镇民宿总服务台"
+              },
+              "address": "Wuzhen Guest House main front desk, 18 Shifo South Road (southeast corner of Xizha), Tongxiang",
+              "addressZh": "浙江省桐乡市乌镇石佛南路18号西栅景区东南角 乌镇民宿总服务台",
+              "amapQuery": "乌镇民宿总服务台",
+              "distanceKm": 0.3,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Tên và địa chỉ tiếng Trung do mình dịch từ voucher tiếng Anh, chưa đối chiếu với tên trên Amap."
+          ],
+          "to": [
+            "Amap không có điểm nào tên 乌镇西栅游客服务中心. Lễ tân homestay trên Amap là 乌镇民宿总服务台, cạnh cổng Tây Trấn (石佛南路18号)."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-wz-dinner",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Xie Jiang Nan (chè mochi, mì cua)",
+                "en": "Xie Jiang Nan - Crab Jiangnan",
+                "zh": "蟹江南"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 蟹江南",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            },
+            {
+              "name": {
+                "vi": "Mì thịt cừu Thư Sinh",
+                "en": "Shusheng Lamb Noodles",
+                "zh": "书生羊肉面"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 书生羊肉面",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            },
+            {
+              "name": {
+                "vi": "Mo Mo De Jia (gà hầm Ô Trấn)",
+                "en": "Momo’s Home",
+                "zh": "默默的家"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 默默的家",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Xie Jiang Nan (chè mochi, mì cua)",
+                "en": "Xie Jiang Nan - Crab Jiangnan",
+                "zh": "蟹江南"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 蟹江南",
+              "distanceKm": null,
+              "distanceFrom": ""
+            },
+            {
+              "name": {
+                "vi": "Mì thịt cừu Thư Sinh",
+                "en": "Shusheng Lamb Noodles",
+                "zh": "书生羊肉面馆"
+              },
+              "address": "220 Xizha Street (inside Xizha)",
+              "addressZh": "西栅大街220号",
+              "amapQuery": "乌镇 书生羊肉面",
+              "distanceKm": 0.2,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            },
+            {
+              "name": {
+                "vi": "Mo Mo De Jia (gà hầm Ô Trấn)",
+                "en": "Momo’s Home",
+                "zh": "默默的家"
+              },
+              "address": "18 Xiushuilang (inside Xizha)",
+              "addressZh": "西栅景区秀水廊18号",
+              "amapQuery": "乌镇 默默的家",
+              "distanceKm": 0.4,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Chưa xác minh các quán ở Tây Trấn (cùng khu KS) hay Đông Trấn (cách khoảng 3 km).",
+            "Giá và món nên thử lấy từ blog, chưa kiểm chứng."
+          ],
+          "to": [
+            "蟹江南: không có trên Amap. Tìm \"蟹江南\" quanh Ô Trấn, Amap chỉ ra quán khác tên: 江南蟹回宴·蟹黄面(乌镇西栅店), 龙源路285-287号, ~0,9 km, ngoài khu Tây Trấn. Có thể tên trong blog bị sai hoặc quán đã đổi tên.",
+            "Amap: 书生羊肉面馆 (mở 10:00–22:00) và 默默的家 (10:30–20:30) đều ở trong khu Tây Trấn.",
+            "Giá và món nên thử lấy từ blog, chưa kiểm chứng."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-wz-snacks",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Bánh củ cải chiên Zilala",
+                "en": "Zilala Fried Snack Shop",
+                "zh": "滋啦啦油煎铺"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 滋啦啦油煎铺",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            },
+            {
+              "name": {
+                "vi": "Tiệm bánh Phấn Đoàn",
+                "en": "Fentuan Shop",
+                "zh": "粉团铺"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 粉团铺",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            },
+            {
+              "name": {
+                "vi": "Tiệm bánh cổ truyền Cẩm Ký",
+                "en": "Jinji Pastry",
+                "zh": "锦记糕点"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 锦记糕点",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Bánh củ cải chiên Zilala",
+                "en": "Zilala Fried Snack Shop",
+                "zh": "滋啦啦油煎铺"
+              },
+              "address": "499 Xizha Street (inside Xizha)",
+              "addressZh": "西栅大街499号",
+              "amapQuery": "乌镇 滋啦啦油煎铺",
+              "distanceKm": 0.5,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            },
+            {
+              "name": {
+                "vi": "Tiệm bánh Phấn Đoàn",
+                "en": "Fentuan Shop",
+                "zh": "永平粉团铺"
+              },
+              "address": "497 Xizha Street (inside Xizha)",
+              "addressZh": "西栅大街497号",
+              "amapQuery": "乌镇 永平粉团铺",
+              "distanceKm": 0.5,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            },
+            {
+              "name": {
+                "vi": "Tiệm bánh cổ truyền Cẩm Ký",
+                "en": "Jinji Pastry",
+                "zh": "锦记糕点铺"
+              },
+              "address": "318-320 Xizha Street (inside Xizha)",
+              "addressZh": "西栅大街318-320号",
+              "amapQuery": "乌镇 锦记糕点",
+              "distanceKm": 0.2,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Chưa xác minh các tiệm ở Tây Trấn hay Đông Trấn."
+          ],
+          "to": [
+            "Amap: cả 3 tiệm ở trong Tây Trấn. Tiệm bánh nếp tên đầy đủ là 永平粉团铺, mở từ 13:00."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-wz-night-photo",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Bưu điện Ô Trấn",
+                "en": "Wuzhen Post Office",
+                "zh": "乌镇邮局"
+              },
+              "address": "500 Xizha Street",
+              "addressZh": "西栅大街500号",
+              "amapQuery": "乌镇邮局",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            },
+            {
+              "name": {
+                "vi": "Xưởng nhuộm Thảo Mộc (vải in hoa xanh)",
+                "en": "Wuzhen Dye Workshop",
+                "zh": "草木本色染坊"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 草木本色染坊",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Bưu điện Ô Trấn",
+                "en": "Wuzhen Post Office",
+                "zh": "中国邮政(乌镇邮局)"
+              },
+              "address": "500 Xizha Street",
+              "addressZh": "西栅大街500号",
+              "amapQuery": "乌镇邮局",
+              "distanceKm": 0.3,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            },
+            {
+              "name": {
+                "vi": "Xưởng nhuộm Thảo Mộc (vải in hoa xanh)",
+                "en": "Wuzhen Dye Workshop",
+                "zh": "草木本色染坊"
+              },
+              "address": "18 Anchufang (inside Xizha)",
+              "addressZh": "西栅景区安渡坊18号",
+              "amapQuery": "乌镇 草木本色染坊",
+              "distanceKm": 0.3,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Tên \"草木本色染坊\" lấy theo trí nhớ, bài review chỉ ghi \"草木染坊\"; tìm trên Amap để chắc."
+          ],
+          "to": []
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-wz-qiaoliqiao",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Quán trà Kiều Lý Kiều",
+                "en": "Qiaoliqiao Teahouse",
+                "zh": "桥里桥茶楼"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "乌镇 桥里桥茶楼",
+              "distanceKm": null,
+              "distanceFrom": "Trong Ô Trấn"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Quán trà Kiều Lý Kiều",
+                "en": "Qiaoliqiao Teahouse",
+                "zh": "桥里桥茶楼"
+              },
+              "address": "515-517 Xizha Street (inside Xizha)",
+              "addressZh": "西栅大街515-517号",
+              "amapQuery": "乌镇 桥里桥茶楼",
+              "distanceKm": 0.5,
+              "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Chưa xác minh quán trà ở Tây Trấn hay Đông Trấn."
+          ],
+          "to": [
+            "Amap: quán trà ở trong Tây Trấn, mở 09:00–21:30."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-checkin",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Homeinn Plus West Lake Lakeside Yintai in77",
+                "en": "Homeinn Plus Hotel (Hangzhou West Lake Lakeside Yintai in77)",
+                "zh": "如家精选酒店（杭州西湖湖滨银泰in77店）"
+              },
+              "address": "No. 135 Yan'an Road, Hubin Subdistrict, Shangcheng District, Hangzhou",
+              "addressZh": "杭州市上城区湖滨街道延安路135号",
+              "amapQuery": "如家精选酒店 杭州西湖湖滨银泰in77",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Homeinn Plus West Lake Lakeside Yintai in77",
+                "en": "Homeinn Plus Hotel (Hangzhou West Lake Lakeside Yintai in77)",
+                "zh": "如家精选酒店(杭州西湖湖滨银泰in77店)"
+              },
+              "address": "135 Yan'an Road (Jiashi Plaza, Building 1), Shangcheng, Hangzhou",
+              "addressZh": "杭州市上城区湖滨街道延安路135号",
+              "amapQuery": "如家精选酒店(杭州西湖湖滨银泰in77店)",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Tên tiếng Trung \"如家精选酒店（杭州西湖湖滨银泰in77店）\" và địa chỉ tiếng Trung do mình dịch từ voucher, chưa đối chiếu Amap."
+          ],
+          "to": [
+            "Đã đối chiếu Amap: 如家精选酒店(杭州西湖湖滨银泰in77店), 延安路135号. Trên Amap KS nằm cách khu in77 khoảng 0,5 km về phía nam, không nằm trong in77."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-checkout",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Homeinn Plus West Lake Lakeside Yintai in77",
+                "en": "Homeinn Plus Hotel (Hangzhou West Lake Lakeside Yintai in77)",
+                "zh": "如家精选酒店（杭州西湖湖滨银泰in77店）"
+              },
+              "address": "No. 135 Yan'an Road, Hubin Subdistrict, Shangcheng District, Hangzhou",
+              "addressZh": "杭州市上城区湖滨街道延安路135号",
+              "amapQuery": "如家精选酒店 杭州西湖湖滨银泰in77",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Homeinn Plus West Lake Lakeside Yintai in77",
+                "en": "Homeinn Plus Hotel (Hangzhou West Lake Lakeside Yintai in77)",
+                "zh": "如家精选酒店(杭州西湖湖滨银泰in77店)"
+              },
+              "address": "135 Yan'an Road (Jiashi Plaza, Building 1), Shangcheng, Hangzhou",
+              "addressZh": "杭州市上城区湖滨街道延安路135号",
+              "amapQuery": "如家精选酒店(杭州西湖湖滨银泰in77店)",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Tên tiếng Trung \"如家精选酒店（杭州西湖湖滨银泰in77店）\" và địa chỉ tiếng Trung do mình dịch từ voucher, chưa đối chiếu Amap."
+          ],
+          "to": []
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-westlake",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Đoạn Kiều",
+                "en": "Broken Bridge",
+                "zh": "断桥残雪"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "断桥残雪",
+              "distanceKm": 1.6,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Đê Bạch",
+                "en": "Bai Causeway",
+                "zh": "白堤"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "白堤",
+              "distanceKm": 1.6,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Đường Nam Sơn",
+                "en": "Nanshan Road",
+                "zh": "南山路"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "杭州 南山路",
+              "distanceKm": 0.4,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Đê Tô",
+                "en": "Su Causeway",
+                "zh": "苏堤"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "苏堤",
+              "distanceKm": 2.8,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Tam Đàm Ấn Nguyệt (đi thuyền)",
+                "en": "Three Pools Mirroring the Moon",
+                "zh": "三潭印月"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "三潭印月",
+              "distanceKm": 2.4,
+              "distanceFrom": "KS Hàng Châu"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Đoạn Kiều",
+                "en": "Broken Bridge",
+                "zh": "断桥残雪"
+              },
+              "address": "West Lake Scenic Area, northeast corner",
+              "addressZh": "西湖风景名胜区内",
+              "amapQuery": "断桥残雪",
+              "distanceKm": 1.8,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Đê Bạch",
+                "en": "Bai Causeway",
+                "zh": "白堤"
+              },
+              "address": "West Lake Scenic Area",
+              "addressZh": "西湖风景名胜区内",
+              "amapQuery": "白堤",
+              "distanceKm": 1.7,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Đường Nam Sơn",
+                "en": "Nanshan Road",
+                "zh": "南山路"
+              },
+              "address": "Nanshan Road, Shangcheng",
+              "addressZh": "上城区南山路",
+              "amapQuery": "杭州 南山路",
+              "distanceKm": 0.8,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Đê Tô",
+                "en": "Su Causeway",
+                "zh": "苏堤"
+              },
+              "address": "West Lake Scenic Area, Xihu",
+              "addressZh": "西湖区苏堤",
+              "amapQuery": "苏堤",
+              "distanceKm": 2.8,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Tam Đàm Ấn Nguyệt (đi thuyền)",
+                "en": "Three Pools Mirroring the Moon",
+                "zh": "三潭印月"
+              },
+              "address": "Island in West Lake (by boat)",
+              "addressZh": "西湖风景名胜区内",
+              "amapQuery": "三潭印月",
+              "distanceKm": 2.0,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [],
+          "to": [
+            "Amap: Tam Đàm Ấn Nguyệt (三潭印月) mở 07:30–17:00, vào trước 16:00."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-dinner",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Grandma's Home (thịt kho Đông Pha)",
+                "en": "Grandma's Home",
+                "zh": "外婆家"
+              },
+              "address": "3F, Intime, 98 Yan'an Road",
+              "addressZh": "延安路98号银泰3楼",
+              "amapQuery": "外婆家 湖滨银泰",
+              "distanceKm": 0.2,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Tri Vị Quán (Zhiweiguan Hubin)",
+                "en": "Zhiweiguan Hubin",
+                "zh": "知味观（湖滨店）"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "知味观 湖滨",
+              "distanceKm": 0.3,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Tân Bạch Lộc (Xin Bai Lu)",
+                "en": "Xin Bai Lu",
+                "zh": "新白鹿（西湖银泰店）"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "新白鹿 湖滨",
+              "distanceKm": 0.2,
+              "distanceFrom": "KS Hàng Châu"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Grandma's Home (thịt kho Đông Pha)",
+                "en": "Grandma's Home",
+                "zh": "外婆家(杭州湖滨银泰in77 E区店)"
+              },
+              "address": "Hubin Intime in77 zone E, 185 Yan'an Road",
+              "addressZh": "上城区延安路185号湖滨银泰in77 E区",
+              "amapQuery": "外婆家 湖滨银泰in77 E区",
+              "distanceKm": 0.5,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Tri Vị Quán (Zhiweiguan Hubin)",
+                "en": "Zhiweiguan Hubin",
+                "zh": "知味观(青年路店)"
+              },
+              "address": "23-2 Qingnian Road, Shangcheng",
+              "addressZh": "上城区青年路23-2号",
+              "amapQuery": "知味观 青年路店",
+              "distanceKm": 0.5,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Tân Bạch Lộc (Xin Bai Lu)",
+                "en": "Xin Bai Lu",
+                "zh": "新白鹿(杭州湖滨in77店)"
+              },
+              "address": "3F, Hubin Intime zone C3, 238 Jiefang Road",
+              "addressZh": "上城区解放路238号湖滨银泰C3区3楼",
+              "amapQuery": "新白鹿 杭州湖滨in77店",
+              "distanceKm": 0.4,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Chưa xác minh chi nhánh Tân Bạch Lộc gần KS; vị trí các quán là ước lượng.",
+            "Giá và thời gian chờ lấy từ một bài tổng hợp, chưa kiểm chứng."
+          ],
+          "to": [
+            "Amap: chi nhánh gần KS nhất của cả 3 quán. Giờ mở: Ngoại Bà Gia 10:00–21:30, Tri Vị Quán 07:00–20:00, Tân Bạch Lộc 10:00–14:30 và 16:00–21:00.",
+            "Giá và thời gian chờ lấy từ một bài tổng hợp, chưa kiểm chứng."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-night",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Phố đi bộ Hồ Tân + in77",
+                "en": "Hubin Pedestrian Street, in77",
+                "zh": "湖滨步行街"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "湖滨步行街",
+              "distanceKm": 0.5,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Funloop Tây Hồ (Xihu Tiandi)",
+                "en": "Funloop West Lake",
+                "zh": "Funloop 西湖天地"
+              },
+              "address": "147 Nanshan Road, Building 1, Xihu Tiandi",
+              "addressZh": "南山路147号西湖天地1号楼",
+              "amapQuery": "Funloop 西湖天地",
+              "distanceKm": 0.7,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Phố Thanh Hà Phường",
+                "en": "Qinghefang Street",
+                "zh": "清河坊历史文化特色街区"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "清河坊",
+              "distanceKm": 1.3,
+              "distanceFrom": "KS Hàng Châu"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Phố đi bộ Hồ Tân + in77",
+                "en": "Hubin Pedestrian Street, in77",
+                "zh": "湖滨步行街"
+              },
+              "address": "Hubin pedestrian street, Shangcheng",
+              "addressZh": "上城区湖滨步行街",
+              "amapQuery": "湖滨步行街",
+              "distanceKm": 0.8,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Funloop Tây Hồ (Xihu Tiandi)",
+                "en": "Funloop West Lake",
+                "zh": "Funloop 西湖天地"
+              },
+              "address": "147 Nanshan Road, Building 1, Xihu Tiandi",
+              "addressZh": "南山路147号西湖天地1号楼",
+              "amapQuery": "Funloop 西湖天地",
+              "distanceKm": 0.6,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Phố Thanh Hà Phường",
+                "en": "Qinghefang Street",
+                "zh": "清河坊历史文化特色街区"
+              },
+              "address": "180 Hefang Street, Shangcheng",
+              "addressZh": "上城区河坊街180号",
+              "amapQuery": "清河坊",
+              "distanceKm": 1.0,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            }
+          ]
+        },
+        "warnings": {
+          "from": [],
+          "to": [
+            "Amap: Funloop ở 西湖天地 là nhà hàng Âu (Funloop芳麓·湖畔南欧餐厅), mở 11:00–21:00."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-old-streets",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Phố cổ Hà Phường",
+                "en": "Hefang Ancient Street",
+                "zh": "河坊街"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "河坊街",
+              "distanceKm": 1.4,
+              "distanceFrom": "KS Hàng Châu"
+            },
+            {
+              "name": {
+                "vi": "Nam Tống Ngự Nhai",
+                "en": "Southern Song Imperial Street",
+                "zh": "南宋御街"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "杭州 南宋御街",
+              "distanceKm": 1.1,
+              "distanceFrom": "KS Hàng Châu"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Phố cổ Hà Phường",
+                "en": "Hefang Ancient Street",
+                "zh": "河坊街"
+              },
+              "address": "Hefang Street, Shangcheng",
+              "addressZh": "上城区河坊街",
+              "amapQuery": "河坊街",
+              "distanceKm": 0.9,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Nam Tống Ngự Nhai",
+                "en": "Southern Song Imperial Street",
+                "zh": "南宋御街"
+              },
+              "address": "Zhongshan Middle Road, Shangcheng",
+              "addressZh": "上城区中山中路",
+              "amapQuery": "杭州 南宋御街",
+              "distanceKm": 0.9,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-lunch",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Ficco & Figo",
+                "en": "Ficco & Figo",
+                "zh": "Ficco&Figo"
+              },
+              "address": "28 Zhonghe South Road, Hangzhou",
+              "addressZh": "中河南路28号",
+              "amapQuery": "Ficco&Figo 中河南路",
+              "distanceKm": 2.0,
+              "distanceFrom": "KS Hàng Châu"
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Ficco & Figo",
+                "en": "Ficco & Figo",
+                "zh": "Ficco&Figo"
+              },
+              "address": "28 Zhonghe South Road, Hangzhou",
+              "addressZh": "中河南路28号",
+              "amapQuery": "Ficco&Figo 中河南路",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ]
+        },
+        "warnings": {
+          "from": [
+            "Vị trí số 28 Zhonghe South Road là ước lượng, số km có thể lệch."
+          ],
+          "to": [
+            "Không tìm thấy trên Amap (đã thử \"Ficco\", \"Ficco&Figo\", \"中河南路28号\"): quán có thể đã đóng, đổi tên, hoặc Amap ghi bằng tên tiếng Trung khác. Xem lại trên Dianping trước khi đi. Số km cũ (2 km) là ước lượng nên đã bỏ."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-hz-train-checkin",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Ga Hàng Châu Đông",
+                "en": "Hangzhou East Railway Station",
+                "zh": "杭州东站"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "杭州东站",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Ga Hàng Châu Đông",
+                "en": "Hangzhou East Railway Station",
+                "zh": "杭州东站"
+              },
+              "address": "1 Tiancheng Road, Shangcheng, Hangzhou",
+              "addressZh": "上城区天城路1号",
+              "amapQuery": "杭州东站",
+              "distanceKm": 6.8,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "importKey": "th-sh-airport-checkin-return",
+        "addedBy": "Thanh"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Sân bay Phố Đông, nhà ga 2",
+                "en": "Pudong International Airport T2",
+                "zh": "上海浦东国际机场T2航站楼"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "浦东国际机场T2航站楼",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Sân bay Phố Đông, nhà ga 2",
+                "en": "Pudong International Airport T2",
+                "zh": "上海浦东国际机场T2航站楼"
+              },
+              "address": "No.100 Weiyi Road, Pudong (Amap)",
+              "addressZh": "",
+              "amapQuery": "浦东国际机场T2航站楼",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Sân bay về trung tâm",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Ga Long Dương (Maglev)",
+                "en": "Longyang Road Station",
+                "zh": "龙阳路站"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "龙阳路站",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Ga Long Dương (Maglev)",
+                "en": "Longyang Road Station",
+                "zh": "龙阳路(地铁站)"
+              },
+              "address": "Longyang Road Station, Pudong (Metro Line 2, Maglev)",
+              "addressZh": "浦东新区龙阳路站",
+              "amapQuery": "龙阳路站",
+              "distanceKm": 8.5,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Ăn sáng: bánh trứng",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Dingxing Road Danbingtan",
+                "en": "Dingxing Road egg pancake stall",
+                "zh": "定兴路蛋饼摊"
+              },
+              "address": "No. 6 Dingxing Road, Huangpu",
+              "addressZh": "上海市黄浦区定兴路6号",
+              "amapQuery": "上海市黄浦区定兴路6号",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Dingxing Road Danbingtan",
+                "en": "Dingxing Road egg pancake stall",
+                "zh": "定兴路蛋饼摊"
+              },
+              "address": "No. 6 Dingxing Road, Huangpu",
+              "addressZh": "上海市黄浦区定兴路6号",
+              "amapQuery": "上海市黄浦区定兴路6号",
+              "distanceKm": 1.9,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Dạo Wukang Road và Anfu Road",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Đường Wukang",
+                "en": "Wukang Road",
+                "zh": "武康路"
+              },
+              "address": "Xuhui",
+              "addressZh": "",
+              "amapQuery": "武康路",
+              "distanceKm": null,
+              "distanceFrom": ""
+            },
+            {
+              "name": {
+                "vi": "Đường Anfu",
+                "en": "Anfu Road",
+                "zh": "安福路"
+              },
+              "address": "Xuhui",
+              "addressZh": "",
+              "amapQuery": "安福路",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Đường Wukang",
+                "en": "Wukang Road",
+                "zh": "武康路"
+              },
+              "address": "Wukang Road, Xuhui",
+              "addressZh": "徐汇区武康路",
+              "amapQuery": "武康路",
+              "distanceKm": 6.1,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "Đường Anfu",
+                "en": "Anfu Road",
+                "zh": "安福路"
+              },
+              "address": "Anfu Road, Xuhui",
+              "addressZh": "徐汇区安福路",
+              "amapQuery": "安福路",
+              "distanceKm": 5.5,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Ăn trưa: mì cua lông",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Yunhe Noodle Restaurant",
+                "en": "Yunhe Noodle Restaurant",
+                "zh": "云和面馆"
+              },
+              "address": "803 Huashan Road, Changning",
+              "addressZh": "长宁区华山路803号",
+              "amapQuery": "长宁区华山路803号",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Yunhe Noodle Restaurant",
+                "en": "Yunhe Noodle Restaurant",
+                "zh": "雲和面馆(华山路店)"
+              },
+              "address": "1603 Huashan Road, Changning",
+              "addressZh": "长宁区华山路1603号",
+              "amapQuery": "雲和面馆 华山路店",
+              "distanceKm": 6.9,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Đi The Bund (Bến Thượng Hải)",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Bến Thượng Hải",
+                "en": "The Bund",
+                "zh": "外滩"
+              },
+              "address": "Zhongshan Rd (E-1), Huangpu",
+              "addressZh": "中山东一路",
+              "amapQuery": "外滩",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Bến Thượng Hải",
+                "en": "The Bund",
+                "zh": "外滩"
+              },
+              "address": "Zhongshan Rd (E-1), Huangpu",
+              "addressZh": "中山东一路",
+              "amapQuery": "外滩",
+              "distanceKm": 1.7,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Ăn tối: lẩu",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "YuNanNan",
+                "en": "YuNanNan",
+                "zh": ""
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "YuNanNan",
+              "distanceKm": null,
+              "distanceFrom": ""
+            },
+            {
+              "name": {
+                "vi": "Zuo Ting You Yuan Beef Hotpot",
+                "en": "Zuo Ting You Yuan Fresh Beef Hotpot",
+                "zh": "左庭右院鲜牛肉火锅"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "左庭右院鲜牛肉火锅",
+              "distanceKm": null,
+              "distanceFrom": ""
+            },
+            {
+              "name": {
+                "vi": "Zhu Guang Yu Hotpot (gần trung tâm)",
+                "en": "Zhu Guang Yu Hotpot",
+                "zh": "朱光玉火锅馆"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "朱光玉火锅馆",
+              "distanceKm": null,
+              "distanceFrom": ""
+            },
+            {
+              "name": {
+                "vi": "Qing Ting lẩu Thành Đô",
+                "en": "Qing Ting Chengdu Hotpot",
+                "zh": "卿庭·成都鲜货火锅"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "卿庭成都鲜货火锅",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "YuNanNan",
+                "en": "YuNanNan",
+                "zh": ""
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "YuNanNan",
+              "distanceKm": null,
+              "distanceFrom": ""
+            },
+            {
+              "name": {
+                "vi": "Zuo Ting You Yuan Beef Hotpot (New World Daimaru)",
+                "en": "Zuo Ting You Yuan Fresh Beef Hotpot",
+                "zh": "左庭右院鲜牛肉火锅"
+              },
+              "address": "B2, New World Daimaru, 228 Nanjing East Road, Huangpu",
+              "addressZh": "黄浦区南京东路228号新世界大丸百货B2",
+              "amapQuery": "左庭右院鲜牛肉火锅 新世界新丸中心店",
+              "distanceKm": 1.1,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "Zhu Guang Yu Hotpot (Jing'an Joy City)",
+                "en": "Zhu Guang Yu Hotpot",
+                "zh": "朱光玉火锅馆"
+              },
+              "address": "Jing'an Joy City North Block, 198 Xizang North Road, Jing'an",
+              "addressZh": "静安区西藏北路198号静安大悦城北座",
+              "amapQuery": "朱光玉火锅馆 静安大悦城店",
+              "distanceKm": 1.3,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "Qing Ting lẩu Thành Đô",
+                "en": "Qing Ting Chengdu Hotpot",
+                "zh": "卿庭·鲜货火锅(上海首店)"
+              },
+              "address": "L7-09, 68 Yuyuan Road, Jing'an (near Jing'an Temple)",
+              "addressZh": "静安区愚园路68号L7-09",
+              "amapQuery": "卿庭·鲜货火锅 上海首店",
+              "distanceKm": 4.5,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Đại lộ Nam Kinh",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Phố đi bộ Nam Kinh",
+                "en": "Nanjing Road Pedestrian Street",
+                "zh": "南京路步行街"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "南京路步行街",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Phố đi bộ Nam Kinh",
+                "en": "Nanjing Road Pedestrian Street",
+                "zh": "南京路步行街"
+              },
+              "address": "Nanjing East Road pedestrian street, Huangpu",
+              "addressZh": "黄浦区南京东路步行街",
+              "amapQuery": "南京路步行街",
+              "distanceKm": 1.5,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Ăn sáng: Fengyu",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Fengyu",
+                "en": "Fengyu Shengjian",
+                "zh": "丰裕生煎"
+              },
+              "address": "136 Sichuan Road Middle",
+              "addressZh": "四川中路136号",
+              "amapQuery": "丰裕 四川中路136号",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Fengyu (chi nhánh Hoài Hải)",
+                "en": "Fengyu Shengjian",
+                "zh": "丰裕生煎(淮海店)"
+              },
+              "address": "140-142 Ruijin 1st Road, Huangpu",
+              "addressZh": "黄浦区瑞金一路140-142号",
+              "amapQuery": "丰裕生煎 淮海店",
+              "distanceKm": 3.8,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            },
+            {
+              "name": {
+                "vi": "Da Hu Chun (quán ở số 136 cũ)",
+                "en": "Dahuchun (Sichuan Middle Road)",
+                "zh": "大壶春(四川中路店)"
+              },
+              "address": "136 Sichuan Middle Road, Huangpu",
+              "addressZh": "黄浦区四川中路136号",
+              "amapQuery": "大壶春 四川中路店",
+              "distanceKm": 1.5,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Bến Thượng Hải, đường Tứ Xuyên",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Khách sạn Hoà Bình",
+                "en": "Fairmont Peace Hotel",
+                "zh": "和平饭店"
+              },
+              "address": "20 Nanjing Road East",
+              "addressZh": "南京东路20号",
+              "amapQuery": "和平饭店",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Khách sạn Hoà Bình",
+                "en": "Fairmont Peace Hotel",
+                "zh": "和平饭店"
+              },
+              "address": "20 Nanjing Road East",
+              "addressZh": "南京东路20号",
+              "amapQuery": "和平饭店",
+              "distanceKm": 1.1,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Ăn trưa: Long Time Ago",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Long Time Ago",
+                "en": "Long Time Ago skewers",
+                "zh": "很久以前羊肉串"
+              },
+              "address": "Nhiều chi nhánh",
+              "addressZh": "",
+              "amapQuery": "很久以前羊肉串",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Long Time Ago (Bách hoá số 1 Nam Kinh)",
+                "en": "Long Time Ago skewers",
+                "zh": "很久以前羊肉串(南京路第一百货店)"
+              },
+              "address": "6F, Building B, No.1 Department Store, 830 Nanjing East Road, Huangpu",
+              "addressZh": "黄浦区南京东路830号第一百货B馆6楼",
+              "amapQuery": "很久以前羊肉串 南京路第一百货店",
+              "distanceKm": 1.7,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Tân Thiên Địa",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Tân Thiên Địa",
+                "en": "Xintiandi",
+                "zh": "新天地"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "上海新天地",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Tân Thiên Địa",
+                "en": "Xintiandi",
+                "zh": "新天地"
+              },
+              "address": "Lane 181 Taicang Road, Huangpu",
+              "addressZh": "黄浦区太仓路181弄",
+              "amapQuery": "上海新天地",
+              "distanceKm": 3.3,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Dự Viên mua quà",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Dự Viên",
+                "en": "Yuyuan Garden",
+                "zh": "豫园"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "豫园",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Dự Viên",
+                "en": "Yuyuan Garden",
+                "zh": "豫园"
+              },
+              "address": "168 Fuyou Road, Huangpu",
+              "addressZh": "黄浦区福佑路168号",
+              "amapQuery": "豫园",
+              "distanceKm": 2.4,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Ăn tối: Banu Hotpot",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Banu Hotpot",
+                "en": "Banu Hotpot",
+                "zh": "巴奴毛肚火锅"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "巴奴毛肚火锅",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Banu Hotpot",
+                "en": "Banu Hotpot",
+                "zh": "巴奴毛肚火锅(上海人广来福士店)"
+              },
+              "address": "Raffles City, 268 Xizang Middle Road, Huangpu",
+              "addressZh": "黄浦区西藏中路268号来福士广场",
+              "amapQuery": "巴奴毛肚火锅 人广来福士店",
+              "distanceKm": 1.9,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Trà quán Dự Viên",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Trà quán Hồ Tâm Đình",
+                "en": "Huxinting Teahouse",
+                "zh": "湖心亭茶楼"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "湖心亭茶楼",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Trà quán Hồ Tâm Đình",
+                "en": "Huxinting Teahouse",
+                "zh": "湖心亭茶楼"
+              },
+              "address": "257 Yuyuan Old Street, Huangpu (in the lake)",
+              "addressZh": "黄浦区豫园老街257号",
+              "amapQuery": "湖心亭茶楼",
+              "distanceKm": 2.5,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Lục Gia Chuỷ",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Lục Gia Chuỷ",
+                "en": "Lujiazui",
+                "zh": "陆家嘴"
+              },
+              "address": "Pudong",
+              "addressZh": "",
+              "amapQuery": "陆家嘴",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Lục Gia Chuỷ",
+                "en": "Lujiazui",
+                "zh": "陆家嘴"
+              },
+              "address": "Pudong",
+              "addressZh": "",
+              "amapQuery": "陆家嘴",
+              "distanceKm": 2.0,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Ăn khuya: tôm hùm đất",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [],
+          "to": [
+            {
+              "name": {
+                "vi": "Hongkuijia tôm hùm đất (Quảng trường Nhân Dân)",
+                "en": "Hongkuijia Crayfish (People's Square)",
+                "zh": "红盔甲·小龙虾(人民广场店)"
+              },
+              "address": "Building 2, Yalong International Plaza, 500 Jinling East Road, Huangpu",
+              "addressZh": "黄浦区金陵东路500号雅龙国际广场2号楼",
+              "amapQuery": "红盔甲小龙虾 人民广场店",
+              "distanceKm": 2.4,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Ăn sáng: Lai Lai xiao long bao",
+        "date": "2026-12-13",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Lai Lai Xiao Long",
+                "en": "Lai Lai Xiao Long",
+                "zh": "莱莱小笼"
+              },
+              "address": "504 Tianjin Rd, Huangpu",
+              "addressZh": "天津路504号",
+              "amapQuery": "莱莱小笼 天津路504号",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Lai Lai Xiao Long",
+                "en": "Lai Lai Xiao Long",
+                "zh": "莱莱小笼"
+              },
+              "address": "506 Tianjin Road, Huangpu",
+              "addressZh": "天津路506号",
+              "amapQuery": "莱莱小笼 天津路",
+              "distanceKm": 1.6,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Xe buýt Thượng Hải → Ô Trấn",
+        "date": "2026-12-13",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Bến xe đường dài phía Nam",
+                "en": "Shanghai South Long-Distance Bus Station",
+                "zh": "上海长途客运南站"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "上海长途客运南站",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Bến xe đường dài phía Nam",
+                "en": "Shanghai South Long-Distance Bus Station",
+                "zh": "上海长途客运南站"
+              },
+              "address": "666 Shilong Road, Xuhui",
+              "addressZh": "徐汇区石龙路666号",
+              "amapQuery": "上海长途客运南站",
+              "distanceKm": 11.7,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Tiệm bánh Butterful & Creamorous",
+        "date": "2026-12-14",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Butterful & Creamorous",
+                "en": "Butterful & Creamorous, Kerry Centre",
+                "zh": "杭州嘉里中心"
+              },
+              "address": "Yan'an Road No.385, Hangzhou Kerry Centre L127a",
+              "addressZh": "延安路385号",
+              "amapQuery": "Butterful & Creamorous 杭州嘉里中心",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Butterful & Creamorous",
+                "en": "Butterful & Creamorous, Kerry Centre",
+                "zh": "杭州嘉里中心"
+              },
+              "address": "Yan'an Road No.385, Hangzhou Kerry Centre L127a",
+              "addressZh": "延安路385号",
+              "amapQuery": "Butterful & Creamorous 杭州嘉里中心",
+              "distanceKm": 1.5,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Tới sân bay Thượng Hải",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Sân bay Phố Đông, nhà ga 2",
+                "en": "Pudong International Airport T2",
+                "zh": "上海浦东国际机场T2航站楼"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "浦东国际机场T2航站楼",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Sân bay Phố Đông, nhà ga 2",
+                "en": "Pudong International Airport T2",
+                "zh": "上海浦东国际机场T2航站楼"
+              },
+              "address": "No.100 Weiyi Road, Pudong (Amap)",
+              "addressZh": "",
+              "amapQuery": "浦东国际机场T2航站楼",
+              "distanceKm": 32.7,
+              "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "titleVi": "Tàu cao tốc G238 về Thượng Hải",
+        "date": "2026-12-15",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "places": {
+          "from": [
+            {
+              "name": {
+                "vi": "Ga Hàng Châu Đông (ga đi)",
+                "en": "Hangzhou East Railway Station",
+                "zh": "杭州东站"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "杭州东站",
+              "distanceKm": null,
+              "distanceFrom": ""
+            },
+            {
+              "name": {
+                "vi": "Ga Thượng Hải Hồng Kiều (ga đến)",
+                "en": "Shanghai Hongqiao Railway Station",
+                "zh": "上海虹桥站"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "上海虹桥站",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ],
+          "to": [
+            {
+              "name": {
+                "vi": "Ga Hàng Châu Đông (ga đi)",
+                "en": "Hangzhou East Railway Station",
+                "zh": "杭州东站"
+              },
+              "address": "1 Tiancheng Road, Shangcheng, Hangzhou",
+              "addressZh": "上城区天城路1号",
+              "amapQuery": "杭州东站",
+              "distanceKm": 6.8,
+              "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
+            },
+            {
+              "name": {
+                "vi": "Ga Thượng Hải Hồng Kiều (ga đến)",
+                "en": "Shanghai Hongqiao Railway Station",
+                "zh": "上海虹桥站"
+              },
+              "address": "",
+              "addressZh": "",
+              "amapQuery": "上海虹桥站",
+              "distanceKm": null,
+              "distanceFrom": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "如家上海外滩外白渡桥四川北路店",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Địa chỉ thiếu quận. Theo voucher: No. 818 Sichuan North Road, Hongkou District, Shanghai (上海市虹口区四川北路818号)."
+          ],
+          "to": [
+            "Đã đối chiếu Amap: 如家酒店(上海外滩外白渡桥四川北路店), số 818 Sichuan North Road gần 塘沽路, quận Hongkou. Card thiếu quận, địa chỉ đủ: 上海市虹口区四川北路818号."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "乌镇",
+        "category": "hotel",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Card chỉ ghi chung \"Ô Trấn\". KS theo voucher là Wuzhen Guest House, lễ tân ở Xizha Visitor Service Center (乌镇西栅游客服务中心). Xem card \"Nhận phòng Wuzhen Guest House\" ngay bên dưới."
+          ],
+          "to": [
+            "Card chỉ ghi chung \"Ô Trấn\". KS theo voucher là Wuzhen Guest House; trên Amap lễ tân là 乌镇民宿总服务台, cạnh cổng Tây Trấn (石佛南路18号). Xem card \"Nhận phòng Wuzhen Guest House\" ngay bên dưới."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "丰裕 四川中路136号",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "四川中路136号 (136 Sichuan Middle Rd) là địa chỉ quán Da Hu Chun (大壶春); chưa xác minh quán Fengyu (丰裕) có ở đây. Kiểm tra trên Amap."
+          ],
+          "to": [
+            "Amap: số 136 四川中路 là quán Da Hu Chun (大壶春, cũng nổi tiếng bánh bao chiên sinh tiên), ~1,5 km, không phải Fengyu. Fengyu gần KS nhất là chi nhánh Hoài Hải (丰裕生煎 淮海店), ~3,8 km. Card giờ có cả hai, chọn một."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "武康路",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Đường không có số nhà. Mốc đầu đường: toà Wukang, 上海市徐汇区淮海中路1850号, nguồn OpenStreetMap (chưa đối chiếu Amap)."
+          ],
+          "to": [
+            "Đường không có số nhà. Mốc đầu đường: toà Wukang (武康大楼, góc 淮海中路 và 武康路). Đã đối chiếu Amap."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "朱光玉火锅馆",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "YuNanNan: không tìm thấy quán này trên mạng, chưa có tên tiếng Trung và địa chỉ.",
+            "Zuo Ting You Yuan (左庭右院): chuỗi, chưa tìm được chi nhánh gần KS; chi nhánh tìm thấy là 中山公园龙之梦 (Zhongshan Park), khá xa.",
+            "Zhu Guang Yu (朱光玉): chi nhánh đầu tiên ở khu Quảng trường Nhân Dân nhưng chưa tìm được số nhà, nguồn smzdm.",
+            "Qing Ting (卿庭): chỉ thấy chi nhánh ở Nam Thông, chưa thấy chi nhánh ở Thượng Hải."
+          ],
+          "to": [
+            "YuNanNan: không có trên Amap, chưa có tên tiếng Trung. Có thể là 云南南路 (phố ăn lâu đời ở Hoàng Phố, ~2,4 km) nhưng chưa chắc.",
+            "Zuo Ting You Yuan, Zhu Guang Yu, Qing Ting: đã đối chiếu Amap, mỗi quán lấy chi nhánh gần KS nhất. Zhu Guang Yu còn chi nhánh Quảng trường Nhân Dân: 黄浦区福州路555-1号, ~1,8 km."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "南京路步行街",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Địa chỉ: 上海市黄浦区南京东路步行街 (phố đi bộ, không có số nhà), nguồn OpenStreetMap (chưa đối chiếu Amap)."
+          ],
+          "to": [
+            "Phố đi bộ, không có số nhà. Đã đối chiếu Amap."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "很久以前羊肉串",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Nhiều chi nhánh. Một chi nhánh ở Huangpu: 上海市黄浦区云南南路180号 (180 Yunnan South Rd), nguồn trvlogue (chưa đối chiếu Amap). Có chi nhánh 凯德虹口中心 gần KS hơn nhưng chưa có số nhà."
+          ],
+          "to": [
+            "Nhiều chi nhánh. Card lấy chi nhánh gần KS nhất trên Amap (南京东路830号, ~1,7 km). Gần đó còn chi nhánh 瑞虹坊 (~1,9 km) và 凯德虹口中心 (~2,6 km)."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "上海新天地",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Địa chỉ: 上海市黄浦区太仓路181弄 (góc đường 马当路), nguồn SmartShanghai/westchinago (chưa đối chiếu Amap)."
+          ],
+          "to": [
+            "Đã đối chiếu Amap: 上海新天地, 太仓路181弄 (khu nhà 6-15)."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "豫园",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Địa chỉ: 上海市黄浦区福佑路168号, nguồn Ctrip (chưa đối chiếu Amap). Ctrip ghi mở 09:00-21:50, ngừng vào lúc 21:00."
+          ],
+          "to": [
+            "Amap: Dự Viên đóng thứ Hai; thứ Ba đến Chủ nhật mở 09:00–16:30, ngừng vào lúc 16:00. Ngày 12/12 là thứ Bảy nên mở, nhưng phải vào trước 16:00."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "巴奴毛肚火锅",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Chưa thấy chi nhánh ở Dự Viên. Chi nhánh tìm được: 上海市黄浦区西藏中路268号来福士广场6层 (Raffles City, Quảng trường Nhân Dân, tầng 6), nguồn Dianping (chưa đối chiếu Amap)."
+          ],
+          "to": [
+            "Không có chi nhánh ở Dự Viên. Chi nhánh gần nhất trên Amap: Raffles City, Quảng trường Nhân Dân (西藏中路268号), ~1,9 km."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "湖心亭茶楼",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Không tìm được số nhà: quán nằm giữa hồ, cạnh cầu Cửu Khúc trong khu Dự Viên. Đã mở lại ngày 10/7/2025 sau sửa chữa, nguồn Tân Hoa Xã (chưa đối chiếu Amap)."
+          ],
+          "to": [
+            "Quán nằm giữa hồ, cạnh cầu Cửu Khúc trong khu Dự Viên. Amap: 豫园老街257号, mở 08:30–21:00."
+          ]
+        }
+      }
+    },
+    {
+      "match": {
+        "amapQuery": "上海长途客运南站",
+        "addedBy": "Nhi-Thúy"
+      },
+      "set": {
+        "warnings": {
+          "from": [
+            "Địa chỉ: 上海市徐汇区石龙路666号 (666 Shilong Rd, gần ga Shanghai South), nguồn SmartShanghai/The Paper (chưa đối chiếu Amap). Hướng dẫn cũ (2019): máy bán vé tự động chỉ nhận CMND Trung Quốc, khách dùng hộ chiếu mua ở quầy tầng dưới, có quầy chỉ nhận tiền mặt."
+          ],
+          "to": [
+            "Đã đối chiếu Amap: 徐汇区石龙路666号, gần ga Shanghai South. Hướng dẫn cũ (2019): máy bán vé tự động chỉ nhận CMND Trung Quốc, khách dùng hộ chiếu mua ở quầy tầng dưới, có quầy chỉ nhận tiền mặt."
+          ]
+        }
+      }
     }
   ],
   "cards": [
@@ -222,11 +2919,11 @@
             "en": "Shanghai Post Museum",
             "zh": "上海邮政博物馆"
           },
-          "address": "250 North Suzhou Road, Hongkou",
-          "addressZh": "虹口区北苏州路250号",
+          "address": "395 Tiantong Road, Hongkou (Amap)",
+          "addressZh": "虹口区天潼路395号",
           "amapQuery": "上海邮政博物馆",
-          "distanceKm": 0.3,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 0.4,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         },
         {
           "name": {
@@ -237,8 +2934,8 @@
           "address": "Zhongshan East 1st Rd x Suzhou Creek",
           "addressZh": "",
           "amapQuery": "外白渡桥",
-          "distanceKm": 0.8,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 0.7,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         },
         {
           "name": {
@@ -246,11 +2943,11 @@
             "en": "Rockbund",
             "zh": "洛克·外滩源"
           },
-          "address": "Yuanmingyuan Road, Huangpu",
-          "addressZh": "黄浦区圆明园路",
+          "address": "146 Huqiu Road, Huangpu (Guanglu Building, Rockbund)",
+          "addressZh": "黄浦区虎丘路146号",
           "amapQuery": "洛克外滩源",
           "distanceKm": 0.7,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         },
         {
           "name": {
@@ -258,18 +2955,17 @@
             "en": "North Bund Riverside Greenland",
             "zh": "北外滩滨江绿地"
           },
-          "address": "Changzhi Road, Hongkou",
-          "addressZh": "虹口区长治路",
+          "address": "558-678 Dongdaming Road, Hongkou",
+          "addressZh": "虹口区东大名路558-678号",
           "amapQuery": "北外滩滨江绿地",
-          "distanceKm": 1.6,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 1.3,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "Đi bộ được từ KS. Theo các bài review: đứng trên cầu Zhapu (乍浦路桥) chụp được cả cầu Ngoại Bạch Độ lẫn tháp Đông Phương Minh Châu; bờ sông North Bund ngắm Lục Gia Chuỷ lúc hoàng hôn rất đẹp.",
       "links": [],
       "warnings": [
-        "Chưa xác minh giờ mở cửa Bảo tàng Bưu chính; có bài review nói bảo tàng đã đóng cửa. Kiểm tra trên Dianping/Amap trước khi đi.",
-        "Vị trí KS Thượng Hải (số 818) là ước lượng, số km ở các card Thượng Hải có thể lệch khoảng 0,3 km."
+        "Amap: Bảo tàng Bưu chính chỉ mở thứ Tư, thứ Năm, thứ Bảy, Chủ nhật 09:00–17:00 (vào trước 16:00), đóng thứ Hai, thứ Ba, thứ Sáu. Ngày 11/12 là thứ Sáu nên bảo tàng đóng: chỉ chụp bên ngoài, muốn vào thì đi thứ Bảy 12/12."
       ]
     },
     {
@@ -296,7 +2992,7 @@
           "addressZh": "黄浦区九江路216号",
           "amapQuery": "成隆行蟹王府",
           "distanceKm": 1.2,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "Cơm cua lông + mì cua lông. Từ ga East Nanjing Road đi bộ khoảng 5 phút.",
@@ -323,11 +3019,11 @@
             "en": "People's Square",
             "zh": "人民广场"
           },
-          "address": "Huangpu",
-          "addressZh": "黄浦区",
+          "address": "185 Renmin Avenue, Huangpu",
+          "addressZh": "黄浦区人民大道185号",
           "amapQuery": "人民广场",
-          "distanceKm": 1.8,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 2.4,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "Ở cuối phía tây phố đi bộ Nam Kinh, có thể đi tiếp sau khi dạo Nam Kinh.",
@@ -350,15 +3046,15 @@
       "places": [
         {
           "name": {
-            "vi": "Mì bò Lan Châu (quán gần nhất)",
-            "en": "Lanzhou Beef Noodles",
-            "zh": "兰州牛肉面"
+            "vi": "Mì bò Lan Châu Mumaiyuan (sát KS)",
+            "en": "Mumaiyuan Lanzhou Beef Noodles (Home Inn shop)",
+            "zh": "穆麦源兰州牛肉面(如家酒店店)"
           },
-          "address": "",
-          "addressZh": "",
-          "amapQuery": "兰州牛肉面",
-          "distanceKm": null,
-          "distanceFrom": ""
+          "address": "Sichuan North Rd x Tanggu Rd, 40 m southeast of the corner, Hongkou",
+          "addressZh": "虹口区四川北路与塘沽路交叉口东南40米",
+          "amapQuery": "穆麦源兰州牛肉面 如家酒店店",
+          "distanceKm": 0.1,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "Quán chuỗi, mở khuya, có ở khắp nơi: bấm Amap để tìm quán gần nhất. Review: mì 4/5, cơm 4/5, xiên thịt cừu 5/5.\nBài review cùng nhắc Qudamah Burger (burger bò 4.5/5), chưa tìm được địa chỉ ở Thượng Hải.",
@@ -391,7 +3087,7 @@
           "addressZh": "黄浦区汉口路320号",
           "amapQuery": "永丰面馆 汉口路",
           "distanceKm": 1.4,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         },
         {
           "name": {
@@ -402,8 +3098,8 @@
           "address": "90 Huanghe Road, Huangpu",
           "addressZh": "黄浦区黄河路90号",
           "amapQuery": "佳家汤包",
-          "distanceKm": 1.8,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 2.0,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         },
         {
           "name": {
@@ -414,14 +3110,14 @@
           "address": "97 Huanghe Road, Huangpu",
           "addressZh": "黄浦区黄河路97号",
           "amapQuery": "小杨生煎 黄河路",
-          "distanceKm": 1.8,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 2.1,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "Jia Jia Tang Bao: nên thử tiểu long bao nhân thịt heo và nhân cua.",
       "links": [],
       "warnings": [
-        "Tên tiếng Trung \"永丰面馆\" của Yong Feng Mian Guan là mình đoán từ phiên âm, chưa xác minh."
+        "Amap có chi nhánh Jia Jia gần KS hơn: 佳家汤包(四川北路店), 虹口区虬江支路180弄1-4号 (Rose Plaza), ~0,6 km. Quán ở 黄河路 cách ~2 km."
       ]
     },
     {
@@ -447,8 +3143,8 @@
           "address": "133 Yuanmingyuan Road, Huangpu",
           "addressZh": "黄浦区圆明园路133号",
           "amapQuery": "Luneur 圆明园路",
-          "distanceKm": 0.9,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 0.7,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         },
         {
           "name": {
@@ -460,7 +3156,7 @@
           "addressZh": "黄浦区北京东路194号沙美大楼2楼",
           "amapQuery": "沙美大楼",
           "distanceKm": 0.8,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         },
         {
           "name": {
@@ -471,13 +3167,15 @@
           "address": "6F, 37 Fuzhou Road, Huangpu",
           "addressZh": "黄浦区福州路37号船长酒店6楼",
           "amapQuery": "船长餐厅酒吧",
-          "distanceKm": 1.3,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 1.5,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "The Living Room nghỉ thứ 2. Toà Shama (Somekh Building) cũng là chỗ chụp ảnh đẹp.",
       "links": [],
-      "warnings": []
+      "warnings": [
+        "Luneur: không có trên Amap ở 圆明园路133号 (Amap ghi địa chỉ này là toà 女青年会大楼). Chi nhánh Luneur duy nhất Amap tìm thấy ở 蟠龙新天地 (Thanh Phố), cách KS ~21 km, nên quán ở Rockbund có thể đã đóng. Ngay cạnh có HORIGUCHI COFFEE (洛克·外滩源店), ~0,7 km."
+      ]
     },
     {
       "importKey": "th-sh-dexingguan",
@@ -502,8 +3200,8 @@
           "address": "471 Guangdong Road, Huangpu",
           "addressZh": "黄浦区广东路471号",
           "amapQuery": "德兴馆 广东路",
-          "distanceKm": 1.7,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 1.8,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "Nên thử: tiểu long bao (小笼包), san xian bao (三鲜包), guotie (锅贴).\nFile lịch trình ghi \"471 Zhapu Road\", nhưng quán gốc ở 471 Guangdong Road.",
@@ -532,11 +3230,11 @@
             "en": "Souvenir shop opposite Hushang Ayi Yuyuan",
             "zh": "沪上阿姨 豫园店"
           },
-          "address": "Fumin Street, near Yuyuan",
-          "addressZh": "黄浦区福民街",
+          "address": "225 Fuyou Road, Huangpu (Yuyuan)",
+          "addressZh": "黄浦区福佑路225号",
           "amapQuery": "沪上阿姨 豫园店",
-          "distanceKm": 2.1,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 2.3,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         },
         {
           "name": {
@@ -547,13 +3245,15 @@
           "address": "249 Fangbang Middle Road",
           "addressZh": "黄浦区方浜中路249号",
           "amapQuery": "上海城隍庙",
-          "distanceKm": 2.5,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 2.6,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "Tiệm \"Tourist Souvenir Shop · Shanghai specialty products\", nhiều món 10 tệ, giá rẻ hơn trong khu Dự Viên. Trên map không có tên tiệm: tìm \"沪上阿姨 豫园店\" rồi đi tới đó, tiệm ở ngay đối diện.",
       "links": [],
-      "warnings": []
+      "warnings": [
+        "Amap: Miếu Thành Hoàng mở 08:30–16:30 mỗi ngày."
+      ]
     },
     {
       "importKey": "th-sh-pearl-tower",
@@ -578,8 +3278,8 @@
           "address": "1 Century Avenue, Pudong",
           "addressZh": "浦东新区世纪大道1号",
           "amapQuery": "东方明珠电视塔",
-          "distanceKm": 1.8,
-          "distanceFrom": "KS Thượng Hải"
+          "distanceKm": 1.6,
+          "distanceFrom": "KS Home Inn 四川北路 (Thượng Hải)"
         }
       ],
       "note": "Gần Lục Gia Chuỷ. Muốn chụp giữa 3 toà tháp: ga Lujiazui exit 6, lên cầu đi bộ vòng tròn.",
@@ -635,19 +3335,19 @@
           "name": {
             "vi": "Wuzhen Guest House (Tây Trấn)",
             "en": "Wuzhen Guest House",
-            "zh": "乌镇民宿（西栅）"
+            "zh": "乌镇民宿总服务台"
           },
-          "address": "Main Front Desk, Xizha Visitor Service Center, Tongxiang, Zhejiang 314501",
-          "addressZh": "浙江省桐乡市乌镇西栅游客服务中心",
-          "amapQuery": "乌镇西栅游客服务中心",
-          "distanceKm": null,
-          "distanceFrom": ""
+          "address": "Wuzhen Guest House main front desk, 18 Shifo South Road (southeast corner of Xizha), Tongxiang",
+          "addressZh": "浙江省桐乡市乌镇石佛南路18号西栅景区东南角 乌镇民宿总服务台",
+          "amapQuery": "乌镇民宿总服务台",
+          "distanceKm": 0.3,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         }
       ],
       "note": "Nhận phòng sau 15:00, làm thủ tục ở quầy lễ tân chính, Trung tâm dịch vụ du khách Tây Trấn. Booking gồm: vé vào Tây Trấn cho 2 người (ra vào nhiều lần đến 12:00 ngày trả phòng), xe điện tham quan Tây Trấn, chuyển hành lý, ăn sáng 14/12. Điện thoại: +86-573-88731088, +86-573-88731666.",
       "links": [],
       "warnings": [
-        "Tên và địa chỉ tiếng Trung do mình dịch từ voucher tiếng Anh, chưa đối chiếu với tên trên Amap."
+        "Amap không có điểm nào tên 乌镇西栅游客服务中心. Lễ tân homestay trên Amap là 乌镇民宿总服务台, cạnh cổng Tây Trấn (石佛南路18号). Khoảng cách các chỗ ở Ô Trấn đo từ cổng Tây Trấn; phòng thật nằm trong Tây Trấn nên có thể lệch vài trăm mét."
       ]
     },
     {
@@ -674,19 +3374,19 @@
           "addressZh": "",
           "amapQuery": "乌镇 蟹江南",
           "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "distanceFrom": ""
         },
         {
           "name": {
             "vi": "Mì thịt cừu Thư Sinh",
             "en": "Shusheng Lamb Noodles",
-            "zh": "书生羊肉面"
+            "zh": "书生羊肉面馆"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "220 Xizha Street (inside Xizha)",
+          "addressZh": "西栅大街220号",
           "amapQuery": "乌镇 书生羊肉面",
-          "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "distanceKm": 0.2,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         },
         {
           "name": {
@@ -694,17 +3394,18 @@
             "en": "Momo’s Home",
             "zh": "默默的家"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "18 Xiushuilang (inside Xizha)",
+          "addressZh": "西栅景区秀水廊18号",
           "amapQuery": "乌镇 默默的家",
-          "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "distanceKm": 0.4,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         }
       ],
       "note": "Mì thịt cừu khoảng 42 tệ. Kiểm tra trên Amap quán ở Tây Trấn (西栅, cùng khu KS) hay Đông Trấn (东栅, cách khoảng 3 km).",
       "links": [],
       "warnings": [
-        "Chưa xác minh các quán ở Tây Trấn (cùng khu KS) hay Đông Trấn (cách khoảng 3 km).",
+        "蟹江南: không có trên Amap. Tìm \"蟹江南\" quanh Ô Trấn, Amap chỉ ra quán khác tên: 江南蟹回宴·蟹黄面(乌镇西栅店), 龙源路285-287号, ~0,9 km, ngoài khu Tây Trấn. Có thể tên trong blog bị sai hoặc quán đã đổi tên.",
+        "Amap: 书生羊肉面馆 (mở 10:00–22:00) và 默默的家 (10:30–20:30) đều ở trong khu Tây Trấn.",
         "Giá và món nên thử lấy từ blog, chưa kiểm chứng."
       ]
     },
@@ -728,41 +3429,41 @@
             "en": "Zilala Fried Snack Shop",
             "zh": "滋啦啦油煎铺"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "499 Xizha Street (inside Xizha)",
+          "addressZh": "西栅大街499号",
           "amapQuery": "乌镇 滋啦啦油煎铺",
-          "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "distanceKm": 0.5,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         },
         {
           "name": {
             "vi": "Tiệm bánh Phấn Đoàn",
             "en": "Fentuan Shop",
-            "zh": "粉团铺"
+            "zh": "永平粉团铺"
           },
-          "address": "",
-          "addressZh": "",
-          "amapQuery": "乌镇 粉团铺",
-          "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "address": "497 Xizha Street (inside Xizha)",
+          "addressZh": "西栅大街497号",
+          "amapQuery": "乌镇 永平粉团铺",
+          "distanceKm": 0.5,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         },
         {
           "name": {
             "vi": "Tiệm bánh cổ truyền Cẩm Ký",
             "en": "Jinji Pastry",
-            "zh": "锦记糕点"
+            "zh": "锦记糕点铺"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "318-320 Xizha Street (inside Xizha)",
+          "addressZh": "西栅大街318-320号",
           "amapQuery": "乌镇 锦记糕点",
-          "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "distanceKm": 0.2,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         }
       ],
       "note": "Nên thử bánh định thắng (定胜糕) và bánh củ cải sợi (萝卜丝饼).",
       "links": [],
       "warnings": [
-        "Chưa xác minh các tiệm ở Tây Trấn hay Đông Trấn."
+        "Amap: cả 3 tiệm ở trong Tây Trấn. Tiệm bánh nếp tên đầy đủ là 永平粉团铺, mở từ 13:00."
       ]
     },
     {
@@ -783,13 +3484,13 @@
           "name": {
             "vi": "Bưu điện Ô Trấn",
             "en": "Wuzhen Post Office",
-            "zh": "乌镇邮局"
+            "zh": "中国邮政(乌镇邮局)"
           },
           "address": "500 Xizha Street",
           "addressZh": "西栅大街500号",
           "amapQuery": "乌镇邮局",
-          "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "distanceKm": 0.3,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         },
         {
           "name": {
@@ -797,18 +3498,16 @@
             "en": "Wuzhen Dye Workshop",
             "zh": "草木本色染坊"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "18 Anchufang (inside Xizha)",
+          "addressZh": "西栅景区安渡坊18号",
           "amapQuery": "乌镇 草木本色染坊",
-          "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "distanceKm": 0.3,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         }
       ],
       "note": "Chạng vạng đèn lồng hai bên sông lên đèn là đẹp nhất. Xưởng nhuộm đẹp nhất ban ngày (sáng 14/12).",
       "links": [],
-      "warnings": [
-        "Tên \"草木本色染坊\" lấy theo trí nhớ, bài review chỉ ghi \"草木染坊\"; tìm trên Amap để chắc."
-      ]
+      "warnings": []
     },
     {
       "importKey": "th-wz-checkout",
@@ -828,19 +3527,19 @@
           "name": {
             "vi": "Wuzhen Guest House (Tây Trấn)",
             "en": "Wuzhen Guest House",
-            "zh": "乌镇民宿（西栅）"
+            "zh": "乌镇民宿总服务台"
           },
-          "address": "Main Front Desk, Xizha Visitor Service Center, Tongxiang, Zhejiang 314501",
-          "addressZh": "浙江省桐乡市乌镇西栅游客服务中心",
-          "amapQuery": "乌镇西栅游客服务中心",
-          "distanceKm": null,
-          "distanceFrom": ""
+          "address": "Wuzhen Guest House main front desk, 18 Shifo South Road (southeast corner of Xizha), Tongxiang",
+          "addressZh": "浙江省桐乡市乌镇石佛南路18号西栅景区东南角 乌镇民宿总服务台",
+          "amapQuery": "乌镇民宿总服务台",
+          "distanceKm": 0.3,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         }
       ],
       "note": "Ăn sáng cho 2 người đã bao gồm. Trả phòng trước 12:00 (vé Tây Trấn dùng được đến 12:00).",
       "links": [],
       "warnings": [
-        "Tên và địa chỉ tiếng Trung do mình dịch từ voucher tiếng Anh, chưa đối chiếu với tên trên Amap."
+        "Amap không có điểm nào tên 乌镇西栅游客服务中心. Lễ tân homestay trên Amap là 乌镇民宿总服务台, cạnh cổng Tây Trấn (石佛南路18号)."
       ]
     },
     {
@@ -863,17 +3562,17 @@
             "en": "Qiaoliqiao Teahouse",
             "zh": "桥里桥茶楼"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "515-517 Xizha Street (inside Xizha)",
+          "addressZh": "西栅大街515-517号",
           "amapQuery": "乌镇 桥里桥茶楼",
-          "distanceKm": null,
-          "distanceFrom": "Trong Ô Trấn"
+          "distanceKm": 0.5,
+          "distanceFrom": "KS Wuzhen Guest House (Ô Trấn)"
         }
       ],
       "note": "Chỗ ngắm \"cầu trong cầu\", nên ghé buổi sáng trước khi trả phòng.",
       "links": [],
       "warnings": [
-        "Chưa xác minh quán trà ở Tây Trấn hay Đông Trấn."
+        "Amap: quán trà ở trong Tây Trấn, mở 09:00–21:30."
       ]
     },
     {
@@ -894,11 +3593,11 @@
           "name": {
             "vi": "Homeinn Plus West Lake Lakeside Yintai in77",
             "en": "Homeinn Plus Hotel (Hangzhou West Lake Lakeside Yintai in77)",
-            "zh": "如家精选酒店（杭州西湖湖滨银泰in77店）"
+            "zh": "如家精选酒店(杭州西湖湖滨银泰in77店)"
           },
-          "address": "No. 135 Yan'an Road, Hubin Subdistrict, Shangcheng District, Hangzhou",
+          "address": "135 Yan'an Road (Jiashi Plaza, Building 1), Shangcheng, Hangzhou",
           "addressZh": "杭州市上城区湖滨街道延安路135号",
-          "amapQuery": "如家精选酒店 杭州西湖湖滨银泰in77",
+          "amapQuery": "如家精选酒店(杭州西湖湖滨银泰in77店)",
           "distanceKm": null,
           "distanceFrom": ""
         }
@@ -906,7 +3605,7 @@
       "note": "Nhận phòng từ 10:00 (có ưu đãi nhận sớm, trả muộn). Điện thoại: +86-571-87828588.",
       "links": [],
       "warnings": [
-        "Tên tiếng Trung \"如家精选酒店（杭州西湖湖滨银泰in77店）\" và địa chỉ tiếng Trung do mình dịch từ voucher, chưa đối chiếu Amap."
+        "Đã đối chiếu Amap: 如家精选酒店(杭州西湖湖滨银泰in77店), 延安路135号. Trên Amap KS nằm cách khu in77 khoảng 0,5 km về phía nam, không nằm trong in77."
       ]
     },
     {
@@ -929,11 +3628,11 @@
             "en": "Broken Bridge",
             "zh": "断桥残雪"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "West Lake Scenic Area, northeast corner",
+          "addressZh": "西湖风景名胜区内",
           "amapQuery": "断桥残雪",
-          "distanceKm": 1.6,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 1.8,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
@@ -941,11 +3640,11 @@
             "en": "Bai Causeway",
             "zh": "白堤"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "West Lake Scenic Area",
+          "addressZh": "西湖风景名胜区内",
           "amapQuery": "白堤",
-          "distanceKm": 1.6,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 1.7,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
@@ -953,11 +3652,11 @@
             "en": "Nanshan Road",
             "zh": "南山路"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "Nanshan Road, Shangcheng",
+          "addressZh": "上城区南山路",
           "amapQuery": "杭州 南山路",
-          "distanceKm": 0.4,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 0.8,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
@@ -965,11 +3664,11 @@
             "en": "Su Causeway",
             "zh": "苏堤"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "West Lake Scenic Area, Xihu",
+          "addressZh": "西湖区苏堤",
           "amapQuery": "苏堤",
           "distanceKm": 2.8,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
@@ -977,16 +3676,18 @@
             "en": "Three Pools Mirroring the Moon",
             "zh": "三潭印月"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "Island in West Lake (by boat)",
+          "addressZh": "西湖风景名胜区内",
           "amapQuery": "三潭印月",
-          "distanceKm": 2.4,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 2.0,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         }
       ],
       "note": "Đi bộ Tô Đê → Bạch Đê → Nam Sơn Lộ, thuê xe đạp được. Ở lại đón hoàng hôn.",
       "links": [],
-      "warnings": []
+      "warnings": [
+        "Amap: Tam Đàm Ấn Nguyệt (三潭印月) mở 07:30–17:00, vào trước 16:00."
+      ]
     },
     {
       "importKey": "th-hz-dinner",
@@ -1006,43 +3707,43 @@
           "name": {
             "vi": "Grandma's Home (thịt kho Đông Pha)",
             "en": "Grandma's Home",
-            "zh": "外婆家"
+            "zh": "外婆家(杭州湖滨银泰in77 E区店)"
           },
-          "address": "3F, Intime, 98 Yan'an Road",
-          "addressZh": "延安路98号银泰3楼",
-          "amapQuery": "外婆家 湖滨银泰",
-          "distanceKm": 0.2,
-          "distanceFrom": "KS Hàng Châu"
+          "address": "Hubin Intime in77 zone E, 185 Yan'an Road",
+          "addressZh": "上城区延安路185号湖滨银泰in77 E区",
+          "amapQuery": "外婆家 湖滨银泰in77 E区",
+          "distanceKm": 0.5,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
             "vi": "Tri Vị Quán (Zhiweiguan Hubin)",
             "en": "Zhiweiguan Hubin",
-            "zh": "知味观（湖滨店）"
+            "zh": "知味观(青年路店)"
           },
-          "address": "",
-          "addressZh": "",
-          "amapQuery": "知味观 湖滨",
-          "distanceKm": 0.3,
-          "distanceFrom": "KS Hàng Châu"
+          "address": "23-2 Qingnian Road, Shangcheng",
+          "addressZh": "上城区青年路23-2号",
+          "amapQuery": "知味观 青年路店",
+          "distanceKm": 0.5,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
             "vi": "Tân Bạch Lộc (Xin Bai Lu)",
             "en": "Xin Bai Lu",
-            "zh": "新白鹿（西湖银泰店）"
+            "zh": "新白鹿(杭州湖滨in77店)"
           },
-          "address": "",
-          "addressZh": "",
-          "amapQuery": "新白鹿 湖滨",
-          "distanceKm": 0.2,
-          "distanceFrom": "KS Hàng Châu"
+          "address": "3F, Hubin Intime zone C3, 238 Jiefang Road",
+          "addressZh": "上城区解放路238号湖滨银泰C3区3楼",
+          "amapQuery": "新白鹿 杭州湖滨in77店",
+          "distanceKm": 0.4,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         }
       ],
       "note": "Tri Vị Quán: tôm Long Tỉnh, thịt Đông Pha, canh cá Tống Tẩu, khoảng 100 tệ/người. Tân Bạch Lộc: cánh gà lòng đỏ trứng, rẻ hơn (khoảng 60 tệ) nhưng giờ cao điểm chờ 40 phút.",
       "links": [],
       "warnings": [
-        "Chưa xác minh chi nhánh Tân Bạch Lộc gần KS; vị trí các quán là ước lượng.",
+        "Amap: chi nhánh gần KS nhất của cả 3 quán. Giờ mở: Ngoại Bà Gia 10:00–21:30, Tri Vị Quán 07:00–20:00, Tân Bạch Lộc 10:00–14:30 và 16:00–21:00.",
         "Giá và thời gian chờ lấy từ một bài tổng hợp, chưa kiểm chứng."
       ]
     },
@@ -1066,11 +3767,11 @@
             "en": "Hubin Pedestrian Street, in77",
             "zh": "湖滨步行街"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "Hubin pedestrian street, Shangcheng",
+          "addressZh": "上城区湖滨步行街",
           "amapQuery": "湖滨步行街",
-          "distanceKm": 0.5,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 0.8,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
@@ -1081,8 +3782,8 @@
           "address": "147 Nanshan Road, Building 1, Xihu Tiandi",
           "addressZh": "南山路147号西湖天地1号楼",
           "amapQuery": "Funloop 西湖天地",
-          "distanceKm": 0.7,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 0.6,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
@@ -1090,16 +3791,18 @@
             "en": "Qinghefang Street",
             "zh": "清河坊历史文化特色街区"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "180 Hefang Street, Shangcheng",
+          "addressZh": "上城区河坊街180号",
           "amapQuery": "清河坊",
-          "distanceKm": 1.3,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 1.0,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         }
       ],
       "note": "Buổi tối Nam Tống Ngự Nhai cũng khá vui.",
       "links": [],
-      "warnings": []
+      "warnings": [
+        "Amap: Funloop ở 西湖天地 là nhà hàng Âu (Funloop芳麓·湖畔南欧餐厅), mở 11:00–21:00."
+      ]
     },
     {
       "importKey": "th-hz-old-streets",
@@ -1121,11 +3824,11 @@
             "en": "Hefang Ancient Street",
             "zh": "河坊街"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "Hefang Street, Shangcheng",
+          "addressZh": "上城区河坊街",
           "amapQuery": "河坊街",
-          "distanceKm": 1.4,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 0.9,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         },
         {
           "name": {
@@ -1133,11 +3836,11 @@
             "en": "Southern Song Imperial Street",
             "zh": "南宋御街"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "Zhongshan Middle Road, Shangcheng",
+          "addressZh": "上城区中山中路",
           "amapQuery": "杭州 南宋御街",
-          "distanceKm": 1.1,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": 0.9,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         }
       ],
       "note": "Từ KS đi metro line 1 (ga Ding'an Road → Chengzhan) hoặc đi bộ.",
@@ -1167,14 +3870,14 @@
           "address": "28 Zhonghe South Road, Hangzhou",
           "addressZh": "中河南路28号",
           "amapQuery": "Ficco&Figo 中河南路",
-          "distanceKm": 2.0,
-          "distanceFrom": "KS Hàng Châu"
+          "distanceKm": null,
+          "distanceFrom": ""
         }
       ],
       "note": "",
       "links": [],
       "warnings": [
-        "Vị trí số 28 Zhonghe South Road là ước lượng, số km có thể lệch."
+        "Không tìm thấy trên Amap (đã thử \"Ficco\", \"Ficco&Figo\", \"中河南路28号\"): quán có thể đã đóng, đổi tên, hoặc Amap ghi bằng tên tiếng Trung khác. Xem lại trên Dianping trước khi đi. Số km cũ (2 km) là ước lượng nên đã bỏ."
       ]
     },
     {
@@ -1195,20 +3898,18 @@
           "name": {
             "vi": "Homeinn Plus West Lake Lakeside Yintai in77",
             "en": "Homeinn Plus Hotel (Hangzhou West Lake Lakeside Yintai in77)",
-            "zh": "如家精选酒店（杭州西湖湖滨银泰in77店）"
+            "zh": "如家精选酒店(杭州西湖湖滨银泰in77店)"
           },
-          "address": "No. 135 Yan'an Road, Hubin Subdistrict, Shangcheng District, Hangzhou",
+          "address": "135 Yan'an Road (Jiashi Plaza, Building 1), Shangcheng, Hangzhou",
           "addressZh": "杭州市上城区湖滨街道延安路135号",
-          "amapQuery": "如家精选酒店 杭州西湖湖滨银泰in77",
+          "amapQuery": "如家精选酒店(杭州西湖湖滨银泰in77店)",
           "distanceKm": null,
           "distanceFrom": ""
         }
       ],
       "note": "Ăn sáng cho 2 người đã bao gồm. Trả phòng trước 14:00 (được trả muộn), gửi vali ở lễ tân nếu đi chơi tiếp.",
       "links": [],
-      "warnings": [
-        "Tên tiếng Trung \"如家精选酒店（杭州西湖湖滨银泰in77店）\" và địa chỉ tiếng Trung do mình dịch từ voucher, chưa đối chiếu Amap."
-      ]
+      "warnings": []
     },
     {
       "importKey": "th-hz-train-checkin",
@@ -1230,11 +3931,11 @@
             "en": "Hangzhou East Railway Station",
             "zh": "杭州东站"
           },
-          "address": "",
-          "addressZh": "",
+          "address": "1 Tiancheng Road, Shangcheng, Hangzhou",
+          "addressZh": "上城区天城路1号",
           "amapQuery": "杭州东站",
-          "distanceKm": null,
-          "distanceFrom": ""
+          "distanceKm": 6.8,
+          "distanceFrom": "KS Home Inn 延安路 (Hàng Châu)"
         }
       ],
       "note": "Có mặt ở ga Hàng Châu Đông trước giờ tàu 2 tiếng: tàu G238 chạy 17:37, cửa soát vé 16B.\nVé của Thanh: hạng 2 (二等座), toa 04, ghế 01F.\nNhớ lấy vali đã gửi ở lễ tân KS trước khi ra ga.\nMang hộ chiếu gốc đã dùng để mua vé để qua cổng soát vé.",
@@ -1275,7 +3976,7 @@
             "en": "Pudong International Airport T2",
             "zh": "上海浦东国际机场T2航站楼"
           },
-          "address": "",
+          "address": "No.100 Weiyi Road, Pudong (Amap)",
           "addressZh": "",
           "amapQuery": "浦东国际机场T2航站楼",
           "distanceKm": null,
@@ -1349,7 +4050,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Địa chỉ thiếu quận. Theo voucher: No. 818 Sichuan North Road, Hongkou District, Shanghai (上海市虹口区四川北路818号)."
+        "Đã đối chiếu Amap: 如家酒店(上海外滩外白渡桥四川北路店), số 818 Sichuan North Road gần 塘沽路, quận Hongkou. Card thiếu quận, địa chỉ đủ: 上海市虹口区四川北路818号."
       ]
     },
     {
@@ -1359,7 +4060,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Card chỉ ghi chung \"Ô Trấn\". KS theo voucher là Wuzhen Guest House, lễ tân ở Xizha Visitor Service Center (乌镇西栅游客服务中心). Xem card \"Nhận phòng Wuzhen Guest House\" ngay bên dưới."
+        "Card chỉ ghi chung \"Ô Trấn\". KS theo voucher là Wuzhen Guest House; trên Amap lễ tân là 乌镇民宿总服务台, cạnh cổng Tây Trấn (石佛南路18号). Xem card \"Nhận phòng Wuzhen Guest House\" ngay bên dưới."
       ]
     },
     {
@@ -1368,7 +4069,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "四川中路136号 (136 Sichuan Middle Rd) là địa chỉ quán Da Hu Chun (大壶春); chưa xác minh quán Fengyu (丰裕) có ở đây. Kiểm tra trên Amap."
+        "Amap: số 136 四川中路 là quán Da Hu Chun (大壶春, cũng nổi tiếng bánh bao chiên sinh tiên), ~1,5 km, không phải Fengyu. Fengyu gần KS nhất là chi nhánh Hoài Hải (丰裕生煎 淮海店), ~3,8 km. Card giờ có cả hai, chọn một."
       ]
     },
     {
@@ -1377,7 +4078,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Đường không có số nhà. Mốc đầu đường: toà Wukang, 上海市徐汇区淮海中路1850号, nguồn OpenStreetMap (chưa đối chiếu Amap)."
+        "Đường không có số nhà. Mốc đầu đường: toà Wukang (武康大楼, góc 淮海中路 và 武康路). Đã đối chiếu Amap."
       ]
     },
     {
@@ -1386,10 +4087,8 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "YuNanNan: không tìm thấy quán này trên mạng, chưa có tên tiếng Trung và địa chỉ.",
-        "Zuo Ting You Yuan (左庭右院): chuỗi, chưa tìm được chi nhánh gần KS; chi nhánh tìm thấy là 中山公园龙之梦 (Zhongshan Park), khá xa.",
-        "Zhu Guang Yu (朱光玉): chi nhánh đầu tiên ở khu Quảng trường Nhân Dân nhưng chưa tìm được số nhà, nguồn smzdm.",
-        "Qing Ting (卿庭): chỉ thấy chi nhánh ở Nam Thông, chưa thấy chi nhánh ở Thượng Hải."
+        "YuNanNan: không có trên Amap, chưa có tên tiếng Trung. Có thể là 云南南路 (phố ăn lâu đời ở Hoàng Phố, ~2,4 km) nhưng chưa chắc.",
+        "Zuo Ting You Yuan, Zhu Guang Yu, Qing Ting: đã đối chiếu Amap, mỗi quán lấy chi nhánh gần KS nhất. Zhu Guang Yu còn chi nhánh Quảng trường Nhân Dân: 黄浦区福州路555-1号, ~1,8 km."
       ]
     },
     {
@@ -1398,7 +4097,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Địa chỉ: 上海市黄浦区南京东路步行街 (phố đi bộ, không có số nhà), nguồn OpenStreetMap (chưa đối chiếu Amap)."
+        "Phố đi bộ, không có số nhà. Đã đối chiếu Amap."
       ]
     },
     {
@@ -1407,7 +4106,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Nhiều chi nhánh. Một chi nhánh ở Huangpu: 上海市黄浦区云南南路180号 (180 Yunnan South Rd), nguồn trvlogue (chưa đối chiếu Amap). Có chi nhánh 凯德虹口中心 gần KS hơn nhưng chưa có số nhà."
+        "Nhiều chi nhánh. Card lấy chi nhánh gần KS nhất trên Amap (南京东路830号, ~1,7 km). Gần đó còn chi nhánh 瑞虹坊 (~1,9 km) và 凯德虹口中心 (~2,6 km)."
       ]
     },
     {
@@ -1416,7 +4115,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Địa chỉ: 上海市黄浦区太仓路181弄 (góc đường 马当路), nguồn SmartShanghai/westchinago (chưa đối chiếu Amap)."
+        "Đã đối chiếu Amap: 上海新天地, 太仓路181弄 (khu nhà 6-15)."
       ]
     },
     {
@@ -1425,7 +4124,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Địa chỉ: 上海市黄浦区福佑路168号, nguồn Ctrip (chưa đối chiếu Amap). Ctrip ghi mở 09:00-21:50, ngừng vào lúc 21:00."
+        "Amap: Dự Viên đóng thứ Hai; thứ Ba đến Chủ nhật mở 09:00–16:30, ngừng vào lúc 16:00. Ngày 12/12 là thứ Bảy nên mở, nhưng phải vào trước 16:00."
       ]
     },
     {
@@ -1434,7 +4133,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Chưa thấy chi nhánh ở Dự Viên. Chi nhánh tìm được: 上海市黄浦区西藏中路268号来福士广场6层 (Raffles City, Quảng trường Nhân Dân, tầng 6), nguồn Dianping (chưa đối chiếu Amap)."
+        "Không có chi nhánh ở Dự Viên. Chi nhánh gần nhất trên Amap: Raffles City, Quảng trường Nhân Dân (西藏中路268号), ~1,9 km."
       ]
     },
     {
@@ -1443,7 +4142,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Không tìm được số nhà: quán nằm giữa hồ, cạnh cầu Cửu Khúc trong khu Dự Viên. Đã mở lại ngày 10/7/2025 sau sửa chữa, nguồn Tân Hoa Xã (chưa đối chiếu Amap)."
+        "Quán nằm giữa hồ, cạnh cầu Cửu Khúc trong khu Dự Viên. Amap: 豫园老街257号, mở 08:30–21:00."
       ]
     },
     {
@@ -1452,7 +4151,7 @@
         "addedBy": "Nhi-Thúy"
       },
       "warnings": [
-        "Địa chỉ: 上海市徐汇区石龙路666号 (666 Shilong Rd, gần ga Shanghai South), nguồn SmartShanghai/The Paper (chưa đối chiếu Amap). Hướng dẫn cũ (2019): máy bán vé tự động chỉ nhận CMND Trung Quốc, khách dùng hộ chiếu mua ở quầy tầng dưới, có quầy chỉ nhận tiền mặt."
+        "Đã đối chiếu Amap: 徐汇区石龙路666号, gần ga Shanghai South. Hướng dẫn cũ (2019): máy bán vé tự động chỉ nhận CMND Trung Quốc, khách dùng hộ chiếu mua ở quầy tầng dưới, có quầy chỉ nhận tiền mặt."
       ]
     },
     {
@@ -1463,6 +4162,46 @@
       },
       "warnings": [
         "Vé không ghi giờ tới Hồng Kiều (giờ 19:00 cũ là ước lượng). Xem giờ tới trong app 12306 hoặc Trip.com."
+      ]
+    },
+    {
+      "match": {
+        "titleVi": "Ăn trưa: mì cua lông",
+        "date": "2026-12-11",
+        "addedBy": "Nhi-Thúy"
+      },
+      "warnings": [
+        "Amap: quán Yunhe ở 华山路 số 1603, không phải 803 như file cũ. Chi nhánh gần KS hơn: 云和面馆(长乐路店), 黄浦区长乐路344号, ~3,7 km."
+      ]
+    },
+    {
+      "match": {
+        "titleVi": "Brunch và cà phê",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "warnings": [
+        "Dogout Brunch & Bistro và The Rei Coffee: không có trên Amap. Số 19 福州路 trên Amap là nhà hàng Tây Ban Nha Cocina19, nên hai quán này có thể đã đóng hoặc đổi tên. Xem card \"Lựa chọn brunch / cà phê gần Bến Thượng Hải\" bên dưới."
+      ]
+    },
+    {
+      "match": {
+        "titleVi": "Ăn khuya: tôm hùm đất",
+        "date": "2026-12-12",
+        "addedBy": "Nhi-Thúy"
+      },
+      "warnings": [
+        "Card chưa có quán. Quán tôm hùm đất gần KS nhất Amap tìm thấy: 红盔甲·小龙虾 (Quảng trường Nhân Dân), ~2,4 km. Amap: mở 11:00–14:00 và 16:30–02:30, khoảng 176 tệ/người."
+      ]
+    },
+    {
+      "match": {
+        "titleVi": "Ăn sáng: Lai Lai xiao long bao",
+        "date": "2026-12-13",
+        "addedBy": "Nhi-Thúy"
+      },
+      "warnings": [
+        "Amap: Lai Lai ở 天津路506号 (file cũ ghi 504), mở 08:00–14:00 và 15:00–20:00."
       ]
     }
   ]

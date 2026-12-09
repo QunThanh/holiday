@@ -24,11 +24,26 @@ test('additions.json: every card is Thanh’s, on a trip day, with a unique impo
   });
 });
 
-test('additions.json: places near a hotel are within 3 km', () => {
-  additions.cards.flatMap((c) => c.places).forEach((p) => {
-    if (p.distanceKm === null) return;
+// Every distance names the exact hotel it was measured from (Amap, 2026-12-09)
+const HOTEL_LABELS = ['KS Home Inn 四川北路 (Thượng Hải)', 'KS Wuzhen Guest House (Ô Trấn)', 'KS Home Inn 延安路 (Hàng Châu)'];
+
+/** Every place in additions: Thanh's cards and the targets of the edits on the first list. */
+function allAdditionPlaces() {
+  const fromEdits = additions.edits.flatMap((e) => e.set?.places?.to ?? []);
+  return [...additions.cards.flatMap((c) => c.places), ...fromEdits];
+}
+
+test('additions.json: places near a hotel are within 3 km, except stations and airports', () => {
+  additions.cards.forEach((c) => c.places.forEach((p) => {
+    if (p.distanceKm === null || c.category === 'transport') return;
     assert.ok(p.distanceKm >= 0 && p.distanceKm <= 3, `${p.name.vi}: ${p.distanceKm} km`);
-    assert.match(p.distanceFrom, /^KS /);
+  }));
+});
+
+test('additions.json: every distance names the hotel it was measured from', () => {
+  allAdditionPlaces().forEach((p) => {
+    if (p.distanceKm === null || p.distanceKm === undefined) return;
+    assert.ok(HOTEL_LABELS.includes(p.distanceFrom), `${p.name.vi}: "${p.distanceFrom}"`);
   });
 });
 
@@ -44,15 +59,15 @@ test('pendingImports adds every new card and day, warns on the first list and ap
   const { adds, patches, days, total } = pendingImports(additions, before, seed.days);
   assert.equal(adds.length, additions.cards.length);
   assert.deepEqual(days.map((d) => d.date), ['2026-12-16']);
-  // Problems spotted (hotel address, Wuzhen, Fengyu), addresses for places that had none, ticket edits
-  assert.equal(patches.length, 18);
-  assert.equal(total, adds.length + 18 + 1);
+  // Problems spotted, ticket edits, and Amap addresses and distances for the first list
+  assert.equal(patches.length, 28);
+  assert.equal(total, adds.length + 28 + 1);
   patches.forEach(({ id, patch }) => {
     const card = before.find((c) => c.id === id);
     assert.equal(card.addedBy, 'Nhi-Thúy');
-    // Only the cards corrected from the tickets change content; the rest only get warnings
+    // Only the cards corrected from the tickets change other content; the rest get places (Amap) and warnings
     if (EDITED.includes(card.title.vi)) return;
-    assert.deepEqual(Object.keys(patch), ['warnings']);
+    Object.keys(patch).forEach((k) => assert.ok(['places', 'warnings'].includes(k), `${card.title.vi}: ${k}`));
   });
   const train = patches.find((p) => before.find((c) => c.id === p.id).title.vi === 'Tàu cao tốc về Thượng Hải').patch;
   assert.equal(train.timeStart, '17:37');
@@ -67,7 +82,7 @@ test('pendingImports adds every new card and day, warns on the first list and ap
   assert.match(sh[0].patch.warnings[0], /Hongkou/);
 });
 
-test('pendingImports finds nothing left once everything is applied, and seed content is untouched', () => {
+test('pendingImports finds nothing left once everything is applied, and seed content outside places is untouched', () => {
   const applied = applyImports(seed, additions);
   const merged = applied.cards.map((c, i) => normalizeCard(c, 'm' + i));
   assert.equal(merged.length, seed.cards.length + additions.cards.length);
@@ -75,15 +90,28 @@ test('pendingImports finds nothing left once everything is applied, and seed con
   assert.equal(applied.days.at(-1).label, 'Thượng Hải → Việt Nam');
   seedCards().forEach((c, i) => {
     if (EDITED.includes(c.title.vi)) return;
-    const { id: a, warnings: wa, ...before } = c;
-    const { id: b, warnings: wb, ...after } = merged[i];
+    const { id: a, warnings: wa, places: pa, ...before } = c;
+    const { id: b, warnings: wb, places: pb, ...after } = merged[i];
     assert.deepEqual(after, before);
   });
 });
 
-test('address warnings for the first list name a source and say they were not checked on Amap', () => {
-  additions.patches.filter((p) => /^Địa chỉ:/.test(p.warnings?.[0] ?? '')).forEach((p) => {
-    assert.match(p.warnings[0], /nguồn .+chưa đối chiếu Amap/);
+test('no warning still says a place was not checked on Amap', () => {
+  const all = [...additions.patches.flatMap((p) => p.warnings), ...additions.cards.flatMap((c) => c.warnings ?? [])];
+  all.forEach((w) => assert.doesNotMatch(w, /chưa đối chiếu (với tên trên )?Amap/, w));
+});
+
+test('a card that already took the old places or warnings gets the Amap version too', () => {
+  // Simulate Firestore after the earlier import: the old additions.json fully applied
+  const old = read('./fixtures/additions-before-amap.json');
+  const applied = applyImports(seed, old);
+  const cards = applied.cards.map((c, i) => normalizeCard(c, 'o' + i));
+  const { patches } = pendingImports(additions, cards, applied.days);
+  const after = cards.map((c) => ({ ...c, ...(patches.find((p) => p.id === c.id)?.patch ?? {}) }));
+  const fresh = applyImports(seed, additions).cards.map((c, i) => normalizeCard(c, 'o' + i));
+  after.forEach((c, i) => {
+    assert.deepEqual(c.places, fresh[i].places, c.title.vi);
+    assert.deepEqual(c.warnings, fresh[i].warnings, c.title.vi);
   });
 });
 
