@@ -1,34 +1,38 @@
-// In-memory store built from seed.json. Used when Firebase is not configured; nothing is persisted.
+// In-memory store. Used when Firebase is not configured (development); nothing is persisted.
 import { normalizeCard, normalizeDay } from './model.js';
+import { cleanTrip } from './trip.js';
+import { TRIP_EXISTS } from './trip-firestore.js';
 
-export function createLocalStore(seed) {
+export function createLocalStore(initial) {
   let days = [];
   let cards = [];
+  let trip = { name: '' };
   let nextId = 1;
   let editor = false;
   const dataListeners = new Set();
   const authListeners = new Set();
 
   const load = (data) => {
+    trip = { name: data?.name ?? '' };
     days = (data?.days ?? []).map((d) => normalizeDay(d, d?.date));
     cards = (data?.cards ?? []).map((c) => normalizeCard(c, 'local-' + nextId++));
   };
+  const snapshot = () => ({ trip: { ...trip }, days: [...days], cards: [...cards], fromCache: false });
   const emit = () => {
-    const snapshot = { days: [...days], cards: [...cards], fromCache: false };
-    dataListeners.forEach((fn) => fn(snapshot));
+    dataListeners.forEach((fn) => fn(snapshot()));
   };
   const setEditor = (value) => {
     editor = value;
     authListeners.forEach((fn) => fn(editor));
   };
 
-  load(seed);
+  load(initial);
 
   return {
     kind: 'local',
     subscribe(onData) {
       dataListeners.add(onData);
-      onData({ days: [...days], cards: [...cards], fromCache: false });
+      onData(snapshot());
       return () => dataListeners.delete(onData);
     },
     async addCard(data) {
@@ -51,8 +55,16 @@ export function createLocalStore(seed) {
       days = [...days.filter((d) => d.date !== clean.date), clean];
       emit();
     },
-    async seed(data) {
+    async readTrip() {
+      return cleanTrip({ name: trip.name, days, cards });
+    },
+    async createTrip(data) {
+      if (days.length || cards.length) throw new Error(TRIP_EXISTS);
       load(data);
+      emit();
+    },
+    async deleteTrip() {
+      load(null);
       emit();
     },
     async signIn(password) {

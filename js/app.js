@@ -1,17 +1,21 @@
 // Entry point: state, store selection, rendering and view interactions.
 import { firebaseConfig, EDITOR_EMAIL } from './config.js';
-import { isFirebaseConfigured, isProvisionalEmpty, mergeDays, placeOrphanCards, dateFromHash, canEdit, normalizeCard } from './model.js';
-import { withTimeout, singleFlight } from './timeout.js';
+import { isFirebaseConfigured, isProvisionalEmpty, mergeDays, placeOrphanCards, dateFromHash, canEdit } from './model.js';
+import { withTimeout } from './timeout.js';
 import { createLocalStore } from './store-local.js';
 import { renderTabs, renderDay, renderResults, sortByOrder, shortDay } from './render.js';
 import { todayDate, dayColor } from './dates.js';
 import { computeStatuses } from './status.js';
-import { queryTokens, escapeHtml as esc } from './search.js';
+import { queryTokens } from './search.js';
 import { copyItems } from './copy-items.js';
 import { initCopyMenu, copyText } from './copy-menu.js';
 import { initEditor } from './editor.js';
 import { initDrag } from './drag.js';
-import { pendingImports, applyImports } from './imports.js';
+import { tripAuthors } from './authors.js';
+import { initTripForms } from './trip-forms.js';
+import { tripTitle, tripRange } from './trip.js';
+import { rowsToTrip } from './trip-file.js';
+import { parseCsv, decodeCsv } from './table.js';
 
 const TICK_MS = 60000;
 const SEARCH_DEBOUNCE_MS = 150;
@@ -19,13 +23,14 @@ const SWIPE_MIN_PX = 60;
 const SWIPE_RATIO = 1.5;
 const FIRST_DATA_TIMEOUT_MS = 8000;
 const SDK_IMPORT_TIMEOUT_MS = 5000;
-const BANNER_NO_FIREBASE = 'Chưa kết nối được Firebase, đang hiện lịch mẫu. Kiểm tra mạng hoặc cấu hình.';
+const BANNER_DISCONNECTED = 'Chưa kết nối được Firebase. Kiểm tra mạng hoặc cấu hình.';
 const BANNER_LOCAL = 'Chưa kết nối Firebase: đang xem dữ liệu mẫu, chỉnh sửa sẽ không được lưu.';
 
-/** @type {{days: Array, cards: Array, activeDate: string|null, query: string, editing: boolean, nowMs: number, expandedIds: Set<string>, dragging: boolean, storeKind: 'local'|'firestore', offline: boolean, loaded: boolean}} */
+/** @type {{days: Array, cards: Array, activeDate: string|null, query: string, editing: boolean, nowMs: number, expandedIds: Set<string>, dragging: boolean, storeKind: 'local'|'firestore', offline: boolean, loaded: boolean, tripName: string, disconnected: boolean}} */
 const state = {
   days: [],
   cards: [],
+  tripName: '',
   activeDate: null,
   query: '',
   editing: false,
@@ -36,15 +41,15 @@ const state = {
   offline: typeof navigator !== 'undefined' ? navigator.onLine === false : false,
   loaded: false,
   pendingRender: false,
-  showingSample: false,
+  disconnected: false,
   serverConfirmed: false,
-  additions: null,
 };
 
 const $ = (sel) => document.querySelector(sel);
 let store = null;
 let copyMenu = null;
 let editor = null;
+let tripForms = null;
 
 
 // ---------- Helpers ----------
@@ -69,7 +74,7 @@ function updateBanner(errorMessage) {
   const el = $('#banner');
   if (!el) return;
   const message = errorMessage
-    || (state.showingSample ? BANNER_NO_FIREBASE : '')
+    || (state.disconnected ? BANNER_DISCONNECTED : '')
     || (state.storeKind === 'local' ? BANNER_LOCAL : '')
     || (state.offline ? 'Đang offline: hiển thị dữ liệu đã lưu.' : '');
   el.textContent = message;
@@ -77,15 +82,25 @@ function updateBanner(errorMessage) {
 }
 
 // ---------- Rendering ----------
+function renderTitle() {
+  const title = tripTitle(state.tripName, state.days);
+  document.title = title;
+  const name = $('#tripTitle');
+  if (name) name.textContent = title;
+  const range = $('#tripRange');
+  if (range) range.textContent = tripRange(state.days);
+}
+
 function render(direction) {
   state.pendingRender = false;
+  renderTitle();
   document.body.classList.toggle('editing', canEdit(state));
   document.body.classList.toggle('searching', !!state.query);
   $('#searchBox')?.classList.toggle('has-q', !!state.query);
   const editText = $('#btnEditText');
   if (editText) editText.textContent = state.editing ? 'Thoát' : 'Sửa';
   const editBtn = $('#btnEdit');
-  if (editBtn) editBtn.disabled = state.storeKind === 'firestore' && state.offline && !state.editing;
+  if (editBtn) editBtn.disabled = state.disconnected || (state.storeKind === 'firestore' && state.offline && !state.editing);
 
   const tabs = $('#tabs');
   if (tabs) tabs.innerHTML = renderTabs(state.days, state.activeDate, todayDate(state.days, state.nowMs), canEdit(state));
@@ -99,7 +114,7 @@ function render(direction) {
   }
 
   if (state.query) {
-    const res = renderResults({ days: state.days, cards: state.cards, nowMs: state.nowMs, tokens: queryTokens(state.query), query: state.query });
+    const res = renderResults({ days: state.days, cards: state.cards, nowMs: state.nowMs, tokens: queryTokens(state.query), query: state.query, authors: tripAuthors(state.cards) });
     const bar = $('#resultsBar');
     if (bar) bar.textContent = res.total ? `${res.total} kết quả trong ${res.dayCount} ngày. Bấm tên ngày để mở ngày đó.` : '';
     main.innerHTML = `<div class="view">${res.html}</div>`;
@@ -108,7 +123,8 @@ function render(direction) {
 
   const day = state.days?.find((d) => d?.date === state.activeDate);
   if (!day) {
-    main.innerHTML = `<p class="empty">Chưa có ngày nào trong lịch.</p>${seedBox()}`;
+    const message = state.disconnected ? 'Chưa tải được lịch. Kiểm tra mạng rồi mở lại trang.' : 'Chưa có ngày nào trong lịch.';
+    main.innerHTML = `<p class="empty">${message}</p>${tripBox()}`;
     return;
   }
   const cards = cardsOfDay(day.date);
@@ -119,8 +135,9 @@ function render(direction) {
     statuses: computeStatuses(cards, day, state.nowMs),
     tokens: [],
     expandedIds: state.expandedIds,
+    authors: tripAuthors(state.cards),
   });
-  main.innerHTML = `<div class="view${direction ? ' enter-' + direction : ''}" style="--line:${dayColor(dayIndex(day.date))}">${importBox()}${html}${seedBox()}</div>`;
+  main.innerHTML = `<div class="view${direction ? ' enter-' + direction : ''}" style="--line:${dayColor(dayIndex(day.date))}">${html}${tripBox()}</div>`;
 }
 
 // Feature hooks, filled in by later features (copy menu, editor)
@@ -128,29 +145,15 @@ function closeMenus() {
   copyMenu?.close(false);
 }
 
-function seedBox() {
-  // Only offer seeding when the server confirmed the trip is empty, never on a cache-only result
-  if (!state.editing || !state.serverConfirmed || state.showingSample || (state.cards?.length ?? 0) > 0) return '';
-  return '<div class="seed-box"><button class="tool" type="button" data-act="seed">Nạp lịch trình ban đầu</button></div>';
+function tripIsEmpty() {
+  return !(state.days?.length) && !(state.cards?.length);
 }
 
-function pendingAdditions() {
-  return pendingImports(state.additions, state.cards, state.days);
-}
-
-function importBox() {
-  // Same guard as seeding: a cache-only snapshot may be missing cards that the server has
-  if (!canEdit(state) || !state.additions) return '';
-  if (state.storeKind === 'firestore' && !state.serverConfirmed) return '';
-  if ((state.cards?.length ?? 0) === 0) return '';
-  const { adds, patches, days, total } = pendingAdditions();
-  if (!total) return '';
-  const parts = [
-    days.length ? `${days.length} ngày mới` : '',
-    adds.length ? `${adds.length} hoạt động mới` : '',
-    patches.length ? `cập nhật cho ${patches.length} hoạt động` : '',
-  ].filter(Boolean);
-  return `<div class="seed-box import-box"><p>Có ${esc(parts.join(', '))} chưa nạp lên lịch.</p><button class="tool" type="button" data-act="import">Nạp ${total} mục</button></div>`;
+/** Delete the trip, or add one when there is none. Never offered on a cache-only result. */
+function tripBox() {
+  if (!canEdit(state) || !state.serverConfirmed) return '';
+  if (tripIsEmpty()) return '<div class="trip-tools"><button class="tool" type="button" data-act="new-trip">Thêm trip mới</button></div>';
+  return '<div class="trip-tools trip-box"><button class="tool danger" type="button" data-act="delete-trip">Xoá trip</button></div>';
 }
 
 function setActiveDate(date, direction) {
@@ -188,6 +191,7 @@ function pickInitialDate() {
 
 function onData(data) {
   const cards = data?.cards ?? [];
+  state.tripName = data?.trip?.name ?? '';
   state.days = mergeDays(data?.days ?? [], cards);
   state.cards = placeOrphanCards(cards, state.days);
   const first = !state.loaded;
@@ -227,85 +231,40 @@ function flushPendingRender() {
   render();
 }
 
-async function fetchJson(url, fallback) {
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return (await res.json()) ?? fallback;
-  } catch (err) {
-    console.warn(url + ' not available', err);
-    return fallback;
+/** Nothing to show and no server: say so instead of loading forever; real data replaces it when it arrives. */
+function showDisconnected(errorMessage) {
+  if (!state.loaded) {
+    state.disconnected = true;
+    onData({ days: [], cards: [] });
   }
+  updateBanner(errorMessage);
 }
 
-async function loadAdditions() {
-  if (state.additions) return state.additions;
-  const additions = await fetchJson('data/additions.json', null);
-  state.additions = additions;
-  return additions;
-}
-
-// The initial list (seed.json) with later additions already applied
-async function loadSeed() {
-  const [seed, additions] = await Promise.all([fetchJson('data/seed.json', { days: [], cards: [] }), loadAdditions()]);
-  return applyImports(seed, additions);
-}
-
-// Show the bundled itinerary instead of an endless loading state; real data replaces it when it arrives
-async function showSampleData(message) {
-  updateBanner(message);
-  if (state.loaded) return;
-  const seed = await loadSeed();
-  if (state.loaded) return;
-  state.showingSample = true;
-  onData({ days: seed?.days ?? [], cards: (seed?.cards ?? []).map((c, i) => normalizeCard(c, 'sample-' + i)) });
+/** Development data for a page without a Firebase config: the template linked from the README. */
+async function loadTemplate() {
+  try {
+    const res = await fetch('data/trip-template.csv');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return rowsToTrip(parseCsv(decodeCsv(await res.arrayBuffer())), { defaultTz: 'Asia/Ho_Chi_Minh' });
+  } catch (err) {
+    console.warn('Template not available', err);
+    return { days: [], cards: [] };
+  }
 }
 
 async function createStore() {
-  if (isFirebaseConfigured(firebaseConfig)) {
-    try {
-      const mod = await withTimeout(import('./store-firestore.js'), SDK_IMPORT_TIMEOUT_MS, 'Firebase SDK load timed out');
-      const firestoreStore = mod.createFirestoreStore(firebaseConfig, EDITOR_EMAIL, {
-        onWriteError: (err) => toast('Không lưu được lên máy chủ: ' + (err?.message ?? 'lỗi không rõ')),
-      });
-      state.storeKind = 'firestore';
-      return firestoreStore;
-    } catch (err) {
-      console.error('Firebase unavailable, falling back to sample data', err);
-    }
+  if (!isFirebaseConfigured(firebaseConfig)) return createLocalStore(await loadTemplate());
+  state.storeKind = 'firestore';
+  try {
+    const mod = await withTimeout(import('./store-firestore.js'), SDK_IMPORT_TIMEOUT_MS, 'Firebase SDK load timed out');
+    return mod.createFirestoreStore(firebaseConfig, EDITOR_EMAIL, {
+      onWriteError: (err) => toast('Không lưu được lên máy chủ: ' + (err?.message ?? 'lỗi không rõ')),
+    });
+  } catch (err) {
+    console.error('Firebase unavailable', err);
+    return null;
   }
-  state.storeKind = 'local';
-  return createLocalStore(await loadSeed());
 }
-
-// Guarded so a double tap cannot seed the trip twice
-const seedInitialData = singleFlight(async () => {
-  const seed = await loadSeed();
-  if (!(seed?.cards?.length)) {
-    toast('Không đọc được dữ liệu ban đầu');
-    return;
-  }
-  try {
-    await store?.seed(seed);
-    toast('Đã nạp lịch trình ban đầu');
-  } catch (err) {
-    toast('Không nạp được: ' + (err?.message ?? 'lỗi không rõ'));
-  }
-});
-
-// Guarded so a double tap cannot add the same cards twice
-const importAdditions = singleFlight(async () => {
-  const { adds, patches, days, total } = pendingAdditions();
-  if (!total) return;
-  try {
-    for (const day of days) await store?.saveDay(day);
-    for (const card of adds) await store?.addCard(card);
-    for (const { id, patch } of patches) await store?.updateCard(id, patch);
-    toast(`Đã nạp ${total} mục`);
-  } catch (err) {
-    toast('Không nạp được: ' + (err?.message ?? 'lỗi không rõ'));
-  }
-});
 
 async function moveCard(id, patch) {
   try {
@@ -390,11 +349,11 @@ function bindViewEvents() {
       editor?.openDayForm(date);
       return;
     }
-    if (act === 'import') {
-      importAdditions();
+    if (act === 'delete-trip') {
+      tripForms?.openDelete();
       return;
     }
-    if (act === 'seed') seedInitialData();
+    if (act === 'new-trip') tripForms?.openNewTrip();
   });
 
   // Cancel buttons are type="button" so the keyboard Enter/Go key submits the primary action
@@ -494,16 +453,18 @@ async function boot() {
     toast,
   });
   bindViewEvents();
-  // Needed for the "import new items" box in edit mode; harmless if it is missing
-  loadAdditions().then(() => renderUnlessBusy());
   setTimeout(() => {
-    if (state.loaded) return;
-    showSampleData(BANNER_NO_FIREBASE);
+    if (!state.loaded) showDisconnected();
   }, FIRST_DATA_TIMEOUT_MS);
 
   store = await createStore();
-  updateBanner(state.showingSample ? BANNER_NO_FIREBASE : '');
+  if (!store) {
+    showDisconnected();
+    return;
+  }
+  updateBanner();
   editor = initEditor({ store, getState: () => state, toast, onOpenDay: openDayAndCard });
+  tripForms = initTripForms({ store, getState: () => state, toast });
   initDrag({
     rootEl: $('#main'),
     isEnabled: () => canEdit(state) && !state.query,
@@ -522,18 +483,20 @@ async function boot() {
   store.subscribe((data) => {
     // An empty cache-only result is "not connected yet", not an empty trip
     if (isProvisionalEmpty(data)) {
-      showSampleData(BANNER_NO_FIREBASE);
+      showDisconnected();
       return;
     }
     state.serverConfirmed = !data?.fromCache;
-    if (state.showingSample) {
-      state.showingSample = false;
+    if (state.disconnected) {
+      state.disconnected = false;
+      // Open on today, as on a normal first load
+      state.loaded = false;
       updateBanner();
     }
     onData(data);
   }, (err) => {
     console.error(err);
-    showSampleData('Không tải được dữ liệu từ Firebase: ' + (err?.message ?? 'lỗi không rõ'));
+    showDisconnected('Không tải được dữ liệu từ Firebase: ' + (err?.message ?? 'lỗi không rõ'));
   });
 }
 

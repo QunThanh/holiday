@@ -1,10 +1,15 @@
 // Who added a card. Cards saved before the field existed came from the first list, made by Nhi-Thúy.
-export const AUTHORS = ['Nhi-Thúy', 'Thanh'];
-export const DEFAULT_AUTHOR = AUTHORS[0];
+export const LEGACY_AUTHOR = 'Nhi-Thúy';
 
-/** Stable color slot (0..n) for an author name, so each person keeps one chip color. */
-export function authorSlot(name) {
-  const index = AUTHORS.indexOf(name ?? '');
+/** The people who added cards to this trip: unique, sorted, without blanks. */
+export function tripAuthors(cards) {
+  const names = (cards ?? []).map((c) => c?.addedBy).filter(Boolean);
+  return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'vi'));
+}
+
+/** Stable color slot for an author name, so each person keeps one chip color. */
+export function authorSlot(name, authors) {
+  const index = authors?.indexOf(name ?? '') ?? -1;
   if (index >= 0) return index;
-  return AUTHORS.length;
+  return authors?.length ?? 0;
 }

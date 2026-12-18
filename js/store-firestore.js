@@ -2,13 +2,15 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, updateDoc, deleteDoc, setDoc, writeBatch, serverTimestamp,
+  collection, doc, onSnapshot, updateDoc, deleteDoc, setDoc, runTransaction, serverTimestamp,
+  getDocsFromServer, getDocFromServer,
 } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js';
 import {
   getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
 } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js';
 import { normalizeCard, normalizeDay } from './model.js';
 import { sha256Hex } from './auth-hash.js';
+import { createTripOps } from './trip-firestore.js';
 
 export const FIREBASE_SDK_VERSION = '13.2.0';
 
@@ -26,6 +28,7 @@ export function createFirestoreStore(config, editorEmail, { onWriteError } = {})
   const auth = getAuth(app);
   const cardsCol = collection(db, 'cards');
   const daysCol = collection(db, 'days');
+  const tripOps = createTripOps(db, { collection, doc, getDocsFromServer, getDocFromServer, runTransaction, serverTimestamp });
   const report = (err) => {
     console.error(err);
     onWriteError?.(err);
@@ -33,15 +36,18 @@ export function createFirestoreStore(config, editorEmail, { onWriteError } = {})
 
   return {
     kind: 'firestore',
+    ...tripOps,
 
     subscribe(onData, onError) {
       let days = null;
       let cards = null;
+      // Not waited for: a missing document can take seconds to be confirmed while offline
+      let trip = { name: '' };
       let daysFromCache = true;
       let cardsFromCache = true;
       const emit = () => {
         if (!days || !cards) return;
-        onData({ days, cards, fromCache: daysFromCache || cardsFromCache });
+        onData({ trip, days, cards, fromCache: daysFromCache || cardsFromCache });
       };
       const fail = (err) => onError?.(err);
       // Metadata changes let us notice when cache-only data gets confirmed by the server
@@ -56,7 +62,15 @@ export function createFirestoreStore(config, editorEmail, { onWriteError } = {})
         cardsFromCache = !!snap?.metadata?.fromCache;
         emit();
       }, fail);
+      // The name is only a title: failing to read it must not hide the itinerary
+      const stopTrip = onSnapshot(doc(db, 'trip', 'current'), (snap) => {
+        trip = { name: String(snap?.data()?.name ?? '') };
+        emit();
+      }, (err) => {
+        console.warn('Trip name not available', err);
+      });
       return () => {
+        stopTrip();
         stopDays();
         stopCards();
       };
@@ -81,19 +95,6 @@ export function createFirestoreStore(config, editorEmail, { onWriteError } = {})
     async saveDay(day) {
       if (!day?.date) return;
       setDoc(doc(db, 'days', day.date), { label: day?.label ?? '', alt: day?.alt ?? '', tz: day?.tz ?? 'Asia/Shanghai' }, { merge: true }).catch(report);
-    },
-
-    async seed(data) {
-      const batch = writeBatch(db);
-      (data?.days ?? []).forEach((d) => {
-        if (!d?.date) return;
-        batch.set(doc(db, 'days', d.date), { label: d?.label ?? '', alt: d?.alt ?? '', tz: d?.tz ?? 'Asia/Shanghai' });
-      });
-      (data?.cards ?? []).forEach((c) => {
-        const { id, ...rest } = normalizeCard(c, 'seed');
-        batch.set(doc(cardsCol), { ...rest, updatedAt: serverTimestamp() });
-      });
-      batch.commit().catch(report);
     },
 
     async signIn(password) {

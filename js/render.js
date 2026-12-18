@@ -2,7 +2,8 @@
 import { escapeHtml as esc, highlightHtml, cardMatches } from './search.js';
 import { parseDate, weekdayIndex, dayColor, WEEKDAY_SHORT, WEEKDAY_LONG } from './dates.js';
 import { computeStatuses } from './status.js';
-import { amapUrl, isAppLink } from './amap.js';
+import { isAppLink } from './amap.js';
+import { mapLink } from './maps.js';
 import { authorSlot } from './authors.js';
 
 const ICONS = {
@@ -62,9 +63,9 @@ function distanceChip(p) {
   return `<span class="chip dist" title="Khoảng cách đường chim bay">${esc(label)}</span>`;
 }
 
-function authorChip(card, tokens) {
+function authorChip(card, tokens, authors) {
   if (!card?.addedBy) return '';
-  return `<span class="chip who" data-slot="${authorSlot(card.addedBy)}" title="Người thêm">${highlightHtml(card.addedBy, tokens)}</span>`;
+  return `<span class="chip who" data-slot="${authorSlot(card.addedBy, authors)}" title="Người thêm">${highlightHtml(card.addedBy, tokens)}</span>`;
 }
 
 function warningsHtml(card, tokens) {
@@ -73,13 +74,13 @@ function warningsHtml(card, tokens) {
   return `<ul class="warns" aria-label="Cảnh báo">${list.map((w) => `<li><b class="warn-mark" aria-hidden="true">!</b><span>${highlightHtml(w, tokens)}</span></li>`).join('')}</ul>`;
 }
 
-function amapLink(card, p) {
-  const url = amapUrl(p, { date: card?.date });
+function mapButton(p, day) {
+  const { url, label } = mapLink(p, { day });
   const target = isAppLink(url) ? '' : ' target="_blank" rel="noopener"';
-  return `<a class="amap" href="${esc(url)}"${target}>${PIN}Amap</a>`;
+  return `<a class="amap" href="${esc(url)}"${target}>${PIN}${label}</a>`;
 }
 
-function renderPlace(card, p, pi, tokens) {
+function renderPlace(card, p, pi, tokens, day) {
   return `<li class="place">
     <div class="place-info">
       <div class="place-name">${highlightHtml(p?.name?.vi || p?.name?.en || p?.name?.zh, tokens)}</div>
@@ -89,7 +90,7 @@ function renderPlace(card, p, pi, tokens) {
       ${p?.addressZh ? `<div class="place-addr zh" lang="zh">${highlightHtml(p.addressZh, tokens)}</div>` : ''}
     </div>
     <div class="place-actions">
-      ${amapLink(card, p)}
+      ${mapButton(p, day)}
       ${copyButton(card.id, pi)}
     </div>
   </li>`;
@@ -108,7 +109,7 @@ export function renderStop(card, status, opts) {
     : '<span class="t0">Chưa<br>có giờ</span>';
 
   const placesHtml = places.length
-    ? `<ul class="places">${visible.map((p, pi) => renderPlace(card, p, pi, tokens)).join('')}${hidden > 0 ? `<li><button class="more" type="button" data-act="more" data-id="${esc(card.id)}">Xem thêm ${hidden} lựa chọn</button></li>` : ''}</ul>`
+    ? `<ul class="places">${visible.map((p, pi) => renderPlace(card, p, pi, tokens, opts?.day)).join('')}${hidden > 0 ? `<li><button class="more" type="button" data-act="more" data-id="${esc(card.id)}">Xem thêm ${hidden} lựa chọn</button></li>` : ''}</ul>`
     : '';
 
   const links = (card?.links ?? []).filter((l) => l?.url);
@@ -126,7 +127,7 @@ export function renderStop(card, status, opts) {
     <div class="stop-rail"><span class="dot"></span></div>
     <div class="stop-body">
       ${status === 'now' ? '<div class="now-tag">Đang diễn ra</div>' : ''}
-      <h3 class="stop-title">${icon(card?.category)}<span>${highlightHtml(card?.title?.vi || card?.title?.en, tokens)}${authorChip(card, tokens)}</span>${places.length ? '' : copyButton(card.id, -1)}</h3>
+      <h3 class="stop-title">${icon(card?.category)}<span>${highlightHtml(card?.title?.vi || card?.title?.en, tokens)}${authorChip(card, tokens, opts?.authors)}</span>${places.length ? '' : copyButton(card.id, -1)}</h3>
       ${card?.title?.zh ? `<p class="stop-sub zh" lang="zh">${highlightHtml(card.title.zh, tokens)}</p>` : ''}
       ${codesHtml}
       ${warningsHtml(card, tokens)}
@@ -152,7 +153,7 @@ export function renderDay(opts) {
   const meta = [day?.label, cards.length ? `${cards.length} hoạt động` : ''].filter(Boolean).join(', ');
 
   const list = cards.length
-    ? `<ol class="stops" data-date="${esc(day.date)}">${cards.map((c) => renderStop(c, statuses.get(c?.id), { tokens: opts?.tokens ?? [], expanded: expandedIds.has(c?.id) })).join('')}</ol>`
+    ? `<ol class="stops" data-date="${esc(day.date)}">${cards.map((c) => renderStop(c, statuses.get(c?.id), { tokens: opts?.tokens ?? [], expanded: expandedIds.has(c?.id), day, authors: opts?.authors })).join('')}</ol>`
     : '<p class="empty">Chưa có hoạt động nào cho ngày này.</p>';
 
   return `<div class="day-head">
@@ -179,7 +180,7 @@ export function renderResults(opts) {
     const statuses = computeStatuses(dayCards, day, opts?.nowMs ?? 0);
     return `<section class="result-group" style="--line:${dayColor(i)}">
       <button class="result-day" type="button" data-act="goto-day" data-date="${esc(day.date)}" data-id="${esc(hits[0]?.id ?? '')}"><b>${esc(dayTitle(day.date))}</b><span>${esc(day?.label)}</span></button>
-      <ol class="stops">${hits.map((c) => renderStop(c, statuses.get(c.id), { tokens, expanded: true })).join('')}</ol>
+      <ol class="stops">${hits.map((c) => renderStop(c, statuses.get(c.id), { tokens, expanded: true, day, authors: opts?.authors })).join('')}</ol>
     </section>`;
   }).join('');
 

@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { amapUrl, amapWebUrl, isAppLink, placeCity } from '../js/amap.js';
 
 const base = 'https://uri.amap.com/search?keyword=';
-const web = (p, date) => amapUrl(p, { date, android: false });
+const web = (p, day) => amapUrl(p, { day, android: false });
+const SH = { label: 'Thượng Hải' };
 
 test('web link searches the Chinese name inside the trip city', () => {
-  assert.equal(web({ amapQuery: '', name: { zh: '外滩' } }), base + '%E5%A4%96%E6%BB%A9&city=310000&src=trip-itinerary');
+  assert.equal(web({ amapQuery: '', name: { zh: '外滩' } }, SH), base + '%E5%A4%96%E6%BB%A9&city=310000&src=trip-itinerary');
 });
 
 test('keyword priority', () => {
@@ -20,27 +21,34 @@ test('keyword priority', () => {
   assert.ok(web(undefined).startsWith(base + '&'));
 });
 
-test('placeCity reads the place first, then the day, else Shanghai', () => {
+test('placeCity reads the place first, then the last city of the day, else unknown', () => {
   assert.equal(placeCity({ amapQuery: '乌镇 书生羊肉面' }), 'wuzhen');
   assert.equal(placeCity({ name: { vi: 'Đoạn Kiều' }, distanceFrom: 'KS Hàng Châu' }), 'hangzhou');
-  assert.equal(placeCity({ address: "Yan'an Road No.385, Hangzhou Kerry Centre" }), 'hangzhou');
-  assert.equal(placeCity({ amapQuery: '如家上海外滩外白渡桥四川北路店' }, '2026-12-15'), 'shanghai');
-  assert.equal(placeCity({ amapQuery: '清河坊' }, '2026-12-15'), 'hangzhou');
-  assert.equal(placeCity({ amapQuery: '外滩' }, '2026-12-11'), 'shanghai');
-  assert.equal(placeCity(null), 'shanghai');
+  assert.equal(placeCity({ amapQuery: '如家上海外滩外白渡桥四川北路店' }, { label: 'Hàng Châu' }), 'shanghai');
+  assert.equal(placeCity({ name: { vi: "Grandma's Home" } }, { label: 'Ô Trấn → Hàng Châu' }), 'hangzhou');
+  assert.equal(placeCity({ name: { vi: 'A' } }, { label: 'Ngày 2', alt: 'Shanghai 上海' }), 'shanghai');
+  assert.equal(placeCity({ name: { zh: '故宫' } }, { label: 'Bắc Kinh' }), null);
+  assert.equal(placeCity(null), null);
+});
+
+test('unknown city: no city filter on the web, search near the phone in the app', () => {
+  const place = { name: { zh: '故宫' } };
+  assert.equal(web(place), base + encodeURIComponent('故宫') + '&src=trip-itinerary');
+  const url = amapUrl(place, { android: true });
+  assert.ok(url.startsWith('intent://poi?sourceApplication=trip-itinerary&keywords=' + encodeURIComponent('故宫') + '&dev=0#Intent;'));
 });
 
 test('Android link opens the Amap app around the city, with the web page as fallback', () => {
   const place = { amapQuery: '佳家汤包' };
-  const url = amapUrl(place, { android: true });
+  const url = amapUrl(place, { day: SH, android: true });
   assert.ok(url.startsWith('intent://arroundpoi?sourceApplication=trip-itinerary&keywords=%E4%BD%B3%E5%AE%B6%E6%B1%A4%E5%8C%85&lat=31.2304&lon=121.4737&dev=0#Intent;'));
   assert.ok(url.includes(';scheme=androidamap;package=com.autonavi.minimap;'));
-  assert.ok(url.endsWith(';S.browser_fallback_url=' + encodeURIComponent(amapWebUrl(place)) + ';end'));
+  assert.ok(url.endsWith(';S.browser_fallback_url=' + encodeURIComponent(amapWebUrl(place, SH)) + ';end'));
   assert.ok(isAppLink(url));
   assert.ok(!isAppLink(web(place)));
-  assert.ok(amapUrl({ amapQuery: '断桥残雪' }, { date: '2026-12-14', android: true }).includes('&lat=30.259&lon=120.16&'));
+  assert.ok(amapUrl({ amapQuery: '断桥残雪' }, { day: { label: 'Hàng Châu' }, android: true }).includes('&lat=30.259&lon=120.16&'));
 });
 
 test('Android keyword with reserved characters stays inside the query', () => {
-  assert.ok(amapUrl({ amapQuery: 'A&B #1;x' }, { android: true }).includes('keywords=A%26B%20%231%3Bx&lat='));
+  assert.ok(amapUrl({ amapQuery: 'A&B #1;x' }, { day: SH, android: true }).includes('keywords=A%26B%20%231%3Bx&lat='));
 });

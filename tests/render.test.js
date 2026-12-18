@@ -5,10 +5,11 @@ import { renderStop, renderTabs, renderResults, renderDay } from '../js/render.j
 import { normalizeCard, normalizeDay } from '../js/model.js';
 import { queryTokens } from '../js/search.js';
 
-const seed = JSON.parse(fs.readFileSync(new URL('../data/seed.json', import.meta.url), 'utf8'));
+const seed = JSON.parse(fs.readFileSync(new URL('./fixtures/trip.json', import.meta.url), 'utf8'));
 const days = seed.days.map((d) => normalizeDay(d, d.date));
 const cards = seed.cards.map((c, i) => normalizeCard(c, 'c' + i));
-const opts = { tokens: [], expanded: false };
+const authors = ['Nhi-Thúy', 'Thanh'];
+const opts = { tokens: [], expanded: false, authors };
 const place = (vi) => ({ name: { vi, en: '', zh: '' }, address: '', addressZh: '', amapQuery: '' });
 
 test('renderStop escapes HTML in user data', () => {
@@ -78,7 +79,7 @@ test('renderStop shows who added the card and how far each place is', () => {
       { name: { vi: 'C' } },
     ],
   }, 'a');
-  const html = renderStop(card, 'upcoming', { tokens: [], expanded: true });
+  const html = renderStop(card, 'upcoming', { tokens: [], expanded: true, authors });
   assert.match(html, /class="chip who" data-slot="1"[^>]*>Thanh</);
   assert.ok(html.includes('~1,2 km từ KS Thượng Hải'));
   assert.ok(html.includes('>Trong Ô Trấn<'));
@@ -103,4 +104,20 @@ test('renderStop shows each warning with a "!" mark, escaped', () => {
   assert.equal(html.match(/class="warn-mark"[^>]*>!</g).length, 2);
   assert.ok(html.includes('Chưa xác minh &lt;b&gt;'));
   assert.ok(!renderStop(normalizeCard({ title: { vi: 'B' } }, 'b'), 'upcoming', opts).includes('class="warns"'));
+});
+
+test('the map button follows the country of the day', () => {
+  const card = normalizeCard({ title: { vi: 'A' }, places: [place('Chùa')] }, 'a');
+  const jp = renderDay({ day: { date: '2027-01-01', tz: 'Asia/Tokyo' }, cards: [card] });
+  assert.ok(jp.includes('google.com/maps') && jp.includes('Maps</a>'));
+  const cn = renderDay({ day: { date: '2027-01-01', tz: 'Asia/Shanghai' }, cards: [card] });
+  assert.ok(cn.includes('amap.com') && cn.includes('Amap</a>'));
+  const found = renderResults({ days: [{ date: '2027-01-01', tz: 'Asia/Tokyo' }], cards: [{ ...card, date: '2027-01-01' }], tokens: ['chua'], query: 'chua' });
+  assert.ok(found.html.includes('google.com/maps'));
+});
+
+test('author colors come from the people of this trip', () => {
+  const card = normalizeCard({ title: { vi: 'A' }, addedBy: 'Bình' }, 'a');
+  const html = renderDay({ day: { date: '2027-01-01', tz: 'Asia/Tokyo' }, cards: [card], authors: ['An', 'Bình'] });
+  assert.match(html, /data-slot="1"[^>]*>Bình</);
 });

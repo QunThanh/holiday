@@ -2,9 +2,9 @@
 import { escapeHtml as esc } from './search.js';
 import { buildCardData, saveMode, CATEGORIES } from './model.js';
 import { orderAfterLast } from './order.js';
-import { nextDate } from './dates.js';
+import { nextDate, TIMEZONES, isValidTz } from './dates.js';
 import { shortDay } from './render.js';
-import { AUTHORS, DEFAULT_AUTHOR } from './authors.js';
+import { tripAuthors } from './authors.js';
 
 const $ = (sel) => document.querySelector(sel);
 const AUTHOR_STORAGE_KEY = 'trip.lastAuthor';
@@ -12,9 +12,9 @@ const AUTHOR_STORAGE_KEY = 'trip.lastAuthor';
 // The person who adds a new card is usually the one who added the previous one
 function lastAuthor() {
   try {
-    return localStorage.getItem(AUTHOR_STORAGE_KEY) || DEFAULT_AUTHOR;
+    return localStorage.getItem(AUTHOR_STORAGE_KEY) ?? '';
   } catch {
-    return DEFAULT_AUTHOR;
+    return '';
   }
 }
 
@@ -26,9 +26,16 @@ function rememberAuthor(name) {
   }
 }
 
-function authorOptions(selected) {
-  const names = AUTHORS.includes(selected) ? AUTHORS : [...AUTHORS, selected].filter(Boolean);
-  return names.map((n) => `<option value="${esc(n)}"${n === selected ? ' selected' : ''}>${esc(n)}</option>`).join('');
+function authorOptions(cards) {
+  return tripAuthors(cards).map((n) => `<option value="${esc(n)}"></option>`).join('');
+}
+
+/** Options of a timezone select; a zone outside the list (set by hand) is kept as is. */
+export function tzOptions(selected) {
+  const known = TIMEZONES.some((z) => z.tz === selected);
+  const extra = !known && isValidTz(selected) ? [{ tz: selected, label: selected }] : [];
+  return [...TIMEZONES, ...extra]
+    .map((z) => `<option value="${esc(z.tz)}"${z.tz === selected ? ' selected' : ''}>${esc(z.label)}</option>`).join('');
 }
 
 function placeFieldset(p, index) {
@@ -39,7 +46,7 @@ function placeFieldset(p, index) {
     <label class="field"><span>Tên tiếng Trung</span><input data-f="zh" lang="zh" value="${esc(p?.name?.zh)}"></label>
     <label class="field"><span>Địa chỉ</span><input data-f="address" value="${esc(p?.address)}"></label>
     <label class="field"><span>Địa chỉ tiếng Trung</span><input data-f="addressZh" lang="zh" value="${esc(p?.addressZh)}"></label>
-    <label class="field"><span>Từ khoá tìm trên Amap (nên dùng tiếng Trung)</span><input data-f="amapQuery" lang="zh" value="${esc(p?.amapQuery)}"></label>
+    <label class="field"><span>Từ khoá tìm trên bản đồ (ở Trung Quốc nên dùng tiếng Trung)</span><input data-f="amapQuery" lang="zh" value="${esc(p?.amapQuery)}"></label>
     <div class="row2">
       <label class="field"><span>Cách KS (km)</span><input data-f="distanceKm" inputmode="decimal" value="${esc(p?.distanceKm ?? '')}"></label>
       <label class="field"><span>Tính từ</span><input data-f="distanceFrom" placeholder="KS Thượng Hải" value="${esc(p?.distanceFrom)}"></label>
@@ -147,7 +154,7 @@ export function initEditor({ store, getState, toast, onOpenDay }) {
       </div>
       <div class="row2">
         <label class="field"><span>Loại</span><select id="fCat">${catOptions}</select></label>
-        <label class="field"><span>Người thêm</span><select id="fBy">${authorOptions(card?.addedBy ?? lastAuthor())}</select></label>
+        <label class="field"><span>Người thêm</span><input id="fBy" list="authorList" autocomplete="off" value="${esc(card?.addedBy ?? lastAuthor())}"><datalist id="authorList">${authorOptions(state?.cards)}</datalist></label>
       </div>
       <label class="field"><span>Tên tiếng Việt (bắt buộc)</span><input id="fVi" value="${esc(card?.title?.vi)}"></label>
       <label class="field"><span>Tên tiếng Anh</span><input id="fEn" value="${esc(card?.title?.en)}"></label>
@@ -248,7 +255,8 @@ export function initEditor({ store, getState, toast, onOpenDay }) {
     const state = getState();
     const day = date ? state?.days?.find((d) => d?.date === date) : null;
     dayMode = day ? 'edit' : 'add';
-    const lastDate = state?.days?.[(state?.days?.length ?? 0) - 1]?.date;
+    const lastDay = state?.days?.[(state?.days?.length ?? 0) - 1];
+    const lastDate = lastDay?.date;
     $('#dayFormTitle').textContent = day ? 'Đổi tên ngày' : 'Thêm ngày';
     const dateInput = $('#dDate');
     if (dateInput) {
@@ -258,7 +266,7 @@ export function initEditor({ store, getState, toast, onOpenDay }) {
     const label = $('#dLabel');
     if (label) label.value = day?.label ?? '';
     const tz = $('#dTz');
-    if (tz) tz.value = day?.tz ?? 'Asia/Shanghai';
+    if (tz) tz.innerHTML = tzOptions(day?.tz ?? lastDay?.tz ?? 'Asia/Ho_Chi_Minh');
     const err = $('#dayError');
     if (err) err.textContent = '';
     $('#dlgDay')?.showModal();
@@ -281,7 +289,7 @@ export function initEditor({ store, getState, toast, onOpenDay }) {
     }
     busy = true;
     try {
-      await store.saveDay({ date, label: ($('#dLabel')?.value ?? '').trim(), alt: existing?.alt ?? '', tz: $('#dTz')?.value ?? 'Asia/Shanghai' });
+      await store.saveDay({ date, label: ($('#dLabel')?.value ?? '').trim(), alt: existing?.alt ?? '', tz: $('#dTz')?.value || 'Asia/Ho_Chi_Minh' });
       $('#dlgDay')?.close();
       toast(dayMode === 'add' ? 'Đã thêm ngày' : 'Đã đổi tên ngày');
       onOpenDay(date);

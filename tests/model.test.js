@@ -27,7 +27,9 @@ test('normalizeCard keeps the author and import key', () => {
   const card = normalizeCard({ addedBy: ' Thanh ', importKey: 'k1' }, 'x');
   assert.equal(card.addedBy, 'Thanh');
   assert.equal(card.importKey, 'k1');
-  assert.equal(normalizeCard({ addedBy: '   ' }, 'y').addedBy, 'Nhi-Thúy');
+  // A card saved before the field existed belongs to the first list; a blank author is really blank
+  assert.equal(normalizeCard({}, 'y').addedBy, 'Nhi-Thúy');
+  assert.equal(normalizeCard({ addedBy: '   ' }, 'y').addedBy, '');
 });
 
 test('normalizePlace reads the distance to the hotel', () => {
@@ -63,6 +65,7 @@ test('normalizeCard handles null input and unknown category', () => {
 test('normalizeDay defaults timezone and uses the id as date', () => {
   assert.deepEqual(normalizeDay({ label: 'A' }, '2026-12-11'), { date: '2026-12-11', label: 'A', alt: '', tz: 'Asia/Shanghai' });
   assert.equal(normalizeDay({ tz: 'Mars/Base' }, '2026-12-11').tz, 'Asia/Shanghai');
+  assert.equal(normalizeDay({ tz: 'Asia/Tokyo' }, '2027-01-01').tz, 'Asia/Tokyo');
 });
 
 test('mergeDays adds days that only appear on cards, sorted by date', () => {
@@ -70,6 +73,8 @@ test('mergeDays adds days that only appear on cards, sorted by date', () => {
   assert.equal(days.length, 2);
   assert.equal(days[1].date, '2026-12-16');
   assert.equal(days[1].label, '');
+  const jp = mergeDays([{ date: '2027-01-01', label: '', alt: '', tz: 'Asia/Tokyo' }], [{ date: '2027-01-02' }]);
+  assert.equal(jp[1].tz, 'Asia/Tokyo');
 });
 
 test('buildCardData keeps the author and place distances', () => {
@@ -108,7 +113,7 @@ test('buildCardData trims and drops empty places, links and times', () => {
   assert.equal(res.data.timeEnd, '08:00');
   assert.equal(res.data.title.vi, 'Ăn sáng');
   assert.equal(res.data.places.length, 1);
-  assert.equal(res.data.addedBy, 'Nhi-Thúy');
+  assert.equal(res.data.addedBy, '');
   assert.equal(res.data.places[0].name.vi, 'Quán');
   assert.deepEqual(res.data.links, [{ label: 'b', url: 'https://x.y' }]);
   assert.equal(res.data.note, 'n');
@@ -163,10 +168,10 @@ test('saveMode detects a card deleted while its form was open', async () => {
   assert.equal(saveMode('a', undefined), 'gone');
 });
 
-test('canEdit is off while sample data is shown', async () => {
+test('canEdit is off while the page has no real data', async () => {
   const { canEdit } = await import('../js/model.js');
-  assert.equal(canEdit({ editing: true, showingSample: false }), true);
-  assert.equal(canEdit({ editing: true, showingSample: true }), false);
-  assert.equal(canEdit({ editing: false, showingSample: false }), false);
+  assert.equal(canEdit({ editing: true, disconnected: false }), true);
+  assert.equal(canEdit({ editing: true, disconnected: true }), false);
+  assert.equal(canEdit({ editing: false, disconnected: false }), false);
   assert.equal(canEdit(undefined), false);
 });

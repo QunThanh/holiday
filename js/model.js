@@ -1,7 +1,7 @@
-// Normalize data coming from Firestore / seed.json and build card data from form values. Pure.
+// Normalize data coming from Firestore or a file, and build card data from form values. Pure.
 import { CATEGORIES } from './categories.js';
-import { TZ_OFFSET_HOURS } from './dates.js';
-import { DEFAULT_AUTHOR } from './authors.js';
+import { isValidTz } from './dates.js';
+import { LEGACY_AUTHOR } from './authors.js';
 
 export { CATEGORIES };
 
@@ -12,7 +12,8 @@ const str = (v) => (typeof v === 'string' ? v : '');
 const trimmed = (v) => str(v).trim();
 const timeOrNull = (v) => (TIME_RE.test(trimmed(v)) ? trimmed(v) : null);
 const safeUrl = (v) => (/^https?:\/\//i.test(trimmed(v)) ? trimmed(v) : '');
-const authorOrDefault = (v) => trimmed(v) || DEFAULT_AUTHOR;
+// No field at all means a card older than the field; a blank one means nobody was named
+const authorOrLegacy = (v) => (v === undefined || v === null ? LEGACY_AUTHOR : trimmed(v));
 
 /** Warning lines ("!" notes): an array or newline-separated text, blanks and duplicates dropped. */
 export function normalizeWarnings(raw) {
@@ -84,7 +85,7 @@ export function normalizeCard(raw, id) {
     note: str(raw?.note),
     links: normalizeLinks(raw?.links),
     codes: normalizeCodes(raw?.codes),
-    addedBy: authorOrDefault(raw?.addedBy),
+    addedBy: authorOrLegacy(raw?.addedBy),
     importKey: str(raw?.importKey),
     warnings: normalizeWarnings(raw?.warnings),
   };
@@ -93,7 +94,7 @@ export function normalizeCard(raw, id) {
 // `tz` is what the app writes; `timezone` is the spec's name, accepted for hand-edited documents
 function pickTimezone(raw) {
   const candidates = [raw?.tz, raw?.timezone];
-  return candidates.find((tz) => Object.hasOwn(TZ_OFFSET_HOURS, tz ?? '')) ?? 'Asia/Shanghai';
+  return candidates.find((tz) => isValidTz(tz)) ?? 'Asia/Shanghai';
 }
 
 export function normalizeDay(raw, id) {
@@ -106,15 +107,17 @@ export function normalizeDay(raw, id) {
   };
 }
 
-/** Days sorted by date, plus implicit days for card dates that have no day document. */
+/** Days sorted by date, plus implicit days (in the last known timezone) for card dates that have no day document. */
 export function mergeDays(days, cards) {
   const byDate = new Map();
   (days ?? []).forEach((d) => {
     if (d?.date) byDate.set(d.date, d);
   });
+  const known = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+  const tz = known[known.length - 1]?.tz ?? 'Asia/Shanghai';
   (cards ?? []).forEach((c) => {
     if (!c?.date || byDate.has(c.date)) return;
-    byDate.set(c.date, { date: c.date, label: '', alt: '', tz: 'Asia/Shanghai' });
+    byDate.set(c.date, { date: c.date, label: '', alt: '', tz });
   });
   return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -151,7 +154,7 @@ export function buildCardData(values) {
       note: trimmed(values?.note),
       links,
       codes: normalizeCodes(values?.codes),
-      addedBy: authorOrDefault(values?.addedBy),
+      addedBy: trimmed(values?.addedBy),
       warnings: normalizeWarnings(values?.warnings),
     },
   };
@@ -192,7 +195,7 @@ export function saveMode(editingCardId, existingCard) {
   return existingCard ? 'update' : 'gone';
 }
 
-/** Edit tools are live only for a signed-in editor looking at real (not sample) data. */
+/** Edit tools are live only for a signed-in editor while real data is on screen. */
 export function canEdit(state) {
-  return !!state?.editing && !state?.showingSample;
+  return !!state?.editing && !state?.disconnected;
 }

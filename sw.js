@@ -1,15 +1,14 @@
 // Service worker: keeps the app shell available offline.
 // The shell is cache-first and replaced as a whole set: bump CACHE on every deploy
 // (including config changes) so phones switch to the new files atomically.
-const CACHE = 'trip-v11';
+const CACHE = 'trip-v12';
 const SDK = 'https://www.gstatic.com/firebasejs/13.2.0/';
 
 const APP_SHELL = [
   './',
   'index.html',
   'css/style.css',
-  'data/seed.json',
-  'data/additions.json',
+  'data/trip-template.csv',
   'js/app.js',
   'js/amap.js',
   'js/auth-hash.js',
@@ -19,17 +18,24 @@ const APP_SHELL = [
   'js/copy-items.js',
   'js/copy-menu.js',
   'js/dates.js',
+  'js/delete-flow.js',
   'js/drag.js',
   'js/editor.js',
-  'js/imports.js',
+  'js/maps.js',
   'js/model.js',
   'js/order.js',
+  'js/read-file.js',
   'js/render.js',
   'js/search.js',
   'js/status.js',
   'js/store-firestore.js',
   'js/store-local.js',
+  'js/table.js',
   'js/timeout.js',
+  'js/trip-file.js',
+  'js/trip-firestore.js',
+  'js/trip-forms.js',
+  'js/trip.js',
 ];
 const SDK_FILES = ['firebase-app.js', 'firebase-firestore.js', 'firebase-auth.js'].map((f) => SDK + f);
 
@@ -41,7 +47,7 @@ self.addEventListener('install', (event) => {
     const cache = await caches.open(CACHE);
     // 'reload' bypasses the HTTP cache so a new CACHE never stores old files
     await cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: 'reload' })));
-    // SDK files are best effort: the app still runs on sample data without them
+    // SDK files are best effort: they are cached again on first use
     await Promise.all(SDK_FILES.map((url) => cache.add(url).catch(() => null)));
     await self.skipWaiting();
   })());

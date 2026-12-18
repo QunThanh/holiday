@@ -5,7 +5,7 @@ Làm một lần, mất khoảng 10 phút. Dùng gói miễn phí **Spark**, kh�
 ## 1. Tạo project
 
 1. Vào <https://console.firebase.google.com>, bấm **Create a project** (Tạo dự án).
-2. Đặt tên (ví dụ `shanghai-trip`), có thể tắt Google Analytics.
+2. Đặt tên (ví dụ `my-trips`), có thể tắt Google Analytics.
 
 ## 2. Bật Firestore
 
@@ -44,7 +44,7 @@ Xong bước này, dòng Email/Password trong danh sách sẽ hiện trạng th�
 
    Kết quả là một chuỗi 64 ký tự. **Đừng dán chuỗi này hay mật khẩu vào repo.**
 2. **Authentication → Users → Add user**:
-   - Email: `editor@shanghai-trip.local`
+   - Email: `editor@holiday.local` (phải giống `EDITOR_EMAIL` trong `js/config.js`)
    - Password: dán chuỗi 64 ký tự vừa tính.
 3. Sau khi tạo, copy cột **User UID** của tài khoản này.
 
@@ -65,10 +65,10 @@ Xong bước này, dòng Email/Password trong danh sách sẽ hiện trạng th�
 
 **Authentication → Settings → Authorized domains → Add domain**: thêm `<tên-github-của-bạn>.github.io`.
 
-## 8. Nạp lịch trình ban đầu
+## 8. Thêm trip đầu tiên
 
 1. Mở trang (local hoặc GitHub Pages), bấm **Sửa**, nhập mật khẩu chỉnh sửa.
-2. Vì kho dữ liệu đang trống, trang hiện nút **Nạp lịch trình ban đầu**. Bấm một lần là xong.
+2. Vì kho dữ liệu đang trống, trang hiện nút **Thêm trip mới**. Chọn file lịch trình viết theo hướng dẫn trong [README](../README.md#viết-file-lịch-trình-excelcsv) rồi bấm **Tạo trip**.
 
 ## Kiểm tra nhanh
 

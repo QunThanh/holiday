@@ -21,45 +21,57 @@ const CITY_MARKERS = [
   ['shanghai', /上海|shanghai|thượng hải|thuong hai/i],
 ];
 
-// Days spent in Hangzhou, for places that do not name their city
-const DATE_CITY = { '2026-12-14': 'hangzhou', '2026-12-15': 'hangzhou' };
-
 function keyword(place) {
   return place?.amapQuery || place?.name?.zh || place?.addressZh || place?.address
     || place?.name?.en || place?.name?.vi || '';
 }
 
-/** Which trip city a place is in: from its own text first, then from the day, else Shanghai. */
-export function placeCity(place, date) {
+/** The last city named in a text: on a travel day ("Ô Trấn → Hàng Châu") that is where the day ends. */
+function lastCity(text) {
+  const found = CITY_MARKERS
+    .map(([city, re]) => {
+      const hits = [...String(text ?? '').matchAll(new RegExp(re.source, 'gi'))];
+      return { city, at: hits[hits.length - 1]?.index ?? -1 };
+    })
+    .filter((hit) => hit.at >= 0)
+    .sort((a, b) => b.at - a.at);
+  return found[0]?.city ?? null;
+}
+
+/** Which known city a place is in: from its own text first, then from the day's name, else null. */
+export function placeCity(place, day) {
   const text = [
     place?.amapQuery, place?.name?.zh, place?.name?.en, place?.name?.vi,
     place?.address, place?.addressZh, place?.distanceFrom,
   ].filter(Boolean).join(' ');
   const hit = CITY_MARKERS.find(([, re]) => re.test(text));
   if (hit) return hit[0];
-  return DATE_CITY[date ?? ''] ?? 'shanghai';
+  return lastCity(day?.label) ?? lastCity(day?.alt);
 }
 
-/** Web search page; also the fallback of the Android app link. */
-export function amapWebUrl(place, date) {
-  const city = CITIES[placeCity(place, date)];
+/** Web search page; also the fallback of the Android app link. Unknown city: search everywhere. */
+export function amapWebUrl(place, day) {
+  const city = CITIES[placeCity(place, day)];
   return 'https://uri.amap.com/search?keyword=' + encodeURIComponent(keyword(place))
-    + '&city=' + city.code + '&src=' + SOURCE;
+    + (city ? '&city=' + city.code : '') + '&src=' + SOURCE;
 }
 
-/** Android intent that opens Amap's search around the trip city, or the web page if the app is missing. */
-export function amapAndroidUrl(place, date) {
-  const city = CITIES[placeCity(place, date)];
+/**
+ * Android intent that opens Amap's search around the trip city (around the phone when the city is unknown),
+ * or the web page if the app is missing.
+ */
+export function amapAndroidUrl(place, day) {
+  const city = CITIES[placeCity(place, day)];
   const query = 'sourceApplication=' + SOURCE + '&keywords=' + encodeURIComponent(keyword(place))
-    + '&lat=' + city.lat + '&lon=' + city.lon + '&dev=0';
-  return 'intent://arroundpoi?' + query
+    + (city ? '&lat=' + city.lat + '&lon=' + city.lon : '') + '&dev=0';
+  return 'intent://' + (city ? 'arroundpoi' : 'poi') + '?' + query
     + '#Intent;scheme=androidamap;package=' + AMAP_PACKAGE
-    + ';S.browser_fallback_url=' + encodeURIComponent(amapWebUrl(place, date)) + ';end';
+    + ';S.browser_fallback_url=' + encodeURIComponent(amapWebUrl(place, day)) + ';end';
 }
 
-export function amapUrl(place, { date, android = IS_ANDROID } = {}) {
-  if (android) return amapAndroidUrl(place, date);
-  return amapWebUrl(place, date);
+export function amapUrl(place, { day, android = IS_ANDROID } = {}) {
+  if (android) return amapAndroidUrl(place, day);
+  return amapWebUrl(place, day);
 }
 
 /** Intent links must not open a new tab first, or a blank tab is left behind. */

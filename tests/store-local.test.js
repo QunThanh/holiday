@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createLocalStore } from '../js/store-local.js';
 
-const seed = JSON.parse(fs.readFileSync(new URL('../data/seed.json', import.meta.url), 'utf8'));
+const seed = JSON.parse(fs.readFileSync(new URL('./fixtures/trip.json', import.meta.url), 'utf8'));
 
 test('local store emits data and applies card changes', async () => {
   const store = createLocalStore(seed);
@@ -38,11 +38,18 @@ test('local store sign-in accepts any non-empty password', async () => {
   assert.equal(editor, false);
 });
 
-test('local store seed replaces the data', async () => {
-  const store = createLocalStore({ days: [], cards: [] });
+test('local store replaces the whole trip', async () => {
+  const store = createLocalStore(seed);
   let last = null;
   store.subscribe((d) => { last = d; }, () => {});
-  assert.equal(last.cards.length, 0);
-  await store.seed(seed);
+  assert.deepEqual(last.trip, { name: '' });
+  const before = await store.readTrip();
+  assert.equal(before.cards.length, 28);
+  await assert.rejects(store.createTrip(before), /đã có trip/i);
+  await store.deleteTrip();
+  assert.equal(last.days.length + last.cards.length, 0);
+  await store.createTrip({ ...before, name: 'Trip mới' });
+  assert.equal(last.trip.name, 'Trip mới');
   assert.equal(last.cards.length, 28);
+  assert.deepEqual(await store.readTrip(), { ...before, name: 'Trip mới' });
 });
